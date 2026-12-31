@@ -197,6 +197,14 @@ js = r'''// cypherpunk.pythai.net: one script for every page. Nothing is loaded 
 })();
 '''
 (ROOT / 'site.css').write_text(css + '\n', encoding='utf-8')
+js += '''
+// the timestamp in the footer: read from qsig.json on this site and shown as text. The page shows what the file says; checking the signature is tools/stamp.mjs --check.
+(function(){var el=document.querySelector('[data-stamp]');if(!el||!window.fetch)return;
+  fetch('qsig.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var st=JSON.parse(j.statement),d=new Date(st.at);
+    if(isNaN(d)||!/^[0-9a-f]{32}$/.test(j.fingerprint))return;var a=document.createElement('a');a.href='qsig.json';a.textContent='qsig.json';
+    el.textContent=d.toISOString().slice(0,16).replace('T',' ')+' UTC, '+st.files.length+' files, key '+j.fingerprint.slice(0,16)+', in ';el.appendChild(a)}).catch(function(){});
+})();
+'''
 (ROOT / 'site.js').write_text(js, encoding='utf-8')
 v = lambda f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8]
 CSSV, JSV = v('site.css'), v('site.js')
@@ -225,11 +233,12 @@ def bar(cur):
 def pagelist(cur):
     return '<p class="tocp">Pages</p>\n  <ul>\n' + ''.join('    <li><a href="%s"%s>%s</a></li>\n' % (h, ' aria-current="page"' if h == cur else '', t[0].upper() + t[1:]) for h, t in PAGES) + '  </ul>'
 FOOT_PAGES = '<p>Pages: ' + ' · '.join('<a href="%s">%s</a>' % (h, t) for h, t in PAGES) + ' · <a href="updates.xml">updates (Atom)</a> · <a href="watch.opml">feed list (OPML)</a></p>'
+STAMP = '<p class="stamp">Timestamp: <span data-stamp>in <a href="qsig.json">qsig.json</a></span>. A signed list of every file of this site by SHA-256, with the date and time. The signature is a qsig: Ed25519 and a hash-based signature together, both required. The hash-based part is our own encoding, not FIPS 205, and has not been audited. The date is the signer\'s own word.</p>'
 i, j = cut(src, '<footer>', '</footer>')
 foot_src = src[i:j + 9]
 def footer(top):
     f = foot_src.replace('<a href="#summary">Back to top</a>', '<a href="%s">Back to top</a>' % top)
-    k = f.index('<p>CC0.'); return f[:k] + FOOT_PAGES + '\n    ' + f[k:]
+    k = f.index('<p>CC0.'); return f[:k] + FOOT_PAGES + '\n    ' + STAMP + '\n    ' + f[k:]
 HEADSCRIPT = src[src.index('<script>\n// the chosen style is set before the page paints'):src.index('</head>')]
 SCRIPT = '<script src="site.js?v=%s"></script>' % JSV
 

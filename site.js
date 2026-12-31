@@ -80,3 +80,10 @@
         bt.addEventListener('click',function(){[].forEach.call(pick.children,function(c){c.setAttribute('aria-pressed',String(c===bt))});for(var i=0;i<lists.length;i++)draw(lists[i],g)});pick.appendChild(bt)})}
   }).catch(function(){for(var i=0;i<lists.length;i++){lists[i].textContent='';var li=document.createElement('li');li.textContent='The update file could not be read just now. The sources are listed on the watch page.';lists[i].appendChild(li)}});
 })();
+
+// the timestamp in the footer: read from qsig.json on this site and shown as text. The page shows what the file says; checking the signature is tools/stamp.mjs --check.
+(function(){var el=document.querySelector('[data-stamp]');if(!el||!window.fetch)return;
+  fetch('qsig.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var st=JSON.parse(j.statement),d=new Date(st.at);
+    if(isNaN(d)||!/^[0-9a-f]{32}$/.test(j.fingerprint))return;var a=document.createElement('a');a.href='qsig.json';a.textContent='qsig.json';
+    el.textContent=d.toISOString().slice(0,16).replace('T',' ')+' UTC, '+st.files.length+' files, key '+j.fingerprint.slice(0,16)+', in ';el.appendChild(a)}).catch(function(){});
+})();
