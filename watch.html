@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-theme="cypherpunk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch: Linux and open-source security watchdogs, forensic monitors and feeds | cypherpunk4096</title>
+<meta name="description" content="Who keeps watch: 158 links to Linux and open-source security trackers, forensic monitors for chains and the internet, vulnerability records and cryptography sources, with the newest headlines from thirty public feeds.">
+<meta name="author" content="Professor Codephreak">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://cypherpunk.pythai.net/watch.html">
+<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Security updates from major open sources" href="updates.xml">
+<meta name="theme-color" content="#08070d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cypherpunk.pythai.net">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Watch: Linux and open-source security watchdogs, forensic monitors and feeds">
+<meta property="og:description" content="Who keeps watch: 158 links to Linux and open-source security trackers, forensic monitors for chains and the internet, vulnerability records and cryptography sources, with the newest headlines from thirty public feeds.">
+<meta property="og:url" content="https://cypherpunk.pythai.net/watch.html">
+<meta property="og:image" content="https://cypherpunk.pythai.net/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quantum compliance architecture: label it by what it runs. cypherpunk2048 and cypherpunk4096.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Watch: Linux and open-source security watchdogs, forensic monitors and feeds">
+<meta name="twitter:description" content="Who keeps watch: 158 links to Linux and open-source security trackers, forensic monitors for chains and the internet, vulnerability records and cryptography sources, with the newest headlines from thirty public feeds.">
+<meta name="twitter:image" content="https://cypherpunk.pythai.net/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Watch: Linux and open-source security watchdogs, forensic monitors and feeds","description":"Who keeps watch: 158 links to Linux and open-source security trackers, forensic monitors for chains and the internet, vulnerability records and cryptography sources, with the newest headlines from thirty public feeds.","url":"https://cypherpunk.pythai.net/watch.html","isPartOf":{"@type":"WebSite","name":"cypherpunk.pythai.net","url":"https://cypherpunk.pythai.net/"},"dateModified":"2026-12-31","inLanguage":"en","license":"https://creativecommons.org/publicdomain/zero/1.0/","author":{"@type":"Person","name":"Professor Codephreak","url":"https://github.com/Professor-Codephreak"}}</script>
+<link rel="stylesheet" href="site.css?v=f2709146">
+<script>
+// the chosen style is set before the page paints; cypherpunk when nothing is saved
+(function(){var ok=["cypherpunk","algofi","terminal","paper"],t=null;try{t=localStorage.getItem("cypherpunk.style")}catch(e){}document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:"cypherpunk")})();
+</script>
+</head>
+<body>
+<a class="skip" href="#latest">Skip to the page</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="home" href="index.html">cypherpunk<b>.</b>pythai<b>.</b>net</a>
+    <span class="links"><a href="index.html">the report</a><a href="answers.html">answers in depth</a><a href="waas.html">BANKON BTC WaaS</a><a href="watch.html" aria-current="page">watch</a><a href="references.html">references</a><a href="icebreaker/index.html">icebreaker</a><a href="llms.txt">llms.txt</a></span>
+    <details class="styles stylepick">
+      <summary><span class="lab" id="styles-lab">Style</span><b data-style-name>cypherpunk</b></summary>
+      <div class="tabs" role="radiogroup" aria-labelledby="styles-lab">
+        <button type="button" role="radio" aria-checked="true" data-style="cypherpunk">cypherpunk</button><button type="button" role="radio" aria-checked="false" data-style="algofi">algofi</button><button type="button" role="radio" aria-checked="false" data-style="terminal">terminal</button><button type="button" role="radio" aria-checked="false" data-style="paper">paper</button>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="ticker" role="region" aria-label="Warnings and events from the sources we watch" hidden>
+  <a class="tk-lab" href="watch.html#latest">Watch</a>
+  <div class="tk-view"><ul class="tk-run" data-ticker></ul></div>
+  <button type="button" class="tk-pause" aria-pressed="false">pause</button>
+</div>
+
+<header class="top sub">
+  <div class="wrap">
+    <p class="docline"><span>Watchdogs and feeds</span><span>31 December 2026</span><span>cypherpunk2048 · cypherpunk4096</span></p>
+    <h1>Watch: <span>who keeps the record, and what is new.</span></h1>
+    <p class="lede">158 links to the people and projects that track flaws, releases and exploits in the open: the Linux kernel and the distributions, open-source supply-chain watchdogs, forensic monitors for chains and for the internet, and the cryptography sources this report leans on. It starts with our own, <a href="https://watcher.pythai.net/">watcher.pythai.net</a>.</p>
+    <p class="by"><a href="index.html">Back to the report</a> · By Professor Codephreak</p>
+  </div>
+</header>
+
+<div class="wrap shell">
+<nav class="toc" aria-label="Contents">
+  <p class="toch">On this page</p>
+  <ol>
+    <li><a href="#latest">Latest</a></li>
+    <li><a href="#w-ours">Our own watch</a></li>
+    <li><a href="#w-chain">Forensic monitoring of chains and of the internet</a></li>
+    <li><a href="#w-vuln">Vulnerability records</a></li>
+    <li><a href="#w-kernel">The Linux kernel</a></li>
+    <li><a href="#w-distro">Distributions</a></li>
+    <li><a href="#w-lists">Lists and disclosure</a></li>
+    <li><a href="#w-tools">Open tools for audit, detection and forensics</a></li>
+    <li><a href="#w-supply">Open-source supply chain</a></li>
+    <li><a href="#w-crypto">Cryptography and the post-quantum change</a></li>
+    <li><a href="#w-chains">Bitcoin, Ethereum, Algorand, Hedera</a></li>
+    <li><a href="#w-bsd">Neighbouring systems</a></li>
+    <li><a href="#w-rights">Watchdogs for rights and for open source</a></li>
+    <li><a href="#rule">How this list is kept</a></li>
+  </ol>
+  <p class="tocp">Pages</p>
+  <ul>
+    <li><a href="index.html">The report</a></li>
+    <li><a href="answers.html">Answers in depth</a></li>
+    <li><a href="waas.html">BANKON BTC WaaS</a></li>
+    <li><a href="watch.html" aria-current="page">Watch</a></li>
+    <li><a href="references.html">References</a></li>
+    <li><a href="icebreaker/index.html">Icebreaker</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="latest">
+  <p class="sec">01 · Latest</p>
+  <h2>New from the sources</h2>
+  <p class="key">The newest entries from our own watcher and thirty public feeds, kept as headlines and links only. Each carries one word: event, warning, release or note.</p>
+  <p class="feedpick" aria-label="Show one group"></p>
+  <ul class="feed tall" data-feed="200" aria-live="polite"><li>Loading the update file…</li></ul>
+  <p class="feednote"><span data-feed-built></span>This page loads nothing from another site. The list is one file on this site, <a href="updates.xml">updates.xml</a>, built once a day on this site by tools/updates.php (its twin, <a href="tools/updates.py">tools/updates.py</a>, can be read here) from the sources in <a href="tools/feeds.json">tools/feeds.json</a>, at a pace set in <a href="tools/updates.conf">tools/updates.conf</a>. The feeds are also in <a href="watch.opml">watch.opml</a>, which any feed reader can import. A headline is its source's words and is not a statement of this report.</p>
+  <p class="acctools"><span>The groups below are folded.</span><button type="button" data-acc="open">Open all</button><button type="button" data-acc="close">Close all</button></p>
+</section>
+
+<section id="w-ours">
+  <p class="sec">02 · 4 links</p>
+  <h2>Our own watch</h2>
+  <p class="key">Pages in this estate that keep a public record.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">WATCHER · icebreaker · BANKON BTC WaaS · SCIEN·TIFIC deployment record</span></summary>
+    <ul class="linklist">
+      <li><a href="https://watcher.pythai.net/" rel="noopener noreferrer">WATCHER</a><span>keeps watch over every crossing of the PAI bridge between Base and Hedera, now on testnet, and lists new exploits with their losses, warnings and releases</span></li>
+      <li><a href="icebreaker/index.html">icebreaker</a><span>breaks toy keys on your own machine and shows every step</span></li>
+      <li><a href="waas.html">BANKON BTC WaaS</a><span>diagnostics for your own Bitcoin Core node: console, fee log, I.C.E.</span></li>
+      <li><a href="https://scientific.pythai.net/" rel="noopener noreferrer">SCIEN·TIFIC deployment record</a><span>one address on every chain it is on, with the explorer links</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-chain">
+  <p class="sec">03 · 18 links</p>
+  <h2>Forensic monitoring of chains and of the internet</h2>
+  <p class="key">Open explorers, transparency logs and public trackers. Each shows evidence anyone can read again.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">mempool.space · Fork Monitor · Blockscout · Otterscan · Sourcify · L2BEAT · and 12 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://mempool.space/" rel="noopener noreferrer">mempool.space</a><span>open-source Bitcoin explorer: mempool, fees, blocks, mining</span></li>
+      <li><a href="https://forkmonitor.info/" rel="noopener noreferrer">Fork Monitor</a><span>watches Bitcoin nodes of several versions for chain splits and stale blocks</span></li>
+      <li><a href="https://www.blockscout.com/" rel="noopener noreferrer">Blockscout</a><span>open-source explorer for EVM chains</span></li>
+      <li><a href="https://github.com/otterscan/otterscan" rel="noopener noreferrer">Otterscan</a><span>open-source explorer that runs against your own node</span></li>
+      <li><a href="https://sourcify.dev/" rel="noopener noreferrer">Sourcify</a><span>open-source matching of deployed bytecode to published source</span></li>
+      <li><a href="https://l2beat.com/" rel="noopener noreferrer">L2BEAT</a><span>open-source risk analysis of rollups and bridges</span></li>
+      <li><a href="https://defillama.com/hacks" rel="noopener noreferrer">DefiLlama hacks</a><span>a running list of exploits and the amounts lost</span></li>
+      <li><a href="https://rekt.news/" rel="noopener noreferrer">rekt.news</a><span>written accounts of exploits, after the fact</span></li>
+      <li><a href="https://hashscan.io/" rel="noopener noreferrer">HashScan</a><span>explorer for Hedera</span></li>
+      <li><a href="https://clientdiversity.org/" rel="noopener noreferrer">Client diversity</a><span>which Ethereum clients the validators run</span></li>
+      <li><a href="https://crt.sh/" rel="noopener noreferrer">crt.sh</a><span>search of the Certificate Transparency logs</span></li>
+      <li><a href="https://search.sigstore.dev/" rel="noopener noreferrer">Sigstore Rekor search</a><span>the public transparency log of software signatures</span></li>
+      <li><a href="https://abuse.ch/" rel="noopener noreferrer">abuse.ch</a><span>community trackers of malware, botnets and bad URLs</span></li>
+      <li><a href="https://www.shadowserver.org/" rel="noopener noreferrer">Shadowserver</a><span>non-profit that scans the internet and reports exposure to network owners</span></li>
+      <li><a href="https://isc.sans.edu/" rel="noopener noreferrer">SANS Internet Storm Center</a><span>daily diary of attacks seen by volunteer sensors</span></li>
+      <li><a href="https://metrics.torproject.org/" rel="noopener noreferrer">Tor Metrics</a><span>public measurements of the Tor network</span></li>
+      <li><a href="https://explorer.ooni.org/" rel="noopener noreferrer">OONI Explorer</a><span>open measurements of network interference worldwide</span></li>
+      <li><a href="https://www.softwareheritage.org/" rel="noopener noreferrer">Software Heritage</a><span>the archive of public source code, with stable identifiers</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-vuln">
+  <p class="sec">04 · 13 links</p>
+  <h2>Vulnerability records</h2>
+  <p class="key">Where a flaw gets its number, its score and its history.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">CVE · NVD · OSV · GitHub Advisory Database · CISA Known Exploited Vulnerabilities · EPSS · and 7 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://www.cve.org/" rel="noopener noreferrer">CVE</a><span>the list of record</span></li>
+      <li><a href="https://nvd.nist.gov/" rel="noopener noreferrer">NVD</a><span>NIST&#x27;s database built on CVE, with scores and affected versions</span></li>
+      <li><a href="https://osv.dev/" rel="noopener noreferrer">OSV</a><span>open-source vulnerability database, keyed to package versions and commits</span></li>
+      <li><a href="https://github.com/advisories" rel="noopener noreferrer">GitHub Advisory Database</a><span>advisories for open-source packages, published as open data</span></li>
+      <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities</a><span>flaws seen used in real attacks</span></li>
+      <li><a href="https://www.first.org/epss/" rel="noopener noreferrer">EPSS</a><span>a published estimate of how likely a flaw is to be exploited</span></li>
+      <li><a href="https://www.kb.cert.org/vuls/" rel="noopener noreferrer">CERT/CC vulnerability notes</a><span>coordinated disclosure notes</span></li>
+      <li><a href="https://cwe.mitre.org/" rel="noopener noreferrer">CWE</a><span>the catalogue of kinds of weakness</span></li>
+      <li><a href="https://attack.mitre.org/" rel="noopener noreferrer">MITRE ATT&amp;CK</a><span>the catalogue of attacker techniques</span></li>
+      <li><a href="https://capec.mitre.org/" rel="noopener noreferrer">CAPEC</a><span>the catalogue of attack patterns</span></li>
+      <li><a href="https://deps.dev/" rel="noopener noreferrer">deps.dev</a><span>dependency graphs and advisories for open-source packages</span></li>
+      <li><a href="https://www.opencve.io/" rel="noopener noreferrer">OpenCVE</a><span>open-source CVE alerting</span></li>
+      <li><a href="https://www.exploit-db.com/" rel="noopener noreferrer">Exploit Database</a><span>public archive of exploits, for defenders and testers</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-kernel">
+  <p class="sec">05 · 13 links</p>
+  <h2>The Linux kernel</h2>
+  <p class="key">Releases, flaws, fuzzing and hardening, from the project itself.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">kernel.org · linux-cve-announce · Kernel CVE process · Reporting security bugs · Kernel self-protection · Kernel Self Protection Project · and 7 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://www.kernel.org/" rel="noopener noreferrer">kernel.org</a><span>releases and their end-of-life dates</span></li>
+      <li><a href="https://lore.kernel.org/linux-cve-announce/" rel="noopener noreferrer">linux-cve-announce</a><span>every CVE the kernel team assigns</span></li>
+      <li><a href="https://docs.kernel.org/process/cve.html" rel="noopener noreferrer">Kernel CVE process</a><span>how the kernel assigns CVEs and why there are so many</span></li>
+      <li><a href="https://docs.kernel.org/process/security-bugs.html" rel="noopener noreferrer">Reporting security bugs</a><span>how to report to the kernel security team</span></li>
+      <li><a href="https://docs.kernel.org/security/self-protection.html" rel="noopener noreferrer">Kernel self-protection</a><span>the hardening the kernel aims for</span></li>
+      <li><a href="https://kspp.github.io/" rel="noopener noreferrer">Kernel Self Protection Project</a><span>recommended settings and ongoing hardening work</span></li>
+      <li><a href="https://lore.kernel.org/linux-hardening/" rel="noopener noreferrer">linux-hardening list</a><span>the hardening patches as they are reviewed</span></li>
+      <li><a href="https://syzkaller.appspot.com/upstream" rel="noopener noreferrer">syzbot</a><span>the continuous fuzzer&#x27;s open bugs in the upstream kernel</span></li>
+      <li><a href="https://kernelci.org/" rel="noopener noreferrer">KernelCI</a><span>test results for kernels across hardware</span></li>
+      <li><a href="https://lwn.net/Security/" rel="noopener noreferrer">LWN security</a><span>weekly coverage of kernel and distribution security</span></li>
+      <li><a href="https://github.com/a13xp0p0v/kernel-hardening-checker" rel="noopener noreferrer">kernel-hardening-checker</a><span>checks a kernel configuration against hardening advice</span></li>
+      <li><a href="https://lkrg.org/" rel="noopener noreferrer">Linux Kernel Runtime Guard</a><span>a module that checks kernel integrity while it runs</span></li>
+      <li><a href="https://landlock.io/" rel="noopener noreferrer">Landlock</a><span>unprivileged sandboxing in the kernel</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-distro">
+  <p class="sec">06 · 16 links</p>
+  <h2>Distributions</h2>
+  <p class="key">The security trackers of the systems people actually run.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">Debian security tracker · Debian security · Ubuntu security notices · Red Hat security updates · SUSE security · Fedora security updates · and 10 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://security-tracker.debian.org/tracker/" rel="noopener noreferrer">Debian security tracker</a><span>every CVE against every Debian package</span></li>
+      <li><a href="https://www.debian.org/security/" rel="noopener noreferrer">Debian security</a><span>advisories</span></li>
+      <li><a href="https://ubuntu.com/security/notices" rel="noopener noreferrer">Ubuntu security notices</a><span>advisories</span></li>
+      <li><a href="https://access.redhat.com/security/security-updates/" rel="noopener noreferrer">Red Hat security updates</a><span>advisories and the CVE database</span></li>
+      <li><a href="https://www.suse.com/support/security/" rel="noopener noreferrer">SUSE security</a><span>advisories</span></li>
+      <li><a href="https://bodhi.fedoraproject.org/updates/?type=security" rel="noopener noreferrer">Fedora security updates</a><span>updates as they are pushed</span></li>
+      <li><a href="https://security.archlinux.org/" rel="noopener noreferrer">Arch Linux security tracker</a><span>advisories and open issues</span></li>
+      <li><a href="https://security.alpinelinux.org/" rel="noopener noreferrer">Alpine security tracker</a><span>CVEs by branch</span></li>
+      <li><a href="https://security.gentoo.org/" rel="noopener noreferrer">Gentoo security</a><span>advisories</span></li>
+      <li><a href="https://tracker.security.nixos.org/" rel="noopener noreferrer">NixOS security tracker</a><span>CVEs against nixpkgs</span></li>
+      <li><a href="https://errata.rockylinux.org/" rel="noopener noreferrer">Rocky Linux errata</a><span>errata</span></li>
+      <li><a href="https://errata.almalinux.org/" rel="noopener noreferrer">AlmaLinux errata</a><span>errata</span></li>
+      <li><a href="https://www.qubes-os.org/security/qsb/" rel="noopener noreferrer">Qubes security bulletins</a><span>bulletins, each signed</span></li>
+      <li><a href="https://tails.net/security/" rel="noopener noreferrer">Tails security</a><span>known issues by release</span></li>
+      <li><a href="https://www.whonix.org/" rel="noopener noreferrer">Whonix</a><span>a system built for anonymity, with its security notes</span></li>
+      <li><a href="https://www.kicksecure.com/" rel="noopener noreferrer">Kicksecure</a><span>a hardened Debian derivative</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-lists">
+  <p class="sec">07 · 9 links</p>
+  <h2>Lists and disclosure</h2>
+  <p class="key">Where flaws are first discussed in the open.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">oss-security · Openwall · distros list · Full Disclosure · seclists.org · Google Project Zero · and 3 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://www.openwall.com/lists/oss-security/" rel="noopener noreferrer">oss-security</a><span>the public list for flaws in open-source software</span></li>
+      <li><a href="https://www.openwall.com/" rel="noopener noreferrer">Openwall</a><span>the project behind the list, and its own tools</span></li>
+      <li><a href="https://oss-security.openwall.org/wiki/mailing-lists/distros" rel="noopener noreferrer">distros list</a><span>how embargoed reports reach distributions, and for how long</span></li>
+      <li><a href="https://seclists.org/fulldisclosure/" rel="noopener noreferrer">Full Disclosure</a><span>the unmoderated tradition</span></li>
+      <li><a href="https://seclists.org/" rel="noopener noreferrer">seclists.org</a><span>archive of the security mailing lists</span></li>
+      <li><a href="https://projectzero.google/" rel="noopener noreferrer">Google Project Zero</a><span>research write-ups and a public disclosure deadline</span></li>
+      <li><a href="https://phrack.org/" rel="noopener noreferrer">Phrack</a><span>the magazine, since 1985</span></li>
+      <li><a href="https://disclose.io/" rel="noopener noreferrer">disclose.io</a><span>safe-harbour terms for people who report flaws</span></li>
+      <li><a href="https://securitytxt.org/" rel="noopener noreferrer">security.txt</a><span>the standard file that says where to report</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-tools">
+  <p class="sec">08 · 24 links</p>
+  <h2>Open tools for audit, detection and forensics</h2>
+  <p class="key">What to run on your own machines.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">Lynis · OpenSCAP · AIDE · auditd · osquery · Wazuh · and 18 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://cisofy.com/lynis/" rel="noopener noreferrer">Lynis</a><span>audits a Unix system and suggests hardening</span></li>
+      <li><a href="https://www.open-scap.org/" rel="noopener noreferrer">OpenSCAP</a><span>checks a system against published baselines</span></li>
+      <li><a href="https://aide.github.io/" rel="noopener noreferrer">AIDE</a><span>detects changed files</span></li>
+      <li><a href="https://github.com/linux-audit/audit-userspace" rel="noopener noreferrer">auditd</a><span>the Linux audit daemon</span></li>
+      <li><a href="https://osquery.io/" rel="noopener noreferrer">osquery</a><span>asks questions of a machine in SQL</span></li>
+      <li><a href="https://wazuh.com/" rel="noopener noreferrer">Wazuh</a><span>open-source host monitoring and alerting</span></li>
+      <li><a href="https://falco.org/" rel="noopener noreferrer">Falco</a><span>detects unexpected behaviour at run time</span></li>
+      <li><a href="https://tetragon.io/" rel="noopener noreferrer">Tetragon</a><span>eBPF-based observation and enforcement</span></li>
+      <li><a href="https://suricata.io/" rel="noopener noreferrer">Suricata</a><span>network intrusion detection</span></li>
+      <li><a href="https://zeek.org/" rel="noopener noreferrer">Zeek</a><span>network traffic analysis</span></li>
+      <li><a href="https://www.snort.org/" rel="noopener noreferrer">Snort</a><span>network intrusion detection</span></li>
+      <li><a href="https://www.clamav.net/" rel="noopener noreferrer">ClamAV</a><span>open-source malware scanner</span></li>
+      <li><a href="https://virustotal.github.io/yara/" rel="noopener noreferrer">YARA</a><span>pattern matching for malware research</span></li>
+      <li><a href="https://volatilityfoundation.org/" rel="noopener noreferrer">Volatility</a><span>memory forensics</span></li>
+      <li><a href="https://www.sleuthkit.org/" rel="noopener noreferrer">The Sleuth Kit</a><span>disk forensics</span></li>
+      <li><a href="https://docs.velociraptor.app/" rel="noopener noreferrer">Velociraptor</a><span>endpoint collection and hunting</span></li>
+      <li><a href="https://trivy.dev/" rel="noopener noreferrer">Trivy</a><span>scans images, file systems and repositories for known flaws</span></li>
+      <li><a href="https://github.com/anchore/grype" rel="noopener noreferrer">Grype</a><span>scans images and file systems for known flaws</span></li>
+      <li><a href="https://github.com/fail2ban/fail2ban" rel="noopener noreferrer">fail2ban</a><span>bans addresses that keep failing to log in</span></li>
+      <li><a href="https://github.com/SELinuxProject" rel="noopener noreferrer">SELinux</a><span>mandatory access control</span></li>
+      <li><a href="https://apparmor.net/" rel="noopener noreferrer">AppArmor</a><span>mandatory access control by path</span></li>
+      <li><a href="https://netfilter.org/projects/nftables/" rel="noopener noreferrer">nftables</a><span>the kernel&#x27;s packet filter</span></li>
+      <li><a href="https://www.wireshark.org/" rel="noopener noreferrer">Wireshark</a><span>reads network traffic</span></li>
+      <li><a href="https://nmap.org/" rel="noopener noreferrer">Nmap</a><span>maps what a network exposes</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-supply">
+  <p class="sec">09 · 18 links</p>
+  <h2>Open-source supply chain</h2>
+  <p class="key">Whether the code you run is the code that was published.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">OpenSSF · OpenSSF Scorecard · OpenSSF Best Practices · Sigstore · SLSA · Reproducible Builds · and 12 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://openssf.org/" rel="noopener noreferrer">OpenSSF</a><span>the Open Source Security Foundation</span></li>
+      <li><a href="https://scorecard.dev/" rel="noopener noreferrer">OpenSSF Scorecard</a><span>automated checks of a repository&#x27;s security practice</span></li>
+      <li><a href="https://www.bestpractices.dev/" rel="noopener noreferrer">OpenSSF Best Practices</a><span>a self-certified badge with public criteria</span></li>
+      <li><a href="https://www.sigstore.dev/" rel="noopener noreferrer">Sigstore</a><span>signing with a public transparency log</span></li>
+      <li><a href="https://slsa.dev/" rel="noopener noreferrer">SLSA</a><span>levels for build integrity</span></li>
+      <li><a href="https://reproducible-builds.org/" rel="noopener noreferrer">Reproducible Builds</a><span>the same source giving the same bytes</span></li>
+      <li><a href="https://in-toto.io/" rel="noopener noreferrer">in-toto</a><span>attesting each step of a build</span></li>
+      <li><a href="https://theupdateframework.io/" rel="noopener noreferrer">The Update Framework</a><span>a design for updates that survive a stolen key</span></li>
+      <li><a href="https://google.github.io/oss-fuzz/" rel="noopener noreferrer">OSS-Fuzz</a><span>continuous fuzzing for open-source projects</span></li>
+      <li><a href="https://spdx.dev/" rel="noopener noreferrer">SPDX</a><span>the standard for a software bill of materials</span></li>
+      <li><a href="https://cyclonedx.org/" rel="noopener noreferrer">CycloneDX</a><span>another bill-of-materials standard</span></li>
+      <li><a href="https://owasp.org/" rel="noopener noreferrer">OWASP</a><span>open guidance and tools for application security</span></li>
+      <li><a href="https://ostif.org/" rel="noopener noreferrer">OSTIF</a><span>funds and publishes audits of open-source software</span></li>
+      <li><a href="https://alpha-omega.dev/" rel="noopener noreferrer">Alpha-Omega</a><span>funds security work in critical open-source projects</span></li>
+      <li><a href="https://www.sovereign.tech/" rel="noopener noreferrer">Sovereign Tech Agency</a><span>public funding for open digital infrastructure</span></li>
+      <li><a href="https://rustsec.org/" rel="noopener noreferrer">RustSec</a><span>advisories for Rust crates</span></li>
+      <li><a href="https://pkg.go.dev/vuln/" rel="noopener noreferrer">Go vulnerability database</a><span>advisories for Go modules</span></li>
+      <li><a href="https://github.com/pypa/advisory-database" rel="noopener noreferrer">PyPA advisory database</a><span>advisories for Python packages</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-crypto">
+  <p class="sec">10 · 17 links</p>
+  <h2>Cryptography and the post-quantum change</h2>
+  <p class="key">The libraries, the standards bodies and the open research.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">NIST post-quantum cryptography · pqc-forum · IACR ePrint · Open Quantum Safe · Post-Quantum Cryptography Alliance · PQClean · and 11 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" rel="noopener noreferrer">NIST post-quantum cryptography</a><span>the standards and their status</span></li>
+      <li><a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum" rel="noopener noreferrer">pqc-forum</a><span>NIST&#x27;s public discussion list</span></li>
+      <li><a href="https://eprint.iacr.org/" rel="noopener noreferrer">IACR ePrint</a><span>the cryptology preprint archive</span></li>
+      <li><a href="https://openquantumsafe.org/" rel="noopener noreferrer">Open Quantum Safe</a><span>open-source post-quantum library and integrations</span></li>
+      <li><a href="https://pqca.org/" rel="noopener noreferrer">Post-Quantum Cryptography Alliance</a><span>open-source implementations under the Linux Foundation</span></li>
+      <li><a href="https://github.com/PQClean/PQClean" rel="noopener noreferrer">PQClean</a><span>clean reference implementations</span></li>
+      <li><a href="https://datatracker.ietf.org/wg/pquip/about/" rel="noopener noreferrer">IETF PQUIP</a><span>post-quantum use in protocols</span></li>
+      <li><a href="https://datatracker.ietf.org/rg/cfrg/about/" rel="noopener noreferrer">IETF CFRG</a><span>the research group that reviews new primitives</span></li>
+      <li><a href="https://c2sp.org/" rel="noopener noreferrer">C2SP</a><span>community cryptography specifications</span></li>
+      <li><a href="https://github.com/C2SP/wycheproof" rel="noopener noreferrer">Wycheproof</a><span>test vectors for known attacks on implementations</span></li>
+      <li><a href="https://openssl-library.org/news/vulnerabilities/" rel="noopener noreferrer">OpenSSL vulnerabilities</a><span>the list</span></li>
+      <li><a href="https://www.openssh.com/security.html" rel="noopener noreferrer">OpenSSH security</a><span>the list</span></li>
+      <li><a href="https://gnupg.org/" rel="noopener noreferrer">GnuPG</a><span>news and security notes</span></li>
+      <li><a href="https://curl.se/docs/security.html" rel="noopener noreferrer">curl security</a><span>every flaw, with its history</span></li>
+      <li><a href="https://www.libressl.org/" rel="noopener noreferrer">LibreSSL</a><span>the OpenBSD fork of OpenSSL</span></li>
+      <li><a href="https://www.wireguard.com/" rel="noopener noreferrer">WireGuard</a><span>the protocol and its formal analysis</span></li>
+      <li><a href="https://www.schneier.com/" rel="noopener noreferrer">Schneier on Security</a><span>commentary</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-chains">
+  <p class="sec">11 · 13 links</p>
+  <h2>Bitcoin, Ethereum, Algorand, Hedera</h2>
+  <p class="key">The primary pages for the chains this report labels.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">Bitcoin Core security advisories · Bitcoin Optech · bitcoin-dev list · Delving Bitcoin · Bitcoin improvement proposals · Ethereum improvement proposals · and 7 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://bitcoincore.org/en/security-advisories/" rel="noopener noreferrer">Bitcoin Core security advisories</a><span>disclosed flaws by version</span></li>
+      <li><a href="https://bitcoinops.org/" rel="noopener noreferrer">Bitcoin Optech</a><span>weekly technical newsletter</span></li>
+      <li><a href="https://groups.google.com/g/bitcoindev" rel="noopener noreferrer">bitcoin-dev list</a><span>protocol discussion</span></li>
+      <li><a href="https://delvingbitcoin.org/" rel="noopener noreferrer">Delving Bitcoin</a><span>technical discussion</span></li>
+      <li><a href="https://github.com/bitcoin/bips" rel="noopener noreferrer">Bitcoin improvement proposals</a><span>the BIPs repository</span></li>
+      <li><a href="https://eips.ethereum.org/" rel="noopener noreferrer">Ethereum improvement proposals</a><span>the EIPs</span></li>
+      <li><a href="https://ethereum-magicians.org/" rel="noopener noreferrer">Ethereum Magicians</a><span>where EIPs are argued</span></li>
+      <li><a href="https://ethresear.ch/" rel="noopener noreferrer">ethresear.ch</a><span>research discussion</span></li>
+      <li><a href="https://blog.ethereum.org/" rel="noopener noreferrer">Ethereum Foundation blog</a><span>announcements</span></li>
+      <li><a href="https://github.com/algorand/go-algorand/releases" rel="noopener noreferrer">go-algorand releases</a><span>the node software</span></li>
+      <li><a href="https://github.com/algorandfoundation/specs" rel="noopener noreferrer">Algorand specifications</a><span>the protocol in writing</span></li>
+      <li><a href="https://status.hedera.com/" rel="noopener noreferrer">Hedera status</a><span>network status</span></li>
+      <li><a href="https://hiero.org/" rel="noopener noreferrer">Hiero</a><span>the open-source code base of Hedera</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-bsd">
+  <p class="sec">12 · 6 links</p>
+  <h2>Neighbouring systems</h2>
+  <p class="key">Open systems whose advisories often arrive first.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">OpenBSD errata · FreeBSD security · NetBSD security · Xen security advisories · QEMU security · coreboot</span></summary>
+    <ul class="linklist">
+      <li><a href="https://www.openbsd.org/errata.html" rel="noopener noreferrer">OpenBSD errata</a><span>patches by release</span></li>
+      <li><a href="https://www.freebsd.org/security/" rel="noopener noreferrer">FreeBSD security</a><span>advisories</span></li>
+      <li><a href="https://www.netbsd.org/support/security/" rel="noopener noreferrer">NetBSD security</a><span>advisories</span></li>
+      <li><a href="https://xenbits.xen.org/xsa/" rel="noopener noreferrer">Xen security advisories</a><span>the hypervisor&#x27;s list</span></li>
+      <li><a href="https://www.qemu.org/contribute/security-process/" rel="noopener noreferrer">QEMU security</a><span>the process and contacts</span></li>
+      <li><a href="https://www.coreboot.org/" rel="noopener noreferrer">coreboot</a><span>open firmware</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="w-rights">
+  <p class="sec">13 · 7 links</p>
+  <h2>Watchdogs for rights and for open source</h2>
+  <p class="key">Who watches law, policy and licence.</p>
+  <details class="more">
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">Electronic Frontier Foundation · Free Software Foundation · Software Freedom Conservancy · Open Source Initiative · Citizen Lab · Tor Project · and 1 more</span></summary>
+    <ul class="linklist">
+      <li><a href="https://www.eff.org/" rel="noopener noreferrer">Electronic Frontier Foundation</a><span>digital rights</span></li>
+      <li><a href="https://www.fsf.org/" rel="noopener noreferrer">Free Software Foundation</a><span>software freedom</span></li>
+      <li><a href="https://sfconservancy.org/" rel="noopener noreferrer">Software Freedom Conservancy</a><span>licence enforcement and project homes</span></li>
+      <li><a href="https://opensource.org/" rel="noopener noreferrer">Open Source Initiative</a><span>keeper of the open-source definition</span></li>
+      <li><a href="https://citizenlab.ca/" rel="noopener noreferrer">Citizen Lab</a><span>research on surveillance and spyware</span></li>
+      <li><a href="https://www.torproject.org/" rel="noopener noreferrer">Tor Project</a><span>anonymity software and research</span></li>
+      <li><a href="https://archive.org/" rel="noopener noreferrer">Internet Archive</a><span>the record of what pages said</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="rule">
+  <p class="sec">14 · The rule</p>
+  <h2>How this list is kept</h2>
+  <div class="col">
+    <p>The list favours open-source projects, public bodies and community records, because their evidence can be read again by anyone. A link is a pointer, and it is no endorsement of everything a site says. Every link answered when this page was made on 31 December 2026, except three that refuse automated checks and were left in because they are primary: the CISA catalogue, DefiLlama and OONI Explorer.</p>
+    <p>Words matter here. A person who breaks into a system without permission is a cracker or an attacker. A hacker is a builder. Most of the people behind these projects are hackers in that sense.</p>
+    <p><a class="go fill" href="index.html">The report</a><a class="go" href="references.html">References</a><a class="go" href="answers.html">Answers in depth</a><a class="go" href="icebreaker/index.html">icebreaker</a></p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Quantum aware verifiable proof.</p>
+    <p><a href="https://github.com/cypherpunk2048">github.com/cypherpunk2048</a> · <a href="https://github.com/cypherpunk4096">github.com/cypherpunk4096</a> · <a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a> · <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> · <a href="https://bankon.pythai.net">bankon.pythai.net</a> · <a href="https://github.com/Professor-Codephreak">Professor Codephreak</a></p>
+    <p><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a>: objective accuracy in measurement. Every amount is a whole number of 10<sup>−18</sup>, kept exact and never rounded, at one address on every chain it is on. <a href="https://scientific.pythai.net/">scientific.pythai.net</a></p>
+    <p>Pages: <a href="index.html">the report</a> · <a href="answers.html">answers in depth</a> · <a href="waas.html">BANKON BTC WaaS</a> · <a href="watch.html">watch</a> · <a href="references.html">references</a> · <a href="icebreaker/index.html">icebreaker</a> · <a href="updates.xml">updates (Atom)</a> · <a href="watch.opml">feed list (OPML)</a></p>
+    <p>CC0. Adopt it, extend it, hold the line. For language models and agents: <a href="llms.txt">llms.txt</a> · <a href="REPORT.md">REPORT.md</a> · <a href="sitemap.xml">sitemap</a> · <a href="#latest">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="site.js?v=7abeb515"></script>
+</body>
+</html>

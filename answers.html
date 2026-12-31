@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-theme="cypherpunk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers in depth: ten questions on quantum computers, Bitcoin, Ethereum and post-quantum signatures | cypherpunk4096</title>
+<meta name="description" content="Ten questions about the quantum transition answered at three depths: short, detailed, and a full account at research level with the mathematics, the resource estimates and links to the primary papers and standards.">
+<meta name="author" content="Professor Codephreak">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://cypherpunk.pythai.net/answers.html">
+<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Security updates from major open sources" href="updates.xml">
+<meta name="theme-color" content="#08070d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cypherpunk.pythai.net">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Answers in depth: ten questions on quantum computers, Bitcoin, Ethereum and post-quantum signatures">
+<meta property="og:description" content="Ten questions about the quantum transition answered at three depths: short, detailed, and a full account at research level with the mathematics, the resource estimates and links to the primary papers and standards.">
+<meta property="og:url" content="https://cypherpunk.pythai.net/answers.html">
+<meta property="og:image" content="https://cypherpunk.pythai.net/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quantum compliance architecture: label it by what it runs. cypherpunk2048 and cypherpunk4096.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Answers in depth: ten questions on quantum computers, Bitcoin, Ethereum and post-quantum signatures">
+<meta name="twitter:description" content="Ten questions about the quantum transition answered at three depths: short, detailed, and a full account at research level with the mathematics, the resource estimates and links to the primary papers and standards.">
+<meta name="twitter:image" content="https://cypherpunk.pythai.net/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Answers in depth: ten questions on quantum computers, Bitcoin, Ethereum and post-quantum signatures","description":"Ten questions about the quantum transition answered at three depths: short, detailed, and a full account at research level with the mathematics, the resource estimates and links to the primary papers and standards.","url":"https://cypherpunk.pythai.net/answers.html","isPartOf":{"@type":"WebSite","name":"cypherpunk.pythai.net","url":"https://cypherpunk.pythai.net/"},"dateModified":"2026-12-31","inLanguage":"en","license":"https://creativecommons.org/publicdomain/zero/1.0/","author":{"@type":"Person","name":"Professor Codephreak","url":"https://github.com/Professor-Codephreak"}}</script>
+<link rel="stylesheet" href="site.css?v=f2709146">
+<script>
+// the chosen style is set before the page paints; cypherpunk when nothing is saved
+(function(){var ok=["cypherpunk","algofi","terminal","paper"],t=null;try{t=localStorage.getItem("cypherpunk.style")}catch(e){}document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:"cypherpunk")})();
+</script>
+</head>
+<body>
+<a class="skip" href="#how">Skip to the page</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="home" href="index.html">cypherpunk<b>.</b>pythai<b>.</b>net</a>
+    <span class="links"><a href="index.html">the report</a><a href="answers.html" aria-current="page">answers in depth</a><a href="waas.html">BANKON BTC WaaS</a><a href="watch.html">watch</a><a href="references.html">references</a><a href="icebreaker/index.html">icebreaker</a><a href="llms.txt">llms.txt</a></span>
+    <details class="styles stylepick">
+      <summary><span class="lab" id="styles-lab">Style</span><b data-style-name>cypherpunk</b></summary>
+      <div class="tabs" role="radiogroup" aria-labelledby="styles-lab">
+        <button type="button" role="radio" aria-checked="true" data-style="cypherpunk">cypherpunk</button><button type="button" role="radio" aria-checked="false" data-style="algofi">algofi</button><button type="button" role="radio" aria-checked="false" data-style="terminal">terminal</button><button type="button" role="radio" aria-checked="false" data-style="paper">paper</button>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="ticker" role="region" aria-label="Warnings and events from the sources we watch" hidden>
+  <a class="tk-lab" href="watch.html#latest">Watch</a>
+  <div class="tk-view"><ul class="tk-run" data-ticker></ul></div>
+  <button type="button" class="tk-pause" aria-pressed="false">pause</button>
+</div>
+
+<header class="top sub">
+  <div class="wrap">
+    <p class="docline"><span>Questions and answers</span><span>31 December 2026</span><span>cypherpunk2048 · cypherpunk4096</span></p>
+    <h1>Answers in depth: <span>short, then detailed, then in full.</span></h1>
+    <p class="lede">The ten questions from the report, each taken further. First the answer in more detail, then a full account at research level: the algorithm, the numbers, what is proved and what is estimated, and where to read on.</p>
+    <p class="by"><a href="index.html">Back to the report</a> · By Professor Codephreak</p>
+  </div>
+</header>
+
+<div class="wrap shell">
+<nav class="toc" aria-label="Contents">
+  <p class="toch">On this page</p>
+  <ol>
+    <li><a href="#how">How to read this page</a></li>
+    <li><a href="#q-what-is-quantum-compliance">What is quantum compliance?</a></li>
+    <li><a href="#q-is-bitcoin-quantum-resistant">Is Bitcoin quantum-resistant?</a></li>
+    <li><a href="#q-is-ethereum-quantum-resistant">Is Ethereum quantum-resistant?</a></li>
+    <li><a href="#q-which-chain-post-quantum-accounts">Which chain do these standards use for post-quantum accounts?</a></li>
+    <li><a href="#q-has-a-quantum-computer-broken-rsa-or-bitcoin">Has a quantum computer broken RSA or Bitcoin?</a></li>
+    <li><a href="#q-what-is-harvest-now-decrypt-later">What is harvest now, decrypt later?</a></li>
+    <li><a href="#q-what-is-crypto-agility">What is crypto-agility?</a></li>
+    <li><a href="#q-quantum-ready-vs-quantum-resistant">What is the difference between quantum-ready and quantum-resistant?</a></li>
+    <li><a href="#q-does-aes-256-or-sha-256-need-replacing">Does AES-256 or SHA-256 need replacing?</a></li>
+    <li><a href="#q-how-do-i-certify-my-own-project">How do I certify my own project?</a></li>
+  </ol>
+  <p class="tocp">Pages</p>
+  <ul>
+    <li><a href="index.html">The report</a></li>
+    <li><a href="answers.html" aria-current="page">Answers in depth</a></li>
+    <li><a href="waas.html">BANKON BTC WaaS</a></li>
+    <li><a href="watch.html">Watch</a></li>
+    <li><a href="references.html">References</a></li>
+    <li><a href="icebreaker/index.html">Icebreaker</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="how">
+  <p class="sec">00 · How to read this page</p>
+  <h2>Three depths for each question</h2>
+  <p class="key">The report gives the short answer. This page gives the longer one, and under it a full account written for a reader who wants the mathematics and the sources.</p>
+  <div class="col">
+    <p>Every question here is one of the ten in the report. The full accounts are folded. Open one, or all of them.</p>
+    <p class="acctools"><button type="button" data-acc="open">Open all</button><button type="button" data-acc="close">Close all</button></p>
+  </div>
+</section>
+
+<section id="q-what-is-quantum-compliance">
+  <p class="sec">01 · Question</p>
+  <h2>What is quantum compliance?</h2>
+<p class="key">Every place a system checks a signature can change its signature scheme without moving the assets it protects. It is a property of an interface, and it can be tested.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>The cypherpunk4096 standard writes this as commitment V and gives it three checks. The signature argument is a variable-length <code>bytes</code> value. A contract that signs is accepted through <a href="https://eips.ethereum.org/EIPS/eip-1271">ERC-1271</a>. The code that decides whether a signature is good sits at an address that can be replaced, and a replacement only takes effect after a delay that was published in advance.</p>
+<p>Each check answers one failure. A fixed 65-byte layout cannot hold a post-quantum signature, so the first check is about room. A system that only accepts keys cannot accept a smart account that carries its own scheme, so the second is about who may sign. A system whose only way to change scheme is to move every asset to a new contract will migrate late and all at once, so the third is about changing in the open.</p>
+<p>Compliance does not say which scheme runs today. That is the tier's job. A compliant contract on a classical chain is Tier-A, and it says so.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>A statement of the property.</strong> Take a contract with state <i>S</i> and an authorisation predicate Auth(<i>m</i>, σ, <i>id</i>) that decides whether signature σ on message <i>m</i> speaks for identity <i>id</i>. Commitment V asks for three things. (i) The type of σ is an unbounded byte string. (ii) When <i>id</i> is a contract, Auth calls <code>isValidSignature(bytes32 hash, bytes signature)</code> on it and accepts only the four-byte value <code>0x1626ba7e</code>, as ERC-1271 defines. (iii) The verification routine <i>V</i> is reached through a stored address, and the only transition that changes that address is one that was announced on chain at least Δ earlier, for a published Δ, and that leaves <i>S</i> otherwise unchanged. The third clause is the one that separates compliance from mere upgradeability: an instant setter satisfies "replaceable" and gives every holder zero time to react.</p>
+<p><strong>Why the type matters.</strong> The EVM's <code>ecrecover</code> precompile takes a 32-byte digest and the triple (<i>v</i>, <i>r</i>, <i>s</i>), 65 bytes in all, and costs 3,000 gas. The NIST signature standards are one to two orders of magnitude larger. In <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, ML-DSA-44 has a 1,312-byte public key and a 2,420-byte signature, ML-DSA-65 has 1,952 and 3,309, and ML-DSA-87 has 2,592 and 4,627. In <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>, SLH-DSA-SHA2-128s has a 32-byte public key and a 7,856-byte signature, and the fast variant 128f has a 17,088-byte signature. Falcon-1024 signatures are about 1,280 bytes with a 1,793-byte key. An ABI that names three fixed words cannot be widened after deployment, because the function selector is a hash of the type signature.</p>
+<p><strong>What it costs.</strong> Calldata is charged at up to 16 gas for each non-zero byte (<a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a>), so a 2,420-byte signature costs up to about 38,700 gas before any arithmetic is done, and a 7,856-byte one about 125,700. Verification itself has no precompile on Ethereum mainnet today, so it runs as ordinary contract code and costs far more than the data. Commitment V does not hide this. It asks that the door exists, and leaves the choice of scheme to the day it is used.</p>
+<p><strong>The security notion.</strong> The target is existential unforgeability under chosen-message attack (EUF-CMA) against a quantum adversary. During the change a hybrid verifier accepts only when a classical and a post-quantum signature both verify over the same message. A forger must then break both schemes, so the pair is unforgeable while either one is. The construction and its pitfalls, such as keeping the two signatures from being separated and replayed apart, are treated by <a href="https://eprint.iacr.org/2017/460">Bindel, Herath, McKague and Stebila</a>.</p>
+<p><strong>What the timelock does and does not do.</strong> The delay Δ gives detection, and it gives holders time to leave. It does not give prevention. The key that may queue a new verifier is itself a classical key in most systems today, so an attacker who could forge it could queue a hostile verifier. The published delay is what makes that visible before it takes effect, and it is why the administrative key belongs in the same inventory as every other key. A system has finished the change only when that key has moved to a reviewed post-quantum scheme and the old one is switched off.</p>
+<p><strong>What it is not.</strong> Compliance is a statement about one interface. It is silent on the chain's own transaction signatures, on consensus, and on the wallet that holds the key. Those are labelled by the tier, one rail at a time.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">cypherpunk4096 technical.md</a>, the normative text of commitment V and its checks</li>
+<li><a href="https://eips.ethereum.org/EIPS/eip-1271">ERC-1271</a>, the standard signature validation method for contracts</li>
+<li><a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> and <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>, parameter sets and sizes</li>
+<li><a href="https://eprint.iacr.org/2017/460">Transitioning to a quantum-resistant public key infrastructure</a>, on hybrid signatures</li>
+<li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a>, the calldata price</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-what-is-quantum-compliance">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-is-bitcoin-quantum-resistant">
+  <p class="sec">02 · Question</p>
+  <h2>Is Bitcoin quantum-resistant?</h2>
+<p class="key">No. Bitcoin signs with secp256k1, which Shor's algorithm breaks. The drafts that exist change how keys are shown, and none of them is active.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>A Bitcoin output is safe from a quantum attacker for as long as its public key has not been published. Outputs differ in when that happens. The oldest kind, pay-to-public-key, puts the key in the output itself. Address types that pay to a hash show the key only when the coin is spent. Taproot outputs carry a public key in the output again. An address that has been spent from once and then reused has shown its key for everything sent to it afterwards.</p>
+<p>So there are two attacks. The long one works on keys that sit on the chain and has all the time it wants. The short one must recover a key in the minutes between a transaction being broadcast and being mined, and then win a race with a conflicting spend. Every published estimate makes the long attack the first to become possible.</p>
+<p>BIP-360 is a draft for an output type that removes Taproot's key path, so that no public key sits on the chain before a spend. It adds no post-quantum signature. BIP-361 is a draft that would retire the old signatures in stages. Neither has been activated, so the label for Bitcoin signing is classical.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>The problem being solved.</strong> secp256k1 is the curve <i>y</i>² = <i>x</i>³ + 7 over the prime field with <i>p</i> = 2²⁵⁶ − 2³² − 977. Its group of points has prime order <i>n</i> close to 2²⁵⁶. A private key is an integer <i>k</i> below <i>n</i> and the public key is <i>Q</i> = <i>kG</i>. Recovering <i>k</i> from <i>Q</i> is the elliptic-curve discrete logarithm problem. The best classical method, Pollard's rho, needs about √(π<i>n</i>/4), near 2¹²⁸ group operations. Both ECDSA and the Schnorr signatures of BIP-340 rest on this one problem.</p>
+<p><strong>The quantum algorithm.</strong> Shor's method for discrete logarithms prepares a superposition over pairs (<i>a</i>, <i>b</i>), computes <i>aG</i> + <i>bQ</i> into a second register, and applies the quantum Fourier transform. The function is constant on lines <i>a</i> + <i>kb</i> = const, so a measurement returns a pair (<i>c</i>, <i>d</i>) with <i>d</i> = <i>kc</i> mod <i>n</i>, and <i>k</i> follows by one modular inverse. The <a href="icebreaker/index.html">icebreaker page</a> runs exactly this on a curve small enough to simulate. The whole cost is in doing elliptic-curve point addition reversibly.</p>
+<p><strong>What it would take.</strong> <a href="https://arxiv.org/abs/1706.06752">Roetteler, Naehrig, Svore and Lauter</a> (2017) gave the first complete circuit: at most 9<i>n</i> + 2⌈log₂ <i>n</i>⌉ + 10 logical qubits, which is 2,330 for a 256-bit curve, and at most 448<i>n</i>³ log₂ <i>n</i> + 4090<i>n</i>³ Toffoli gates, about 1.3 × 10¹¹. Later work traded qubits against gates: <a href="https://arxiv.org/abs/2001.09580">Häner and co-authors</a> (2020) reduced both, and <a href="https://arxiv.org/abs/2306.08585">Litinski</a> (2023) reached about 50 million Toffoli gates for a 256-bit key by spending more qubits. The 2026 estimate from <a href="https://arxiv.org/abs/2603.28846">Google Quantum AI</a> gives fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million, and under 500,000 physical qubits on the hardware it assumes. A 256-bit curve is a smaller target than RSA-2048 in every one of these papers.</p>
+<p><strong>Which coins are exposed.</strong> Three groups have their key on the chain at rest: pay-to-public-key and bare multisig outputs; pay-to-Taproot outputs, whose 32-byte witness program is an x-only public key; and every output of an address that has already signed once. Outputs that pay to a hash are covered by the hash until they are spent. HASH160 is RIPEMD-160 of SHA-256 and gives 160 bits, so a Grover search for a preimage needs on the order of 2⁸⁰ sequential evaluations of a deep circuit, which no published estimate treats as practical. The short attack on a key seen in the mempool needs the whole computation to finish inside roughly one block interval. Surveys of how many coins fall in each group differ, and the <a href="https://arxiv.org/abs/1710.10377">analysis by Aggarwal and co-authors</a> is the usual starting point.</p>
+<p><strong>What the drafts do.</strong> <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360</a>, Pay-to-Merkle-Root, defines an output that commits to the root of a script tree and has no key-path spend. That closes the long attack for coins moved into it and leaves room for post-quantum signature opcodes in the leaves, but it defines none. <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361</a> proposes a staged end to spending with the old signatures. Both are drafts. A change of this kind needs a soft fork, and nobody can honestly give a date for one.</p>
+<p><strong>What stays sound.</strong> Proof of work is SHA-256 applied twice. Grover's algorithm gives a quadratic speed-up in the number of hash evaluations, but each evaluation is a slow, error-corrected circuit and the search does not split well across machines, so mining is not where the risk lies.</p>
+<p><strong>What can be done now.</strong> Work around the signature: keep keys unexposed, do not reuse addresses, seal custody secrets under a hybrid of ML-KEM-768 and a classical exchange, and know what your own node is doing. That last part is what <a href="waas.html">BANKON BTC WaaS</a> is for. It is a diagnostics build, pending audit, and it does not make Bitcoin signing post-quantum.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://arxiv.org/abs/1706.06752">Quantum resource estimates for computing elliptic curve discrete logarithms</a> (Roetteler et al., 2017)</li>
+<li><a href="https://arxiv.org/abs/2603.28846">The 2026 secp256k1 estimate</a> (Google Quantum AI)</li>
+<li><a href="https://arxiv.org/abs/1710.10377">Quantum attacks on Bitcoin, and how to protect against them</a> (Aggarwal et al.)</li>
+<li><a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP-340</a>, <a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki">BIP-341</a>, <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360</a>, <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361</a></li>
+<li><a href="https://bitcoinops.org/en/topics/quantum-resistance/">Bitcoin Optech, quantum resistance</a>, the running record of the discussion</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-is-bitcoin-quantum-resistant">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-is-ethereum-quantum-resistant">
+  <p class="sec">03 · Question</p>
+  <h2>Is Ethereum quantum-resistant?</h2>
+<p class="key">No. Ordinary accounts sign with secp256k1 and validators sign with BLS. Account abstraction makes the account's scheme replaceable, which is quantum-ready, and the rest is a roadmap.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>Ethereum has three places where a curve is trusted. Accounts held by a key sign with secp256k1. Validators sign blocks and attestations with BLS signatures on the BLS12-381 curve. Data blobs are committed with KZG commitments on that same curve. Shor's algorithm applies to all three.</p>
+<p>A smart account under ERC-4337 checks its own signatures in contract code, so it can use any scheme. EIP-7702 lets a key-held account run such code, but the original key keeps its authority, so the classical key is still there. EIP-8141, a draft, would let an account switch that key off. It is not on mainnet.</p>
+<p>That is why the standards call Ethereum's account layer Tier-A: classical today, with a way to change. The label says nothing better about consensus.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>Accounts.</strong> An externally owned account's address is the last 20 bytes of the Keccak-256 hash of its public key. The key is hidden until the account sends its first transaction. From then on it is public, because ECDSA allows the key to be recovered from a signature and the message, which is what <code>ecrecover</code> does. Any account that has ever sent a transaction is therefore a long-attack target in the sense used for Bitcoin, and its assets cannot be protected by staying quiet.</p>
+<p><strong>Consensus.</strong> Validators use BLS signatures over BLS12-381, chosen because signatures from many validators aggregate into one. The security of BLS rests on discrete-logarithm-type assumptions in the pairing groups, which Shor's algorithm solves. A replacement has to keep aggregation at the scale of the whole validator set, and that is the hard research problem. The <a href="https://ethereum.org/roadmap/future-proofing/quantum-resistance/">Ethereum roadmap page on quantum resistance</a> describes the direction, which is hash-based signatures whose aggregation is done by a proof system that itself rests only on hashes.</p>
+<p><strong>Commitments.</strong> EIP-4844 blobs use KZG polynomial commitments. Their binding property depends on nobody knowing the secret exponent of the trusted setup. That exponent is a discrete logarithm of public setup points, so a quantum attacker could compute it and open a commitment to anything. Hash-based commitment schemes of the kind used in STARKs do not have this weakness, at a cost in proof size.</p>
+<p><strong>What account abstraction gives.</strong> <a href="https://eips.ethereum.org/EIPS/eip-4337">ERC-4337</a> moves signature checking into the account's <code>validateUserOp</code>, so the scheme is a matter of contract code. <a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> lets an existing key-held account point at contract code. It does not remove the key: a transaction signed with the secp256k1 key can still act for the account and can replace the delegation. A 7702 account with a post-quantum verifier is therefore protected only against attackers who do not hold the old key, and a quantum attacker is exactly one who can derive it.</p>
+<p><strong>The draft that addresses it.</strong> <a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141</a>, Frame Transaction, was a draft when read on 31 December 2026 and was listed for the Hegotá fork in <a href="https://eips.ethereum.org/EIPS/eip-8081">EIP-8081</a>. As drafted it lets an account's validation run as a frame of the transaction, lets the ECDSA path be turned off, and specifies a hash-based verifier. That verifier is a hash-based design and is not the SLH-DSA of FIPS 205, and the draft says its parameters may change. Under CP2048-QR a scheme outside the NIST standards does not earn Tier-Q by itself, and nothing earns it before it is live on mainnet.</p>
+<p><strong>Where that leaves the label.</strong> A contract that takes <code>bytes</code>, honours ERC-1271 and keeps its verifier behind a published timelock meets commitment V on Ethereum today. The rail it sits on is still Tier-A, because the transaction that carries the call is signed with secp256k1 and ordered by validators who sign with BLS.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://ethereum.org/roadmap/future-proofing/quantum-resistance/">ethereum.org, quantum resistance on the roadmap</a></li>
+<li><a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141</a>, <a href="https://eips.ethereum.org/EIPS/eip-8081">EIP-8081</a>, <a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a>, <a href="https://eips.ethereum.org/EIPS/eip-4337">ERC-4337</a>, <a href="https://eips.ethereum.org/EIPS/eip-4844">EIP-4844</a></li>
+<li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">CP2048-QR RAILS.md</a>, the tier each rail declares</li>
+<li><a href="https://ethresear.ch/">ethresear.ch</a>, where the signature and aggregation research is argued in the open</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-is-ethereum-quantum-resistant">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-which-chain-post-quantum-accounts">
+  <p class="sec">04 · Question</p>
+  <h2>Which chain do these standards use for post-quantum accounts?</h2>
+<p class="key">Algorand. Its state proofs have been signed with Falcon since 2022, and native Falcon-1024 accounts are live on mainnet for those who choose them. Its consensus voting is still classical.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>Tier-Q asks for one thing: a NIST post-quantum signature scheme running on that rail's mainnet now. Algorand is the rail where that bar can be reached at the account layer. An account of the new type is controlled by a Falcon-1024 key, and the network checks the Falcon signature itself. No rail in the report's status table is certified Tier-Q yet, because the wallet on that rail still signs with Ed25519 today.</p>
+<p>The claim has an edge, and the standards keep to it. Ordinary Algorand accounts still sign with Ed25519. The votes that agree on each block, and the function that picks who votes, are classical. So the true sentence names the layer: post-quantum accounts, on a chain whose consensus is not yet post-quantum.</p>
+<p>Falcon is the scheme NIST selected and has not yet published as a final standard. The draft, FIPS 206, is still in development.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>The scheme.</strong> Falcon is a hash-and-sign lattice signature in the framework of <a href="https://eprint.iacr.org/2007/432">Gentry, Peikert and Vaikuntanathan</a>, instantiated on NTRU lattices. It works in the ring ℤ[<i>x</i>]/(<i>x</i>ⁿ + 1) modulo <i>q</i> = 12289, with <i>n</i> = 1024 for the larger parameter set. The private key is a short basis (<i>f</i>, <i>g</i>, <i>F</i>, <i>G</i>) with <i>fG</i> − <i>gF</i> = <i>q</i>, and the public key is <i>h</i> = <i>g</i>/<i>f</i> mod <i>q</i>. To sign, the message and a salt are hashed to a point <i>c</i> of the ring, and the signer uses the short basis as a trapdoor to sample a short pair (<i>s</i>₁, <i>s</i>₂) with <i>s</i>₁ + <i>s</i>₂<i>h</i> = <i>c</i>. The verifier recomputes <i>s</i>₁ and checks that the pair is short. Unforgeability reduces to the short integer solution problem over NTRU lattices in the random-oracle model.</p>
+<p><strong>Why it was chosen here, and its difficulty.</strong> Falcon has the smallest combined key and signature of the NIST lattice signatures: about 1,280 bytes of signature and a 1,793-byte key at the level-5 parameter set, against 4,627 and 2,592 for ML-DSA-87. That matters on a chain where every byte is stored by every node. The price is the sampler. Signing needs a discrete Gaussian sample over a lattice, done by fast Fourier sampling with floating-point arithmetic, and it is hard to make that constant-time and bit-for-bit the same on every processor. This is one reason the standard, FN-DSA in <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">FIPS 206</a>, was still in development when this page was written. Verification uses integers only and has none of that difficulty, which is the half a chain has to run.</p>
+<p><strong>State proofs.</strong> Since 2022 Algorand has produced state proofs: compact certificates, in the construction of <a href="https://eprint.iacr.org/2020/1568">Micali, Reyzin, Vlachos, Wahby and Zeldovich</a>, in which a stake-weighted sample of participants signs a commitment to a span of the ledger with Falcon keys. A light client or another chain can check the certificate with hash evaluations and Falcon verifications and without trusting any classical signature. This protects the record of what the chain decided. It does not protect the deciding.</p>
+<p><strong>Native accounts.</strong> Consensus version 42 enables a Falcon-1024 account type, merged in <a href="https://github.com/algorand/go-algorand/pull/6639">go-algorand pull request 6639</a> and shipped in <a href="https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable">release 5.0.0</a>. Existing accounts are unchanged, which is why this report calls it opt-in. That word is the report's own description, and the report's source list says so.</p>
+<p><strong>What is still classical.</strong> Block proposal and voting use Ed25519 participation keys. Committee selection uses a verifiable random function built on the same curve. A quantum attacker who could derive those keys could forge votes and could compute who will be selected. An account being post-quantum does not change that, so a claim of quantum resistance for Algorand as a whole would be the overclaim CP2048-QR forbids.</p>
+<p><strong>From a phrase to a key.</strong> <a href="https://github.com/cypherpunk4096/dmnemonic">dmnemonic</a> derives Falcon-1024 keys from a mnemonic phrase, so an account of this type can be backed up as words. Its own QUANTUM.md says what the derivation rests on.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://algorand.co/blog/how-algorand-uses-post-quantum-signatures">Algorand, how Algorand uses post-quantum signatures</a></li>
+<li><a href="https://falcon-sign.info/">falcon-sign.info</a>, the specification and reference code</li>
+<li><a href="https://eprint.iacr.org/2020/1568">Compact certificates of collective knowledge</a>, the basis of state proofs</li>
+<li><a href="https://dev.algorand.co/concepts/protocol/state-proofs/">Algorand developer documentation, state proofs</a></li>
+<li><a href="https://github.com/algorand/go-algorand/blob/master/config/consensus.go">go-algorand config/consensus.go</a>, where the consensus versions are set</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-which-chain-post-quantum-accounts">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-has-a-quantum-computer-broken-rsa-or-bitcoin">
+  <p class="sec">05 · Question</p>
+  <h2>Has a quantum computer broken RSA or Bitcoin?</h2>
+<p class="key">No. The largest numbers factored with Shor's algorithm on real hardware are 15 and 21. What has changed is the estimate of what a machine would need, and it keeps falling.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>Shor's algorithm was published in 1994. It has been run on hardware only at sizes where the answer is known in advance: 15 in 2001 and 21 in 2012. Reports of larger numbers use other methods that are not known to scale.</p>
+<p>The useful measure is the number of error-corrected qubits a machine can run and for how long. In 2019 the estimate for RSA-2048 was 20 million noisy qubits for eight hours. In 2025 it was under one million for under a week. In 2026 the estimate for Bitcoin's curve was under 500,000. No machine today runs one error-corrected qubit at the quality those papers assume for thousands.</p>
+<p>The standards therefore plan by trigger and give no date. They list what would start each step, and they act now on the data that cannot be recalled later.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>The algorithm.</strong> <a href="https://arxiv.org/abs/quant-ph/9508027">Shor's algorithm</a> reduces factoring <i>N</i> to finding the order <i>r</i> of a random <i>a</i> modulo <i>N</i>. It prepares a superposition over exponents <i>x</i>, computes <i>aˣ</i> mod <i>N</i>, and applies the quantum Fourier transform, after which a measurement gives an integer close to a multiple of 2ᵐ/<i>r</i>. Continued fractions recover <i>r</i>, and gcd(<i>a</i>^(<i>r</i>/2) ± 1, <i>N</i>) gives a factor with good probability. Nearly all of the cost is the modular exponentiation, done reversibly.</p>
+<p><strong>What the experiments showed.</strong> <a href="https://arxiv.org/abs/quant-ph/0112176">Vandersypen and co-authors</a> factored 15 with seven nuclear spins in 2001. <a href="https://arxiv.org/abs/1111.4147">Martín-López and co-authors</a> factored 21 with photons in 2012, reusing one qubit. Both circuits were simplified using facts about the answer. <a href="https://arxiv.org/abs/1301.7007">Smolin, Smith and Vargo</a> showed how far that goes: with such simplification, numbers of any size can be "factored" with two qubits. So the size of the number in a demonstration measures very little, and the record of 21 has stood because nobody gains by raising it that way. This report's source list notes that the record itself was not settled from a primary page.</p>
+<p><strong>Why hardware is the limit.</strong> A useful run needs around 10⁹ to 10¹¹ gates. Physical gates fail about once in a thousand. The gap is closed by error correction. In the surface code a logical qubit is a patch of about 2<i>d</i>² physical qubits for code distance <i>d</i>, and the logical error per round falls roughly as (<i>p</i>/<i>p</i>ₜₕ)^((<i>d</i>+1)/2), where <i>p</i> is the physical error rate and <i>p</i>ₜₕ, near one percent, is the threshold (<a href="https://arxiv.org/abs/1208.0928">Fowler and co-authors</a>). At <i>p</i> = 10⁻³ a distance in the mid-twenties is needed, which is over a thousand physical qubits for each logical one, and the Toffoli gates need further factories. In 2024 <a href="https://arxiv.org/abs/2408.13687">Google reported</a> a distance-7 surface-code memory below threshold, with the logical error falling by a factor of about two for each step of two in distance. That is one logical qubit holding a value. It is the first rung, and the estimates below assume thousands of them computing.</p>
+<p><strong>The estimates.</strong> <a href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå</a> (2019): RSA-2048 in eight hours with 20 million noisy qubits. <a href="https://arxiv.org/abs/2505.15917">Gidney</a> (2025): fewer than one million noisy qubits and less than a week, with the same assumed hardware, by using approximate residue arithmetic following <a href="https://eprint.iacr.org/2024/222">Chevignard, Fouque and Schrottenloher</a>. For 256-bit curves the figures are lower again, as given under the Bitcoin question. <a href="https://arxiv.org/abs/2308.06572">Regev's 2023 algorithm</a> lowers the gate count asymptotically and raises the qubit count, and has not yet beaten these concrete numbers. Each paper states its hardware assumptions, and the totals move with them.</p>
+<p><strong>How to read a falling estimate.</strong> The fall came from better algorithms on unchanged assumed hardware. Algorithmic progress costs nothing to deploy once a machine exists and it cannot be scheduled. That is the argument for acting on the things that are fixed today, namely what is already recorded and which keys are already public, and against waiting for a date.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="index.html#evidence">How they break: the evidence</a> (in the report), with the toy run</li>
+<li><a href="icebreaker/index.html">icebreaker</a>, the same arithmetic on your own machine</li>
+<li><a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a></li>
+<li><a href="https://arxiv.org/abs/1301.7007">Pretending to factor large numbers on a quantum computer</a></li>
+<li><a href="https://arxiv.org/abs/2408.13687">Quantum error correction below the surface code threshold</a></li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-has-a-quantum-computer-broken-rsa-or-bitcoin">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-what-is-harvest-now-decrypt-later">
+  <p class="sec">06 · Question</p>
+  <h2>What is harvest now, decrypt later?</h2>
+<p class="key">An adversary records encrypted data and public keys today and keeps them until a quantum computer can break them. Nothing has to be broken now for the damage to be done now.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>Encryption and signatures fail in different ways. A recorded ciphertext can be opened years later if the key exchange that protected it is broken later. A signature cannot be forged backwards in time: to forge, the attacker needs the machine while the key still matters.</p>
+<p>On a blockchain the second case becomes the first. A public key written to a chain stays there, and the assets it guards stay too. Recording is free, because the chain is the recording. So keys that are already public must move before the machine exists, and anything sealed on a public chain comes first, because it can never be withdrawn.</p>
+<p>The defence for data in transit is a hybrid key exchange: a classical exchange and ML-KEM together, so that the secret holds while either one does. It is already the default in widely used open software.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>The model.</strong> The adversary is passive today and quantum later. It stores the transcript of a key exchange and the ciphertext that follows. When it gains the ability to solve discrete logarithms, it recovers the shared secret from the transcript and decrypts. Forward secrecy does not help: it protects past sessions against later theft of a long-term key, and here the session's own ephemeral exchange is what gets solved.</p>
+<p><strong>The planning inequality.</strong> <a href="https://eprint.iacr.org/2015/1075">Mosca</a> put it in three numbers. Let <i>x</i> be how long the data must stay secret, <i>y</i> how long the migration takes, and <i>z</i> the time until a machine exists. If <i>x</i> + <i>y</i> &gt; <i>z</i>, some data will be exposed. Nobody knows <i>z</i>. For anything sealed on a public chain <i>x</i> has no end, since the record cannot be deleted. The only term under the builder's control is <i>y</i>, which is the argument for starting with what is being recorded now.</p>
+<p><strong>The construction that answers it.</strong> ML-KEM (<a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>) is a key-encapsulation mechanism whose security rests on the module learning-with-errors problem, with chosen-ciphertext security obtained by a Fujisaki–Okamoto transform. It is new compared with elliptic curves, so current practice is to combine the two. A combiner derives the session key from both shared secrets in such a way that the result is secure if either component is. The general theory is in <a href="https://eprint.iacr.org/2018/024">Giacon, Heuer and Poettering</a> and <a href="https://eprint.iacr.org/2018/903">Bindel and co-authors</a>. <a href="https://eprint.iacr.org/2024/039">X-Wing</a> is a concrete combiner of X25519 and ML-KEM-768 with a proof that uses a specific property of ML-KEM to keep the hash input small. The classical half costs 32 bytes and covers the case where a flaw is found in the lattice scheme or its implementation.</p>
+<p><strong>Evidence that this is taken seriously.</strong> OpenSSH made a hybrid of Streamlined NTRU Prime and X25519 its default key exchange in <a href="https://www.openssh.com/txt/release-9.0">release 9.0</a>, with the stated reason of protecting against recorded sessions being decrypted later, and added a hybrid with ML-KEM-768 in <a href="https://www.openssh.com/txt/release-9.9">release 9.9</a>. Signal added a post-quantum step to its initial key agreement in <a href="https://signal.org/docs/specifications/pqxdh/">PQXDH</a>. The TLS working group has a hybrid of X25519 and ML-KEM-768 in <a href="https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/">draft-ietf-tls-ecdhe-mlkem</a>.</p>
+<p><strong>Signatures, and why chains are a special case.</strong> In a session protocol a signature authenticates a handshake that is over in seconds, so a later break forges nothing useful. A blockchain account is different in two ways. Its public key is permanent and public once shown, and the thing it authorises, moving the balance, remains possible for as long as the balance is there. The harvest has already happened for every exposed key, and what remains is only the later step. NIST's transition schedule in <a href="https://csrc.nist.gov/pubs/ir/8547/final">IR 8547</a> reflects the same ordering of concerns for systems in general.</p>
+<p><strong>What the standards require.</strong> CP2048-QR asks for hybrid ML-KEM on anything sealed and recorded today, one key pair per connection, keys made and held by the client, and key derivation by HKDF-SHA-512. In the vault work described on the <a href="waas.html">BANKON BTC WaaS page</a>, custody secrets are sealed under ML-KEM-768 together with a classical exchange.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://eprint.iacr.org/2015/1075">Cybersecurity in an era with quantum computers: will we be ready?</a> (Mosca)</li>
+<li><a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, ML-KEM</li>
+<li><a href="https://eprint.iacr.org/2024/039">X-Wing: the hybrid KEM you've been looking for</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9794">RFC 9794</a>, terminology for post-quantum and traditional hybrid schemes</li>
+<li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">CP2048-QR STANDARD.md</a>, the adversaries and the rules</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-what-is-harvest-now-decrypt-later">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-what-is-crypto-agility">
+  <p class="sec">07 · Question</p>
+  <h2>What is crypto-agility?</h2>
+<p class="key">The signature scheme is a replaceable part and is never hard-wired into the protocol it secures. Post-quantum schemes will be replaced one day too, so the ability to change is the lasting requirement.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>Every widely used primitive has been retired or will be. MD5 and SHA-1 were replaced. Two candidates in the NIST post-quantum process, SIKE and Rainbow, were broken with ordinary computers in 2022, late in a public review that had lasted years. A system that welds one scheme into its data formats has to be rebuilt when that scheme falls.</p>
+<p>Agility has a cost. If two parties can choose a scheme, an attacker may try to make them choose the weak one. So agility has to come with a rule against silent downgrade: formats carry a version, old versions are refused once a new one is in force, and a change of verifier is announced before it takes effect.</p>
+<p>On a chain the tension is sharper, because the best contracts cannot be changed at all. The answer in these standards is an unchangeable core that never reads a signature, with one replaceable part, the verifier, behind a published timelock.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>The engineering principle.</strong> <a href="https://www.rfc-editor.org/rfc/rfc7696">RFC 7696</a> (BCP 201) states it for protocols: algorithms are named by identifiers, implementations can add and retire them, and there is a mandatory-to-implement set that changes over time. NIST's later guidance on the subject, <a href="https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-cryptographic-agility/final">CSWP 39</a>, extends this from protocols to applications, hardware and organisations, since the slowest part sets the pace of the whole change.</p>
+<p><strong>Why post-quantum makes it mandatory.</strong> The mathematics is younger. The supersingular isogeny scheme SIKE reached the fourth round of NIST's process and was then broken in about an hour on one core by <a href="https://eprint.iacr.org/2022/975">Castryck and Decru</a>. The multivariate scheme Rainbow was a third-round finalist when <a href="https://eprint.iacr.org/2022/214">Beullens</a> recovered keys in a weekend on a laptop. Neither break used a quantum computer. The schemes that were standardised rest on different problems and have survived more study, and that is evidence, which is weaker than proof. A design that assumes ML-DSA or Falcon is final repeats the mistake of assuming ECDSA was.</p>
+<p><strong>The attack agility invites.</strong> Negotiation creates a downgrade surface. The history of TLS has several cases where an active attacker steered both ends to an export-grade or otherwise weak option that both still accepted. The defences are known: authenticate the negotiation itself, remove retired options instead of merely deprecating them, and make formats self-describing so that a verifier can refuse by version. In the vault work on the <a href="waas.html">BANKON BTC WaaS page</a> the sealed envelopes carry a version, and the newer format is not opened by falling back to the older one.</p>
+<p><strong>Agility where code is immutable.</strong> A contract that holds value and can be upgraded by an administrator is not accepted by cypherpunk4096 at all, because the upgrade key is a larger risk than the scheme. Agility is therefore confined to a single indirection. The value-holding core has no signature logic. It asks a verifier address whether an authorisation is good. That address can change only through a transition that is announced on chain and waits out a published delay. The surface that can change is one address, the change is visible to everyone before it binds, and the assets do not move. <a href="https://github.com/cypherpunk4096/liqlocker">liqlocker</a> shows the limiting case: a timelock that never parses a signature has nothing to migrate.</p>
+<p><strong>What agility does not replace.</strong> Being able to move is different from having moved, with the old key switched off. A system can be perfectly agile and still be standing where it started, which is why the tier is declared separately from compliance.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://www.rfc-editor.org/rfc/rfc7696">RFC 7696</a>, guidelines for cryptographic algorithm agility</li>
+<li><a href="https://eprint.iacr.org/2022/975">An efficient key recovery attack on SIDH</a> and <a href="https://eprint.iacr.org/2022/214">Breaking Rainbow takes a weekend on a laptop</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ir/8413/upd1/final">NIST IR 8413</a>, the status report on the third round and why each scheme was chosen</li>
+<li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">CP2048-QR ROADMAP.md</a>, the forward path</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-what-is-crypto-agility">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-quantum-ready-vs-quantum-resistant">
+  <p class="sec">08 · Question</p>
+  <h2>What is the difference between quantum-ready and quantum-resistant?</h2>
+<p class="key">Quantum-ready means the system can swap in a post-quantum scheme and still runs a classical one. Quantum-resistant means a post-quantum scheme is running now on the layer being described. The standards forbid using the second word for the first thing.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>CP2048-QR turns the two words into tiers and adds a third. Tier-Q: a NIST post-quantum signature is live on that rail's mainnet. Tier-A: classical, with a pluggable verifier and a written path. Tier-C: classical and fixed, with an honest label and a plan.</p>
+<p>The tier belongs to the rail and is set by its weakest authorising layer. A contract with a post-quantum check inside it still rides in a transaction that a classical key signed, on a chain that classical keys order. It is Tier-A. A testnet run is not Tier-Q either, because nothing of value depends on it yet.</p>
+<p>The rule exists because the wrong word costs the reader money. Someone who reads "quantum-resistant" will stop planning to move.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>A definition that can be checked.</strong> Let <i>K</i> be the set of keys, any one of which, or any quorum of which, is enough to change who owns the value on a rail. That set is wider than the user's key. It includes the key that can replace a verifier, the keys that order and finalise transactions, and any bridge or oracle key whose word the contract accepts. The rail is quantum-resistant when every element of <i>K</i> is a key of a reviewed post-quantum scheme. It is quantum-ready when every classical element of <i>K</i> has a written, tested route to such a scheme that does not require the assets to move. This is a weakest-link statement. One classical key in <i>K</i> is enough to make the stronger word false.</p>
+<p><strong>Why the layers cannot be averaged.</strong> Security properties compose by conjunction. An account whose signature check is post-quantum, on a chain whose validators sign classically, is protected against theft by forgery of the account key and exposed to forgery of the validators' keys, which can censor, reorder and, with a large enough forged quorum, rewrite. Those are different harms with different remedies, and one adjective cannot carry both facts. The self-certification in CP2048-QR therefore has five lines and no summary word: tier, signature scheme and whether it is hybrid, symmetric and hash core, custody, and the path.</p>
+<p><strong>Three near misses.</strong> A scheme that rests only on hashes but was designed in-house is not a NIST standard and has not had that review, so it does not earn Tier-Q. A hash-based proof that is wrapped in a pairing-based proof for cheap checking is back on a curve at the last step. A post-quantum signature that runs on a test network shows the path works and protects nothing yet. Each of these is real progress, and each should be described in the words that fit it.</p>
+<p><strong>The vocabulary elsewhere.</strong> NIST writes "quantum-resistant" and "post-quantum" for algorithms. ETSI writes "quantum-safe". <a href="https://www.rfc-editor.org/rfc/rfc9794">RFC 9794</a> fixes terms for hybrids. None of them defines a word for a deployed system, and that gap is where loose marketing lives. CP2048-QR fills it for its own projects with a rule that can be tested by a third party: name the scheme and parameter set, and point at it running on mainnet.</p>
+<p><strong>A claim is a prediction.</strong> Each tier is a statement that can be shown false by one observation: a classical signature accepted where Tier-Q is claimed, or a verifier that cannot in fact be replaced where Tier-A is claimed. That is what makes the label worth more than an adjective, and it is why the <a href="index.html#status">status table</a> gives each rail's own declared tier with the date it was read.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">CP2048-QR STANDARD.md</a>, the tiers and the rule against overclaiming</li>
+<li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a>, the tier each rail declares</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9794">RFC 9794</a>, terminology for hybrid schemes</li>
+<li><a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a>, the transition schedule and its terms</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-quantum-ready-vs-quantum-resistant">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-does-aes-256-or-sha-256-need-replacing">
+  <p class="sec">09 · Question</p>
+  <h2>Does AES-256 or SHA-256 need replacing?</h2>
+<p class="key">No. Grover's algorithm at most halves the bit strength of a key search, which leaves AES-256 at about 128 bits, and it does not run well in parallel. The migration is about signatures and key exchange.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>Shor's algorithm breaks problems with hidden periodic structure, such as factoring and discrete logarithms. Ciphers and hash functions are built to have no such structure. The only general quantum tool against them is Grover's search, which finds one item among <i>N</i> in about √<i>N</i> steps.</p>
+<p>For a 256-bit key that is 2¹²⁸ steps, each a full run of the cipher as an error-corrected quantum circuit, one after another. A classical attacker with a million machines goes a million times faster. A Grover attacker with a million machines goes a thousand times faster. That is why 256-bit symmetric keys and 256-bit hashes are kept as they are.</p>
+<p>One caution. A strong cipher keyed through a classical key exchange is only as safe as that exchange. AES-256 does not protect a recorded session whose key was agreed with X25519 alone.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>The bound.</strong> <a href="https://arxiv.org/abs/quant-ph/9605043">Grover's algorithm</a> finds a marked item among <i>N</i> with about (π/4)√<i>N</i> evaluations of the function. <a href="https://arxiv.org/abs/quant-ph/9701001">Bennett, Bernstein, Brassard and Vazirani</a> proved that no quantum algorithm can do better than order √<i>N</i> for unstructured search, and <a href="https://arxiv.org/abs/quant-ph/9711070">Zalka</a> showed Grover's constant is optimal. The quadratic speed-up is therefore a ceiling for generic key search.</p>
+<p><strong>Parallelism.</strong> The √<i>N</i> evaluations are sequential. Splitting the search across <i>S</i> machines reduces the time by √<i>S</i>, where classical search gains a factor <i>S</i>. NIST built this into its security categories by bounding circuit depth: with a maximum depth between 2⁴⁰ and 2⁹⁶ gates, its <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)">evaluation criteria</a> put key recovery on AES-128 at about 2¹⁷⁰ divided by the depth limit in quantum gates, and on AES-256 at about 2²⁹⁸ divided by it. Category 1 is defined as "as hard as AES-128 key search" and category 5 as "as hard as AES-256", so the symmetric ciphers are the yardstick against which the post-quantum schemes are measured.</p>
+<p><strong>Concrete circuits.</strong> <a href="https://arxiv.org/abs/1512.04965">Grassl, Langenberg, Roetteler and Steinwandt</a> built reversible circuits for AES and counted a few thousand logical qubits for each key size. <a href="https://arxiv.org/abs/1910.01700">Jaques, Naehrig, Roetteler and Virdia</a> lowered the gate counts and studied the depth-limited case. Neither changes the conclusion: the qubit count is modest and the number of sequential operations is far out of reach.</p>
+<p><strong>Hash functions.</strong> For preimages Grover gives 2¹²⁸ on a 256-bit hash. For collisions the <a href="https://arxiv.org/abs/quant-ph/9705002">Brassard, Høyer and Tapp</a> algorithm reaches about 2^(<i>n</i>/3) queries, but it needs a quantum-accessible table of that size, and <a href="https://cr.yp.to/hash/collisioncost-20090823.pdf">Bernstein's cost analysis</a> argues that in any realistic accounting it does not beat classical parallel collision search at 2^(<i>n</i>/2). SHA-256 collision resistance therefore stays near 128 bits, SHA-512 and SHA3-512 near 256. HMAC and HKDF inherit the strength of the hash they are built on.</p>
+<p><strong>Where the symmetric side can still fail.</strong> Three places. First, key size: AES-128 falls to about 64 bits against an idealised Grover attacker, which the depth argument rescues in practice, and CP2048-QR simply asks for 256. Second, key establishment: a symmetric key agreed by a classical exchange can be recovered from the recorded exchange, whatever the cipher. Third, anything that looks symmetric and is in fact a curve underneath, such as a proof system that ends in a pairing. The inventory has to name what each key was derived from.</p>
+<p><strong>Why this matters for the signatures too.</strong> The conservative post-quantum signatures, SLH-DSA in FIPS 205 and the stateful schemes of <a href="https://csrc.nist.gov/pubs/sp/800/208/final">SP 800-208</a>, rest on nothing but the hash functions discussed here. Keeping the hash core sound is what makes them the fallback if a lattice scheme fails.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="https://arxiv.org/abs/quant-ph/9605043">A fast quantum mechanical algorithm for database search</a> (Grover)</li>
+<li><a href="https://arxiv.org/abs/quant-ph/9701001">Strengths and weaknesses of quantum computing</a> (Bennett et al.)</li>
+<li><a href="https://arxiv.org/abs/1910.01700">Implementing Grover oracles for quantum key search on AES and LowMC</a></li>
+<li><a href="https://cr.yp.to/hash/collisioncost-20090823.pdf">Cost analysis of hash collisions</a> (Bernstein)</li>
+<li><a href="https://csrc.nist.gov/pubs/fips/197/final">FIPS 197</a>, <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4</a>, <a href="https://csrc.nist.gov/pubs/fips/202/final">FIPS 202</a>, <a href="https://www.rfc-editor.org/rfc/rfc5869">RFC 5869</a></li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-does-aes-256-or-sha-256-need-replacing">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+<section id="q-how-do-i-certify-my-own-project">
+  <p class="sec">10 · Question</p>
+  <h2>How do I certify my own project?</h2>
+<p class="key">Publish five lines for each rail you run on, then run three checks on every interface that verifies a signature. Both standards are CC0 and need no permission.</p>
+<div class="col">
+<h3>In more detail</h3>
+<p>The five lines are the tier, the signature scheme and whether it is hybrid, the symmetric and hash core, who holds the keys, and the path to a post-quantum scheme. Write them once for each rail. A project on three chains has three sets, and they may differ.</p>
+<p>The three checks are for commitment V. The interface takes signatures as <code>bytes</code>. A contract signer passes through ERC-1271 in a test. The verifier can be replaced behind a published timelock, and the assets stay where they are when it is.</p>
+<p>Nobody issues a certificate. You publish the lines and the tests with a date, and anyone can run them. If a line stops being true, you change the line.</p>
+<details class="deep"><summary>The full account, at research level</summary><div class="deep-body">
+<p><strong>Start with an inventory.</strong> List every signature, key exchange, cipher, hash and proof system the project touches, including those of the chain, the wallet, the bridge and the build pipeline. Against each, write what Shor's algorithm or Grover's does to it. This is the step most projects skip, and it is where the surprises are: a library that still negotiates a classical exchange, an oracle whose word is accepted on one curve signature, an administrator key that can replace the verifier.</p>
+<p><strong>Declare per rail.</strong> The tier is a property of a rail, set by its weakest authorising layer. Declare exactly one tier for each, and for Tier-Q name the scheme and parameter set and where it runs on mainnet. A hybrid is declared as a hybrid, with both halves named.</p>
+<p><strong>Make each line a test.</strong> A claim that cannot fail carries no information. For the interface: a test that submits a signature longer than 65 bytes and is not rejected for its length. For contract signers: a test with a mock ERC-1271 signer that returns the magic value, and one that does not. For migration: a test that queues a new verifier, shows it has no effect before the delay, shows it takes effect after, and shows balances and ownership are identical on both sides. For the core: tests that the key derivation and the cipher are the ones named. Publish the commands, so that a stranger can repeat the result from a clean checkout.</p>
+<p><strong>Say what was and was not done.</strong> Use plain words for evidence. Tests passed, code was read, an address was derived again from its inputs: say those. The cypherpunk4096 standard reserves one word, "verified", for a single thing, which is deployed bytecode matched on a public block explorer against published source and compiler settings. An audit is called an audit, and work that has not had one says so. <a href="waas.html">BANKON BTC WaaS</a> carries the line "diagnostics build, pending audit" for that reason.</p>
+<p><strong>Report the stage reached.</strong> This part is a suggestion of this page and is not text of either standard. Being able to migrate is one stage of several. A ladder that works is: listed and tiered; sealed, with hybrid ML-KEM on whatever is recorded today; movable, behind a published timelock; hybrid, with both signatures required where value moves; moved, with the old key switched off; and Tier-Q, when the chain itself has changed. Give the number you are at and the triggers that would start the next one. Do not give a date for the machine.</p>
+<p><strong>Keep it current.</strong> Put the date on the declaration and read the outside facts again before each release. This report was checked against primary pages on 31 December 2026, and its <a href="references.html">reference page</a> lists the two statements that could not be settled that way.</p>
+<p><strong>The mark.</strong> The cypherpunk4096 mark is all-or-nothing across five commitments and belongs to a deployed artifact. Quantum compliance is the fifth. A project that meets it and not the others says exactly that. <a href="https://github.com/parsec-wallet/PARSEC">PARSEC</a> publishes that two of the five commitments are unmet and that it does not carry the mark, which is the standard working as intended.</p>
+<p class="qa-ref">Further material</p>
+<ul class="qa-links">
+<li><a href="index.html#checks">Five lines to publish, three things to test</a> (in the report)</li>
+<li><a href="index.html#adopt">Five steps for your own system</a> (in the report)</li>
+<li><a href="https://github.com/cypherpunk2048/quantum-standard">cypherpunk2048/quantum-standard</a> and <a href="https://github.com/cypherpunk4096/standard">cypherpunk4096/standard</a></li>
+<li><a href="https://github.com/cypherpunk4096/scientific">scientific</a>, the reference deployment, and <a href="https://scientific.pythai.net/">its deployment record</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1)">NIST SP 1800-38</a>, the draft practice guide on migrating, including finding where cryptography is used</li>
+</ul>
+</div></details>
+<p class="back"><a href="index.html#q-how-do-i-certify-my-own-project">Back to the short answer in the report</a></p>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Quantum aware verifiable proof.</p>
+    <p><a href="https://github.com/cypherpunk2048">github.com/cypherpunk2048</a> · <a href="https://github.com/cypherpunk4096">github.com/cypherpunk4096</a> · <a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a> · <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> · <a href="https://bankon.pythai.net">bankon.pythai.net</a> · <a href="https://github.com/Professor-Codephreak">Professor Codephreak</a></p>
+    <p><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a>: objective accuracy in measurement. Every amount is a whole number of 10<sup>−18</sup>, kept exact and never rounded, at one address on every chain it is on. <a href="https://scientific.pythai.net/">scientific.pythai.net</a></p>
+    <p>Pages: <a href="index.html">the report</a> · <a href="answers.html">answers in depth</a> · <a href="waas.html">BANKON BTC WaaS</a> · <a href="watch.html">watch</a> · <a href="references.html">references</a> · <a href="icebreaker/index.html">icebreaker</a> · <a href="updates.xml">updates (Atom)</a> · <a href="watch.opml">feed list (OPML)</a></p>
+    <p>CC0. Adopt it, extend it, hold the line. For language models and agents: <a href="llms.txt">llms.txt</a> · <a href="REPORT.md">REPORT.md</a> · <a href="sitemap.xml">sitemap</a> · <a href="#how">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="site.js?v=7abeb515"></script>
+</body>
+</html>

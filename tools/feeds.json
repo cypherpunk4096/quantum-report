@@ -1,0 +1,254 @@
+{
+ "note": "The sources tools/updates.php (on the site) and tools/updates.py (anywhere) read. tone: event = something that happened, with a loss where one is stated; warning = an advisory or a flaw; release = new software; note = writing and research. kind: xml = RSS or Atom; watcher = the public news file of watcher.pythai.net.",
+ "feeds": [
+  {
+   "group": "events",
+   "name": "WATCHER, exploits and losses",
+   "home": "https://watcher.pythai.net/news/",
+   "feed": "https://watcher.pythai.net/news/news.json",
+   "kind": "watcher",
+   "tone": "event",
+   "per": 8
+  },
+  {
+   "group": "linux",
+   "name": "kernel.org releases",
+   "home": "https://www.kernel.org/",
+   "feed": "https://www.kernel.org/feeds/kdist.xml",
+   "kind": "xml",
+   "tone": "release"
+  },
+  {
+   "group": "linux",
+   "name": "Linux kernel CVE announcements",
+   "home": "https://lore.kernel.org/linux-cve-announce/",
+   "feed": "https://lore.kernel.org/linux-cve-announce/new.atom",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "linux",
+   "name": "oss-security list",
+   "home": "https://www.openwall.com/lists/oss-security/",
+   "feed": "https://seclists.org/rss/oss-sec.rss",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "linux",
+   "name": "Debian security advisories",
+   "home": "https://www.debian.org/security/",
+   "feed": "https://www.debian.org/security/dsa",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "linux",
+   "name": "Arch Linux security advisories",
+   "home": "https://security.archlinux.org/",
+   "feed": "https://security.archlinux.org/advisory/feed.atom",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "linux",
+   "name": "Gentoo security advisories",
+   "home": "https://security.gentoo.org/glsa",
+   "feed": "https://security.gentoo.org/glsa/feed.rss",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "linux",
+   "name": "Fedora security updates",
+   "home": "https://bodhi.fedoraproject.org/updates/?type=security",
+   "feed": "https://bodhi.fedoraproject.org/rss/updates/?type=security",
+   "kind": "xml",
+   "tone": "release"
+  },
+  {
+   "group": "linux",
+   "name": "Alpine Linux news",
+   "home": "https://alpinelinux.org/",
+   "feed": "https://alpinelinux.org/atom.xml",
+   "kind": "xml",
+   "tone": "release"
+  },
+  {
+   "group": "linux",
+   "name": "LWN.net",
+   "home": "https://lwn.net/",
+   "feed": "https://lwn.net/headlines/rss",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "open source",
+   "name": "OpenSSF",
+   "home": "https://openssf.org/",
+   "feed": "https://openssf.org/feed/",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "open source",
+   "name": "Reproducible Builds",
+   "home": "https://reproducible-builds.org/",
+   "feed": "https://reproducible-builds.org/blog/index.rss",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "open source",
+   "name": "OpenSSL",
+   "home": "https://openssl-library.org/",
+   "feed": "https://openssl-library.org/post/index.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "open source",
+   "name": "RustSec advisories",
+   "home": "https://rustsec.org/",
+   "feed": "https://rustsec.org/feed.xml",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "open source",
+   "name": "Qubes OS",
+   "home": "https://www.qubes-os.org/",
+   "feed": "https://www.qubes-os.org/feed.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "open source",
+   "name": "Tails",
+   "home": "https://tails.net/",
+   "feed": "https://tails.net/news/index.en.atom",
+   "kind": "xml",
+   "tone": "release"
+  },
+  {
+   "group": "open source",
+   "name": "Tor Project",
+   "home": "https://www.torproject.org/",
+   "feed": "https://blog.torproject.org/feed.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "open source",
+   "name": "FreeBSD security advisories",
+   "home": "https://www.freebsd.org/security/",
+   "feed": "https://www.freebsd.org/security/rss.xml",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "open source",
+   "name": "OpenBSD Journal",
+   "home": "https://undeadly.org/",
+   "feed": "https://undeadly.org/cgi?action=rss",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "disclosure",
+   "name": "CERT/CC vulnerability notes",
+   "home": "https://www.kb.cert.org/vuls/",
+   "feed": "https://www.kb.cert.org/vuls/atomfeed/",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "disclosure",
+   "name": "Full Disclosure list",
+   "home": "https://seclists.org/fulldisclosure/",
+   "feed": "https://seclists.org/rss/fulldisclosure.rss",
+   "kind": "xml",
+   "tone": "warning"
+  },
+  {
+   "group": "disclosure",
+   "name": "Google Project Zero",
+   "home": "https://projectzero.google/",
+   "feed": "https://projectzero.google/feed.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "cryptography",
+   "name": "IACR ePrint archive",
+   "home": "https://eprint.iacr.org/",
+   "feed": "https://eprint.iacr.org/rss/rss.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "cryptography",
+   "name": "Post-Quantum Cryptography Alliance",
+   "home": "https://pqca.org/",
+   "feed": "https://pqca.org/feed/",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "cryptography",
+   "name": "Schneier on Security",
+   "home": "https://www.schneier.com/",
+   "feed": "https://www.schneier.com/feed/atom/",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "cryptography",
+   "name": "EFF",
+   "home": "https://www.eff.org/",
+   "feed": "https://www.eff.org/rss/updates.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "chains",
+   "name": "Bitcoin Core announcements",
+   "home": "https://bitcoincore.org/",
+   "feed": "https://bitcoincore.org/en/announcements.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "chains",
+   "name": "Bitcoin Core releases",
+   "home": "https://github.com/bitcoin/bitcoin/releases",
+   "feed": "https://github.com/bitcoin/bitcoin/releases.atom",
+   "kind": "xml",
+   "tone": "release"
+  },
+  {
+   "group": "chains",
+   "name": "Bitcoin Optech",
+   "home": "https://bitcoinops.org/",
+   "feed": "https://bitcoinops.org/feed.xml",
+   "kind": "xml",
+   "tone": "note"
+  },
+  {
+   "group": "chains",
+   "name": "go-algorand releases",
+   "home": "https://github.com/algorand/go-algorand/releases",
+   "feed": "https://github.com/algorand/go-algorand/releases.atom",
+   "kind": "xml",
+   "tone": "release"
+  },
+  {
+   "group": "chains",
+   "name": "Ethereum Foundation blog",
+   "home": "https://blog.ethereum.org/",
+   "feed": "https://blog.ethereum.org/feed.xml",
+   "kind": "xml",
+   "tone": "note"
+  }
+ ]
+}

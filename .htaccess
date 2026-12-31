@@ -1,0 +1,16 @@
+AddDefaultCharset utf-8
+AddType text/markdown .md
+AddType text/plain .txt
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# the icebreaker page moved from /break/ to /icebreaker/ on 2026-12-24
+RedirectMatch 301 ^/break(/(.*))?$ /icebreaker/$2
+# pages, scripts and stylesheets are checked with the server on every visit (the answer is "not changed"
+# when they are the same), so a visitor never runs last week's script against this week's page
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|mjs|css|py|txt|md|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

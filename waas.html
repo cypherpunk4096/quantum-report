@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="cypherpunk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BANKON BTC WaaS: a diagnostic extension and interface for Bitcoin Core | cypherpunk4096</title>
+<meta name="description" content="BANKON BTC WaaS by cypherpunk4096: a web console, a Qt desktop interface and I.C.E. for your own Bitcoin Core node. A diagnostics build, pending audit, with its quantum posture declared layer by layer.">
+<meta name="author" content="Professor Codephreak">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://cypherpunk.pythai.net/waas.html">
+<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Security updates from major open sources" href="updates.xml">
+<meta name="theme-color" content="#08070d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cypherpunk.pythai.net">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="BANKON BTC WaaS: a diagnostic extension and interface for Bitcoin Core">
+<meta property="og:description" content="BANKON BTC WaaS by cypherpunk4096: a web console, a Qt desktop interface and I.C.E. for your own Bitcoin Core node. A diagnostics build, pending audit, with its quantum posture declared layer by layer.">
+<meta property="og:url" content="https://cypherpunk.pythai.net/waas.html">
+<meta property="og:image" content="https://cypherpunk.pythai.net/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quantum compliance architecture: label it by what it runs. cypherpunk2048 and cypherpunk4096.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BANKON BTC WaaS: a diagnostic extension and interface for Bitcoin Core">
+<meta name="twitter:description" content="BANKON BTC WaaS by cypherpunk4096: a web console, a Qt desktop interface and I.C.E. for your own Bitcoin Core node. A diagnostics build, pending audit, with its quantum posture declared layer by layer.">
+<meta name="twitter:image" content="https://cypherpunk.pythai.net/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"BANKON BTC WaaS: a diagnostic extension and interface for Bitcoin Core","description":"BANKON BTC WaaS by cypherpunk4096: a web console, a Qt desktop interface and I.C.E. for your own Bitcoin Core node. A diagnostics build, pending audit, with its quantum posture declared layer by layer.","url":"https://cypherpunk.pythai.net/waas.html","isPartOf":{"@type":"WebSite","name":"cypherpunk.pythai.net","url":"https://cypherpunk.pythai.net/"},"dateModified":"2026-12-31","inLanguage":"en","license":"https://creativecommons.org/publicdomain/zero/1.0/","author":{"@type":"Person","name":"Professor Codephreak","url":"https://github.com/Professor-Codephreak"}}</script>
+<link rel="stylesheet" href="site.css?v=f2709146">
+<script>
+// the chosen style is set before the page paints; cypherpunk when nothing is saved
+(function(){var ok=["cypherpunk","algofi","terminal","paper"],t=null;try{t=localStorage.getItem("cypherpunk.style")}catch(e){}document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:"cypherpunk")})();
+</script>
+</head>
+<body>
+<a class="skip" href="#what">Skip to the page</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="home" href="index.html">cypherpunk<b>.</b>pythai<b>.</b>net</a>
+    <span class="links"><a href="index.html">the report</a><a href="answers.html">answers in depth</a><a href="waas.html" aria-current="page">BANKON BTC WaaS</a><a href="watch.html">watch</a><a href="references.html">references</a><a href="icebreaker/index.html">icebreaker</a><a href="llms.txt">llms.txt</a></span>
+    <details class="styles stylepick">
+      <summary><span class="lab" id="styles-lab">Style</span><b data-style-name>cypherpunk</b></summary>
+      <div class="tabs" role="radiogroup" aria-labelledby="styles-lab">
+        <button type="button" role="radio" aria-checked="true" data-style="cypherpunk">cypherpunk</button><button type="button" role="radio" aria-checked="false" data-style="algofi">algofi</button><button type="button" role="radio" aria-checked="false" data-style="terminal">terminal</button><button type="button" role="radio" aria-checked="false" data-style="paper">paper</button>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="ticker" role="region" aria-label="Warnings and events from the sources we watch" hidden>
+  <a class="tk-lab" href="watch.html#latest">Watch</a>
+  <div class="tk-view"><ul class="tk-run" data-ticker></ul></div>
+  <button type="button" class="tk-pause" aria-pressed="false">pause</button>
+</div>
+
+<header class="top sub">
+  <div class="wrap">
+    <p class="docline"><span>Ongoing work</span><span>31 December 2026</span><span>cypherpunk2048 · cypherpunk4096</span></p>
+    <h1>BANKON BTC WaaS: <span>see what your own Bitcoin Core node is doing.</span></h1>
+    <p class="lede">A diagnostic extension and interface for your own Bitcoin Core node, made by cypherpunk4096. Bitcoin's own signature cannot change yet, so its vault moves everything around that signature to post-quantum primitives.</p>
+    <p class="by"><a href="index.html">Back to the report</a> · By Professor Codephreak</p>
+  </div>
+</header>
+
+<div class="wrap shell">
+<nav class="toc" aria-label="Contents">
+  <p class="toch">On this page</p>
+  <ol>
+    <li><a href="#what">What it is</a></li>
+    <li><a href="#diagnostics">The diagnostic tool</a></li>
+    <li><a href="#posture">Quantum posture</a></li>
+    <li><a href="#branches">In progress</a></li>
+    <li><a href="#next">From here</a></li>
+  </ol>
+  <p class="tocp">Pages</p>
+  <ul>
+    <li><a href="index.html">The report</a></li>
+    <li><a href="answers.html">Answers in depth</a></li>
+    <li><a href="waas.html" aria-current="page">BANKON BTC WaaS</a></li>
+    <li><a href="watch.html">Watch</a></li>
+    <li><a href="references.html">References</a></li>
+    <li><a href="icebreaker/index.html">Icebreaker</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="what">
+  <p class="sec">01 · What it is</p>
+  <h2>An extension for your own node</h2>
+  <div class="col">
+    <p class="repo"><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">cypherpunk4096/BANKONBTCWaaS</a> · attaches to your own Bitcoin Core node, pinned at v31.0 in <a href="https://github.com/cypherpunk4096/bitcoin">cypherpunk4096/bitcoin</a></p>
+    <p><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> gives your own Bitcoin Core node wallets, diagnostics and a vault. Keys stay on your machine. It is not a standalone wallet and not a hosted service: without a running <code>bitcoind</code> it has nothing to attach to.</p>
+    <div class="notice" style="margin:0 0 22px"><strong>Status, as the repository states it</strong>An incomplete version, for diagnostic use only, pending cypherpunk audit completion. Do not rely on it for custody or mainnet transactions.</div>
+  </div>
+</section>
+
+<section id="diagnostics">
+  <p class="sec">02 · The diagnostic tool</p>
+  <h2>The diagnostic tool: an extension and interface for Bitcoin Core</h2>
+  <div class="col">
+    <p>Diagnostics are the part of the repository that is supported for use today, and they are the useful thing cypherpunk4096 has built here: a way to see what your own node is doing. The <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/README.md#diagnostics-first">README</a> describes these surfaces as read-only against the node, and each number says whether it is the live answer from the node or a count of events in a log window, because the two differ.</p>
+    <ul>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/console.md">Console</a></strong>, a web dashboard on <code>127.0.0.1:8090</code>: node health, sync, filesystem, and connection activity parsed from <code>debug.log</code>, so it still answers while the node is too busy with its first download of the chain to reply.</li>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/QTbankonQT.md">Qt desktop interface</a></strong>, started with <code>bankon qt</code>: sync, mempool and a projection of how long the disk will last; ₿TC.oracle, a clock kept on Bitcoin blocks, with the figures for each block from <code>getblockstats</code> in whole satoshis; peers on a map; and a control tab that starts and stops the node.</li>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/ICE.md">I.C.E.</a></strong>: holds the processor cool and can switch the radios off for an air gap, with firewall diagnostics and a live transaction monitor that reads the node's own ZMQ <code>rawtx</code> feed on the machine.</li>
+      <li><strong>Measured on the machine</strong>: fees sampled every five minutes and each process's memory every minute into bounded local logs; peer efficiency every minute; and which peer announced each block first.</li>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/USAGE.md">Install</a></strong>: one installer that skips what is present and has a dry run. It can fetch Bitcoin Core v31 and check it against <code>SHA256SUMS</code>. A pruned node is supported (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/PRUNING.md">PRUNING.md</a>).</li>
+    </ul>
+    <p>The wallet side is in the same repository: keys are made in the browser, the node holds watch-only descriptors and builds unsigned transactions, and you sign locally. It is tested on regtest (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/testing.md">docs/testing.md</a>), and the repository asks you to treat everything beyond diagnostics as unaudited. Code that holds keys is GPLv3 and the rest is MIT (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/POLICY.md">POLICY.md</a>). More: <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/NAV.md">the documentation index</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/bitcoin-core-rpc.md">how it talks to Bitcoin Core</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/CHANGELOG.md">the changelog</a>.</p>
+  </div>
+</section>
+
+<section id="posture">
+  <p class="sec">03 · Quantum posture</p>
+  <h2>The vault's quantum posture</h2>
+  <div class="col">
+    <p>Its vault declares a quantum posture against CP2048-QR in <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md"><code>bankon-vault/SECURITY.md</code></a>:</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Layer</th><th>What runs</th><th>Posture</th></tr></thead>
+    <tbody>
+      <tr><td>Bitcoin signing</td><td>secp256k1 ECDSA</td><td><span class="tier tc">Tier-C</span> by necessity. Bitcoin itself is pre-quantum; no vault can change consensus.</td></tr>
+      <tr><td>Encryption and derivation</td><td>AES-256-GCM, HKDF-SHA512, PBKDF2-SHA512 at 600k</td><td>Conforming unchanged</td></tr>
+      <tr><td>Master custody</td><td>master = HKDF(classical material ‖ ML-KEM-768 shared secret)</td><td>An attacker must break both the classical layer and ML-KEM (FIPS 203)</td></tr>
+      <tr><td>Identity and signing approval</td><td>ML-DSA (FIPS 204) keys and policy verifier</td><td>N-of-M approval is post-quantum while the Bitcoin signature stays classical</td></tr>
+      <tr><td>Falcon</td><td>FN-DSA proof of concept through liboqs</td><td>Experimental</td></tr>
+      <tr><td>Key custody</td><td>Client-side, no server escrow, one key per use, zeroized</td><td>Conforming</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p>Custody uses a key-encapsulation mechanism because Falcon and ML-DSA signatures are randomized and cannot serve as deterministic input for key derivation. Every post-quantum module reports what is available, and the vault stays usable classically when a backend is missing. The same file declines a claim: more overwrite passes on a shredded file is anti-forensic depth and has nothing to do with quantum resistance.</p>
+  </div>
+</section>
+
+<section id="branches">
+  <p class="sec">04 · In progress</p>
+  <h2>In progress on public branches, not yet merged</h2>
+  <div class="col">
+    <ul>
+      <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-ceremony"><code>daio-ceremony</code></a>: a vault whose quorum is a governance council. Shares are split across seats with a 5-of-7 threshold and veto seats whose pieces are required.</li>
+      <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-mlkem"><code>daio-mlkem</code></a>: envelope version 2. Each seat's share is sealed under HKDF of the seat's wallet signature <strong>and</strong> an ML-KEM-768 shared secret. A version 1 envelope, sealed under the signature alone, could be harvested today and opened once a quantum computer recovers the seat's secp256k1 key. Version 2 also needs the seat's offline ML-KEM seed. Genesis refuses a classical seat unless asked, and a version 2 seat cannot be downgraded.</li>
+    </ul>
+    <p><strong>Tests.</strong> On branch <code>daio-mlkem</code> at commit <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/commit/d78503d7fb631e2fb5219990fc2436d9c2ce6eca"><code>d78503d</code></a>, run on 23 December 2026 in a clean environment with <code>cryptography</code> 51: 67 of 67 vault tests pass, including 7 post-quantum and 18 council tests (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-mlkem/bankon-vault/tests">the tests</a>). Where the installed library lacks ML-KEM, the hybrid ceremony refuses to run and says why.</p>
+    <p>This is the pattern for any chain whose base signature cannot change yet: label the base layer honestly, and move custody, approval and sealed secrets to post-quantum primitives now.</p>
+  </div>
+</section>
+
+<section id="next">
+  <p class="sec">05 · From here</p>
+  <h2>Where this sits in the report</h2>
+  <div class="col">
+    <p>The report gives this work one row in its status table, under the label the repository gives itself. The questions people ask about Bitcoin and quantum computers are answered in the report and at length on the answers page.</p>
+    <p><a class="go fill" href="index.html#status">The status table</a><a class="go" href="index.html#guide">Guide to the codebases</a><a class="go" href="answers.html#q-is-bitcoin-quantum-resistant">Is Bitcoin quantum-resistant?</a><a class="go" href="references.html">References</a></p>
+    <p class="back"><a href="index.html#btc-waas">Back to this section in the report</a></p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Quantum aware verifiable proof.</p>
+    <p><a href="https://github.com/cypherpunk2048">github.com/cypherpunk2048</a> · <a href="https://github.com/cypherpunk4096">github.com/cypherpunk4096</a> · <a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a> · <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> · <a href="https://bankon.pythai.net">bankon.pythai.net</a> · <a href="https://github.com/Professor-Codephreak">Professor Codephreak</a></p>
+    <p><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a>: objective accuracy in measurement. Every amount is a whole number of 10<sup>−18</sup>, kept exact and never rounded, at one address on every chain it is on. <a href="https://scientific.pythai.net/">scientific.pythai.net</a></p>
+    <p>Pages: <a href="index.html">the report</a> · <a href="answers.html">answers in depth</a> · <a href="waas.html">BANKON BTC WaaS</a> · <a href="watch.html">watch</a> · <a href="references.html">references</a> · <a href="icebreaker/index.html">icebreaker</a> · <a href="updates.xml">updates (Atom)</a> · <a href="watch.opml">feed list (OPML)</a></p>
+    <p>CC0. Adopt it, extend it, hold the line. For language models and agents: <a href="llms.txt">llms.txt</a> · <a href="REPORT.md">REPORT.md</a> · <a href="sitemap.xml">sitemap</a> · <a href="#what">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="site.js?v=7abeb515"></script>
+</body>
+</html>

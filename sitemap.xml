@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cypherpunk.pythai.net/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://cypherpunk.pythai.net/icebreaker/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://cypherpunk.pythai.net/REPORT.md</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://cypherpunk.pythai.net/llms.txt</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://cypherpunk.pythai.net/answers.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://cypherpunk.pythai.net/waas.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://cypherpunk.pythai.net/watch.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://cypherpunk.pythai.net/references.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://cypherpunk.pythai.net/updates.xml</loc><lastmod>2026-12-31</lastmod></url>
+</urlset>

@@ -1,0 +1,47 @@
+# Quantum compliance architecture
+
+> A public guide from cypherpunk2048 and cypherpunk4096: two open standards for carrying keys, contracts and custody through the quantum transition, the working code behind them, and an honest status table. First rule: a system is labelled by what it runs today. Published 23 December 2026 at https://cypherpunk.pythai.net/ (CC0); every statement was checked again against its source on 31 December 2026.
+
+## The report
+- [Web page](https://cypherpunk.pythai.net/): the full report with diagram, tables, guide and FAQ
+- [Markdown](https://cypherpunk.pythai.net/REPORT.md): the same report as plain markdown
+- [Answers in depth](https://cypherpunk.pythai.net/answers.html): the report's ten questions at three depths: short, detailed, and a full account at research level with the mathematics, the resource estimates and links to the primary papers
+- [BANKON BTC WaaS](https://cypherpunk.pythai.net/waas.html): the diagnostic extension and interface for Bitcoin Core, its declared quantum posture and the work on public branches
+- [References](https://cypherpunk.pythai.net/references.html): what the report was read from, and a longer reading list of NIST standards, IETF documents, papers and primary chain pages
+- [Watch](https://cypherpunk.pythai.net/watch.html): links to Linux and open-source security trackers, forensic monitors, vulnerability records and cryptography sources, starting with https://watcher.pythai.net/
+- [Updates, Atom](https://cypherpunk.pythai.net/updates.xml): headlines and links from thirty public security feeds, built by tools/updates.py. Each entry is its source's words, not a statement of the report. The feed list is at https://cypherpunk.pythai.net/watch.opml
+- [How the keys break](https://cypherpunk.pythai.net/icebreaker/): four experiments that run in the visitor's browser on their own processor, memory and graphics card: the repeating pattern behind an RSA key, trial division timed across worker threads, a state-vector simulation of Shor's algorithm (FFT on CPU and WebGPU), and the same break on a toy secp256k1-form curve. GPL-3.0-or-later; source at https://github.com/cypherpunk4096/icebreaker A pure Node.js edition with no dependencies is in the same repository: `node icebreaker.mjs` in a terminal, or `node icebreaker.mjs serve` for the interface on 127.0.0.1.
+- [break_demo.py](https://cypherpunk.pythai.net/break_demo.py): dependency-free Python (CC0) that prints its working step by step and simulates Shor's algorithm breaking a toy RSA key (N = 3233) and a toy elliptic-curve key (y² = x³ + 7 over F_163), then forges a signature with each
+- [crack.py](https://cypherpunk.pythai.net/crack.py): dependency-free Python (CC0), the classical attacks on the same toy keys with the working printed: trial division, Fermat, Pollard p − 1 and Pollard rho for RSA; counting and baby-step giant-step for the curve; `--ladder` measures how the cost grows with key size
+
+## The standards
+- [CP2048-QR, normative specification](https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md): threat model, requirements, sovereignty model, tiers Tier-Q / Tier-A / Tier-C, self-certification
+- [CP2048-QR rail map](https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md): per-rail self-certification, one dated row per rail (first certified June 2026, refreshed 24 December 2026)
+- [CP2048-QR roadmap](https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md): the migration path
+- [cypherpunk4096 standard](https://github.com/cypherpunk4096/standard/blob/HEAD/STANDARD.md): five commitments; commitment V is quantum compliance
+- [cypherpunk4096 technical specification](https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md): C5, the checkable quantum rules (bytes signatures, ERC-1271, timelocked verifier migration)
+- [EIP reference with EIP-8141 mapped to the tiers](https://github.com/cypherpunk2048/standards/blob/HEAD/eip.md)
+
+## Working code
+- [dmnemonic](https://github.com/cypherpunk4096/dmnemonic): Falcon-1024 post-quantum master phrases for Algorand, Shamir sharding; see docs/QUANTUM.md
+- [BANKON BTC WaaS](https://github.com/cypherpunk4096/BANKONBTCWaaS): cypherpunk4096's diagnostic extension and interface for your own Bitcoin Core node (it attaches to a running bitcoind; it is not a standalone wallet or a hosted service). A web Console on 127.0.0.1:8090, a Qt desktop interface and I.C.E.; diagnostics are the supported use today. Diagnostics build pending audit: not for custody or mainnet transactions
+- [BANKON BTC WaaS diagnostics](https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/README.md): what each diagnostic surface shows; see also docs/console.md, docs/QTbankonQT.md, docs/ICE.md
+- [bankon-vault/SECURITY.md](https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md): the vault's declared posture: hybrid ML-KEM-768 custody, ML-DSA quorum, Bitcoin signing Tier-C by necessity
+- [PARSEC](https://github.com/parsec-wallet/PARSEC): the wallet on the Algorand rail, at https://github.com/parsec-wallet. Alpha. Its QUANTUM.md self-certifies classical signatures today (Tier-C on signatures) with Tier-Q on Algorand as the target; docs/cypherpunk4096.md says it does not carry the cypherpunk4096 mark
+- [LIQlocker](https://github.com/cypherpunk4096/liqlocker): ownerless timelock that verifies no signatures
+- [SCIEN·TIFIC](https://github.com/cypherpunk4096/scientific): reference deployment; deployment record at https://scientific.pythai.net/ (objective accuracy in measurement: every amount a whole number of 10^-18, never a float)
+
+## Organizations
+- [cypherpunk2048](https://github.com/cypherpunk2048)
+- [cypherpunk4096](https://github.com/cypherpunk4096)
+- [parsec-wallet](https://github.com/parsec-wallet)
+- [Map of cypherpunk4096 for agents](https://raw.githubusercontent.com/cypherpunk4096/map/main/llms.txt)
+
+## Facts to keep straight
+- Quantum-ready (Tier-A) means replaceable but still classical. Quantum-resistant (Tier-Q) means a post-quantum scheme runs now on the named layer.
+- No rail in the report's status table has been certified Tier-Q. PARSEC is a Tier-Q target and Tier-C on signatures today. Bitcoin and ordinary Ethereum accounts sign with secp256k1.
+- No quantum computer has broken RSA-2048 or secp256k1. The largest numbers factored with Shor's algorithm on hardware are 15 and 21. "Broken" means the efficient algorithm is known and awaits hardware.
+- AES-256, SHA-256, SHA-512, SHA-3 and HKDF are kept unchanged.
+- BANKON BTC WaaS is a diagnostics build pending audit. Do not describe it as a custody product or as quantum-resistant: its Bitcoin signature is secp256k1.
+- NIST IR 8547 is final (27 October 2026): RSA, ECDSA, EdDSA and Diffie-Hellman are deprecated after 2030 and disallowed under NIST standards and guidelines after 2035. FIPS 206 (Falcon) is not final.
+- The 2026 secp256k1 estimate (arXiv 2603.28846) is fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million; under 500,000 physical qubits. It is an estimate.

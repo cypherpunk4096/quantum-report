@@ -1,0 +1,1163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>cypherpunk.pythai.net: security updates from major open sources</title>
+  <subtitle>Headlines and links only, read from each source's own public feed. Each entry belongs to its source.</subtitle>
+  <id>https://cypherpunk.pythai.net/updates.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://cypherpunk.pythai.net/updates.xml"/>
+  <link rel="alternate" type="text/html" href="https://cypherpunk.pythai.net/watch.html"/>
+  <updated>2026-12-31T12:12:03Z</updated>
+  <author><name>cypherpunk.pythai.net</name></author>
+  <generator>tools/updates</generator>
+  <entry>
+    <title>slurm26.11-26.11.2-1.el10_3</title>
+    <link rel="alternate" href="https://bodhi.fedoraproject.org/updates/FEDORA-EPEL-2026-5d41f6226f"/>
+    <id>https://bodhi.fedoraproject.org/updates/FEDORA-EPEL-2026-5d41f6226f</id>
+    <updated>2026-12-31T10:20:04Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Fedora security updates</title><link rel="alternate" href="https://bodhi.fedoraproject.org/updates/?type=security"/></source>
+  </entry>
+  <entry>
+    <title>slurm26.11-26.11.2-1.el10_4</title>
+    <link rel="alternate" href="https://bodhi.fedoraproject.org/updates/FEDORA-EPEL-2026-8e5f32c079"/>
+    <id>https://bodhi.fedoraproject.org/updates/FEDORA-EPEL-2026-8e5f32c079</id>
+    <updated>2026-12-31T09:59:46Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Fedora security updates</title><link rel="alternate" href="https://bodhi.fedoraproject.org/updates/?type=security"/></source>
+  </entry>
+  <entry>
+    <title>REJECTED: CVE-2026-146176: USB: cdc-acm: refuse writes after disconnect</title>
+    <link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/2026123126-REJECTED-4b24@gregkh/"/>
+    <id>https://lore.kernel.org/linux-cve-announce/2026123126-REJECTED-4b24@gregkh/</id>
+    <updated>2026-12-31T09:09:36Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Linux kernel CVE announcements</title><link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/"/></source>
+  </entry>
+  <entry>
+    <title>Re: NoisyTCP — CVE-2026-99288 (Was Re: [oss-security] Backports available - cBPF JIT spray hardening)</title>
+    <link rel="alternate" href="https://seclists.org/oss-sec/2026/q4/1413"/>
+    <id>https://seclists.org/oss-sec/2026/q4/1413</id>
+    <updated>2026-12-31T08:14:25Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>oss-security list</title><link rel="alternate" href="https://www.openwall.com/lists/oss-security/"/></source>
+  </entry>
+  <entry>
+    <title>python-vobject-0.9.14-1.el10_4</title>
+    <link rel="alternate" href="https://bodhi.fedoraproject.org/updates/FEDORA-EPEL-2026-5afff4c601"/>
+    <id>https://bodhi.fedoraproject.org/updates/FEDORA-EPEL-2026-5afff4c601</id>
+    <updated>2026-12-31T06:49:02Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Fedora security updates</title><link rel="alternate" href="https://bodhi.fedoraproject.org/updates/?type=security"/></source>
+  </entry>
+  <entry>
+    <title>python-vobject-0.9.14-1.fc44</title>
+    <link rel="alternate" href="https://bodhi.fedoraproject.org/updates/FEDORA-2026-9d15019ff9"/>
+    <id>https://bodhi.fedoraproject.org/updates/FEDORA-2026-9d15019ff9</id>
+    <updated>2026-12-31T06:41:27Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Fedora security updates</title><link rel="alternate" href="https://bodhi.fedoraproject.org/updates/?type=security"/></source>
+  </entry>
+  <entry>
+    <title>Re: The GNU C Library security advisories update for 2026-12-08</title>
+    <link rel="alternate" href="https://seclists.org/oss-sec/2026/q4/1412"/>
+    <id>https://seclists.org/oss-sec/2026/q4/1412</id>
+    <updated>2026-12-31T06:37:32Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>oss-security list</title><link rel="alternate" href="https://www.openwall.com/lists/oss-security/"/></source>
+  </entry>
+  <entry>
+    <title>lz4 1.12.0 released with security fixes</title>
+    <link rel="alternate" href="https://seclists.org/oss-sec/2026/q4/1411"/>
+    <id>https://seclists.org/oss-sec/2026/q4/1411</id>
+    <updated>2026-12-31T04:35:06Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>oss-security list</title><link rel="alternate" href="https://www.openwall.com/lists/oss-security/"/></source>
+  </entry>
+  <entry>
+    <title>Re: NoisyTCP — CVE-2026-99288 (Was Re: [oss-security] Backports available - cBPF JIT spray hardening)</title>
+    <link rel="alternate" href="https://seclists.org/oss-sec/2026/q4/1410"/>
+    <id>https://seclists.org/oss-sec/2026/q4/1410</id>
+    <updated>2026-12-31T04:30:38Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>oss-security list</title><link rel="alternate" href="https://www.openwall.com/lists/oss-security/"/></source>
+  </entry>
+  <entry>
+    <title>Rewind and Replay: Updatable and Time-Travel PIR from a Stale Hint</title>
+    <link rel="alternate" href="https://eprint.iacr.org/2026/3717"/>
+    <id>https://eprint.iacr.org/2026/3717</id>
+    <updated>2026-12-31T03:30:26Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>IACR ePrint archive</title><link rel="alternate" href="https://eprint.iacr.org/"/></source>
+  </entry>
+  <entry>
+    <title>LanePIR: Keyword PIR at the Cost of One Index PIR Query</title>
+    <link rel="alternate" href="https://eprint.iacr.org/2026/3716"/>
+    <id>https://eprint.iacr.org/2026/3716</id>
+    <updated>2026-12-31T03:28:01Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>IACR ePrint archive</title><link rel="alternate" href="https://eprint.iacr.org/"/></source>
+  </entry>
+  <entry>
+    <title>Near-Optimal One-Way Functions, Direct Product Hardness and Hash Functions from iO and NP versus coNP</title>
+    <link rel="alternate" href="https://eprint.iacr.org/2026/3715"/>
+    <id>https://eprint.iacr.org/2026/3715</id>
+    <updated>2026-12-31T03:11:10Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>IACR ePrint archive</title><link rel="alternate" href="https://eprint.iacr.org/"/></source>
+  </entry>
+  <entry>
+    <title>Practical-Memory Algebraic Preimage Analysis of 6- and 7-Round SHA3-384 and 6-Round SHA3-512</title>
+    <link rel="alternate" href="https://eprint.iacr.org/2026/3714"/>
+    <id>https://eprint.iacr.org/2026/3714</id>
+    <updated>2026-12-31T02:25:54Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>IACR ePrint archive</title><link rel="alternate" href="https://eprint.iacr.org/"/></source>
+  </entry>
+  <entry>
+    <title>GLSA 202612-02: Portage: Remote code execution</title>
+    <link rel="alternate" href="https://security.gentoo.org/glsa/202612-02"/>
+    <id>https://security.gentoo.org/glsa/202612-02</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Gentoo security advisories</title><link rel="alternate" href="https://security.gentoo.org/glsa"/></source>
+  </entry>
+  <entry>
+    <title>Meeting the Moment and Building the Future in 2027</title>
+    <link rel="alternate" href="https://www.eff.org/deeplinks/2026/12/meeting-moment-and-building-future-2027"/>
+    <id>https://www.eff.org/deeplinks/2026/12/meeting-moment-and-building-future-2027</id>
+    <updated>2026-12-30T16:52:49Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>EFF</title><link rel="alternate" href="https://www.eff.org/"/></source>
+  </entry>
+  <entry>
+    <title>[$] Paperless-ngx: a document-management system</title>
+    <link rel="alternate" href="https://lwn.net/Articles/1107829/"/>
+    <id>https://lwn.net/Articles/1107829/</id>
+    <updated>2026-12-30T14:55:28Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="note"/>
+    <source><title>LWN.net</title><link rel="alternate" href="https://lwn.net/"/></source>
+  </entry>
+  <entry>
+    <title>Three stable kernels for Wednesday</title>
+    <link rel="alternate" href="https://lwn.net/Articles/1117028/"/>
+    <id>https://lwn.net/Articles/1117028/</id>
+    <updated>2026-12-30T13:59:55Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="note"/>
+    <source><title>LWN.net</title><link rel="alternate" href="https://lwn.net/"/></source>
+  </entry>
+  <entry>
+    <title>Security updates for Wednesday</title>
+    <link rel="alternate" href="https://lwn.net/Articles/1117027/"/>
+    <id>https://lwn.net/Articles/1117027/</id>
+    <updated>2026-12-30T13:50:41Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="note"/>
+    <source><title>LWN.net</title><link rel="alternate" href="https://lwn.net/"/></source>
+  </entry>
+  <entry>
+    <title>CVE-2026-161750: io_uring/rsrc: fix accounting for cloned buffers with huge pages</title>
+    <link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/2026123034-CVE-2026-161750-535f@gregkh/"/>
+    <id>https://lore.kernel.org/linux-cve-announce/2026123034-CVE-2026-161750-535f@gregkh/</id>
+    <updated>2026-12-30T13:47:04Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Linux kernel CVE announcements</title><link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/"/></source>
+  </entry>
+  <entry>
+    <title>6.12.124: longterm</title>
+    <link rel="alternate" href="https://www.kernel.org/"/>
+    <id>https://www.kernel.org/</id>
+    <updated>2026-12-30T13:00:13Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>kernel.org releases</title><link rel="alternate" href="https://www.kernel.org/"/></source>
+  </entry>
+  <entry>
+    <title>6.6.167: longterm</title>
+    <link rel="alternate" href="https://www.kernel.org/"/>
+    <id>https://www.kernel.org/</id>
+    <updated>2026-12-30T12:55:52Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>kernel.org releases</title><link rel="alternate" href="https://www.kernel.org/"/></source>
+  </entry>
+  <entry>
+    <title>6.1.197: longterm</title>
+    <link rel="alternate" href="https://www.kernel.org/"/>
+    <id>https://www.kernel.org/</id>
+    <updated>2026-12-30T12:53:44Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>kernel.org releases</title><link rel="alternate" href="https://www.kernel.org/"/></source>
+  </entry>
+  <entry>
+    <title>RUSTSEC-2026-0742: http-types is unmaintained</title>
+    <link rel="alternate" href="https://rustsec.org/advisories/RUSTSEC-2026-0742.html"/>
+    <id>https://rustsec.org/advisories/RUSTSEC-2026-0742.html</id>
+    <updated>2026-12-30T12:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>RustSec advisories</title><link rel="alternate" href="https://rustsec.org/"/></source>
+  </entry>
+  <entry>
+    <title>Pumper Launchpad: exploited, loss not stated (Frontend &amp; Infrastructure: Key Leaked via Infrastructure)</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-pumper-launchpad-2026-12-30"/>
+    <id>https://watcher.pythai.net/news/#defillama-pumper-launchpad-2026-12-30</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>Bittensor: about $12.4 million lost (Input Validation: Signature Verification Flaw)</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-bittensor-2026-12-30"/>
+    <id>https://watcher.pythai.net/news/#defillama-bittensor-2026-12-30</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="event"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>DSA-6742-1 activemq - security update</title>
+    <link rel="alternate" href="https://lists.debian.org/debian-security-announce/2026/msg00666.html"/>
+    <id>https://lists.debian.org/debian-security-announce/2026/msg00666.html</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Debian security advisories</title><link rel="alternate" href="https://www.debian.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>DSA-6741-1 imagemagick - security update</title>
+    <link rel="alternate" href="https://lists.debian.org/debian-security-announce/2026/msg00665.html"/>
+    <id>https://lists.debian.org/debian-security-announce/2026/msg00665.html</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Debian security advisories</title><link rel="alternate" href="https://www.debian.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>DSA-6740-1 collectd - security update</title>
+    <link rel="alternate" href="https://lists.debian.org/debian-security-announce/2026/msg00664.html"/>
+    <id>https://lists.debian.org/debian-security-announce/2026/msg00664.html</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Debian security advisories</title><link rel="alternate" href="https://www.debian.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>DSA-6739-1 linux - security update</title>
+    <link rel="alternate" href="https://lists.debian.org/debian-security-announce/2026/msg00663.html"/>
+    <id>https://lists.debian.org/debian-security-announce/2026/msg00663.html</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Debian security advisories</title><link rel="alternate" href="https://www.debian.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>OpenSSF Newsletter – December 2026</title>
+    <link rel="alternate" href="https://openssf.org/newsletter/2026/12/29/openssf-newsletter-december-2026/"/>
+    <id>https://openssf.org/newsletter/2026/12/29/openssf-newsletter-december-2026/</id>
+    <updated>2026-12-29T23:31:44Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSF</title><link rel="alternate" href="https://openssf.org/"/></source>
+  </entry>
+  <entry>
+    <title>Apple Inc - Heap-Buffer Overflow in Mach-O Chained FixupsValidation</title>
+    <link rel="alternate" href="https://seclists.org/fulldisclosure/2026/Dec/93"/>
+    <id>https://seclists.org/fulldisclosure/2026/Dec/93</id>
+    <updated>2026-12-29T20:55:30Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Full Disclosure list</title><link rel="alternate" href="https://seclists.org/fulldisclosure/"/></source>
+  </entry>
+  <entry>
+    <title>Apple Inc -Stack-Based Out-of-Bounds Read in Mach-O ExportTrie Parsing</title>
+    <link rel="alternate" href="https://seclists.org/fulldisclosure/2026/Dec/92"/>
+    <id>https://seclists.org/fulldisclosure/2026/Dec/92</id>
+    <updated>2026-12-29T20:55:29Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Full Disclosure list</title><link rel="alternate" href="https://seclists.org/fulldisclosure/"/></source>
+  </entry>
+  <entry>
+    <title>WinBtrfs — Stack-Based Buffer Overflow in mkbtrfs.exe</title>
+    <link rel="alternate" href="https://seclists.org/fulldisclosure/2026/Dec/91"/>
+    <id>https://seclists.org/fulldisclosure/2026/Dec/91</id>
+    <updated>2026-12-29T20:55:28Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Full Disclosure list</title><link rel="alternate" href="https://seclists.org/fulldisclosure/"/></source>
+  </entry>
+  <entry>
+    <title>Telegram for iOS 13.5/13.5.1: MP4 reachability and stock-client impact of FFmpeg CVE-2026-131060</title>
+    <link rel="alternate" href="https://seclists.org/fulldisclosure/2026/Dec/90"/>
+    <id>https://seclists.org/fulldisclosure/2026/Dec/90</id>
+    <updated>2026-12-29T20:53:30Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Full Disclosure list</title><link rel="alternate" href="https://seclists.org/fulldisclosure/"/></source>
+  </entry>
+  <entry>
+    <title>Meeting the Moment: A Better Internet, Not a Smaller One</title>
+    <link rel="alternate" href="https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one"/>
+    <id>https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one</id>
+    <updated>2026-12-29T17:27:16Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>EFF</title><link rel="alternate" href="https://www.eff.org/"/></source>
+  </entry>
+  <entry>
+    <title>Meeting the Moment: How EFF Defended The Right To Speak Out Online</title>
+    <link rel="alternate" href="https://www.eff.org/deeplinks/2026/12/meeting-moment-how-eff-defended-right-speak-out-online"/>
+    <id>https://www.eff.org/deeplinks/2026/12/meeting-moment-how-eff-defended-right-speak-out-online</id>
+    <updated>2026-12-29T17:26:53Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>EFF</title><link rel="alternate" href="https://www.eff.org/"/></source>
+  </entry>
+  <entry>
+    <title>CVE-2026-161745: ipv6: rpl: unclone the skb before modifying the packet</title>
+    <link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161745-ae20@gregkh/"/>
+    <id>https://lore.kernel.org/linux-cve-announce/2026122942-CVE-2026-161745-ae20@gregkh/</id>
+    <updated>2026-12-29T16:06:29Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Linux kernel CVE announcements</title><link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/"/></source>
+  </entry>
+  <entry>
+    <title>CVE-2026-161749: tcp: clamp RTT samples in tcp_rtt_estimator()</title>
+    <link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/2026122943-CVE-2026-161749-a997@gregkh/"/>
+    <id>https://lore.kernel.org/linux-cve-announce/2026122943-CVE-2026-161749-a997@gregkh/</id>
+    <updated>2026-12-29T16:06:27Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Linux kernel CVE announcements</title><link rel="alternate" href="https://lore.kernel.org/linux-cve-announce/"/></source>
+  </entry>
+  <entry>
+    <title>next-20261229: linux-next</title>
+    <link rel="alternate" href="https://www.kernel.org/"/>
+    <id>https://www.kernel.org/</id>
+    <updated>2026-12-29T15:22:56Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>kernel.org releases</title><link rel="alternate" href="https://www.kernel.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Core 30.6</title>
+    <link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases/tag/v30.6"/>
+    <id>https://github.com/bitcoin/bitcoin/releases/tag/v30.6</id>
+    <updated>2026-12-29T15:19:13Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Bitcoin Core releases</title><link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases"/></source>
+  </entry>
+  <entry>
+    <title>[$] In-place memory conversion for confidential VMs</title>
+    <link rel="alternate" href="https://lwn.net/Articles/1113887/"/>
+    <id>https://lwn.net/Articles/1113887/</id>
+    <updated>2026-12-29T14:20:37Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="note"/>
+    <source><title>LWN.net</title><link rel="alternate" href="https://lwn.net/"/></source>
+  </entry>
+  <entry>
+    <title>On the AI Cryptography “Crisis”</title>
+    <link rel="alternate" href="https://www.schneier.com/blog/archives/2026/12/on-the-ai-cryptography-crisis.html"/>
+    <id>https://www.schneier.com/blog/archives/2026/12/on-the-ai-cryptography-crisis.html</id>
+    <updated>2026-12-29T12:04:53Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Schneier on Security</title><link rel="alternate" href="https://www.schneier.com/"/></source>
+  </entry>
+  <entry>
+    <title>RUSTSEC-2026-0741: Vulnerability in zvariant</title>
+    <link rel="alternate" href="https://rustsec.org/advisories/RUSTSEC-2026-0741.html"/>
+    <id>https://rustsec.org/advisories/RUSTSEC-2026-0741.html</id>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>RustSec advisories</title><link rel="alternate" href="https://rustsec.org/"/></source>
+  </entry>
+  <entry>
+    <title>RUSTSEC-2026-0740: Vulnerability in zbus</title>
+    <link rel="alternate" href="https://rustsec.org/advisories/RUSTSEC-2026-0740.html"/>
+    <id>https://rustsec.org/advisories/RUSTSEC-2026-0740.html</id>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>RustSec advisories</title><link rel="alternate" href="https://rustsec.org/"/></source>
+  </entry>
+  <entry>
+    <title>RUSTSEC-2026-0739: Vulnerability in cggmp21</title>
+    <link rel="alternate" href="https://rustsec.org/advisories/RUSTSEC-2026-0739.html"/>
+    <id>https://rustsec.org/advisories/RUSTSEC-2026-0739.html</id>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>RustSec advisories</title><link rel="alternate" href="https://rustsec.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Core 31.4</title>
+    <link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases/tag/v31.4"/>
+    <id>https://github.com/bitcoin/bitcoin/releases/tag/v31.4</id>
+    <updated>2026-12-29T08:11:39Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Bitcoin Core releases</title><link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Core 32.2</title>
+    <link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases/tag/v32.2"/>
+    <id>https://github.com/bitcoin/bitcoin/releases/tag/v32.2</id>
+    <updated>2026-12-29T06:52:38Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Bitcoin Core releases</title><link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases"/></source>
+  </entry>
+  <entry>
+    <title>Backdoor in Debian Linux</title>
+    <link rel="alternate" href="https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html"/>
+    <id>https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html</id>
+    <updated>2026-12-29T03:13:57Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Schneier on Security</title><link rel="alternate" href="https://www.schneier.com/"/></source>
+  </entry>
+  <entry>
+    <title>Brasil Bitcoin: about $6.7 million lost</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-brasil-bitcoin-2026-12-29"/>
+    <id>https://watcher.pythai.net/news/#defillama-brasil-bitcoin-2026-12-29</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="event"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>GLSA 202612-01: glibc: Multiple Vulnerabilities</title>
+    <link rel="alternate" href="https://security.gentoo.org/glsa/202612-01"/>
+    <id>https://security.gentoo.org/glsa/202612-01</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Gentoo security advisories</title><link rel="alternate" href="https://security.gentoo.org/glsa"/></source>
+  </entry>
+  <entry>
+    <title>XSAs released on 2026-12-28</title>
+    <link rel="alternate" href="https://www.qubes-os.org/news/2026/12/29/xsas-released-on-2026-12-28/"/>
+    <id>https://www.qubes-os.org/news/2026/12/29/xsas-released-on-2026-12-28/</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Qubes OS</title><link rel="alternate" href="https://www.qubes-os.org/"/></source>
+  </entry>
+  <entry>
+    <title>QSB-133: PV qube may modify its own page tables using FPU (XSA-553)</title>
+    <link rel="alternate" href="https://www.qubes-os.org/news/2026/12/29/qsb-133/"/>
+    <id>https://www.qubes-os.org/news/2026/12/29/qsb-133/</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Qubes OS</title><link rel="alternate" href="https://www.qubes-os.org/"/></source>
+  </entry>
+  <entry>
+    <title>Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings</title>
+    <link rel="alternate" href="https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727"/>
+    <id>https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Ethereum Foundation blog</title><link rel="alternate" href="https://blog.ethereum.org/"/></source>
+  </entry>
+  <entry>
+    <title>OpenSSH 10.7 released</title>
+    <link rel="alternate" href="https://undeadly.org/cgi?action=article;sid=20261228210003"/>
+    <id>https://undeadly.org/cgi?action=article;sid=20261228210003</id>
+    <updated>2026-12-28T21:00:03Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenBSD Journal</title><link rel="alternate" href="https://undeadly.org/"/></source>
+  </entry>
+  <entry>
+    <title>Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us</title>
+    <link rel="alternate" href="https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us"/>
+    <id>https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us</id>
+    <updated>2026-12-28T17:31:10Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>EFF</title><link rel="alternate" href="https://www.eff.org/"/></source>
+  </entry>
+  <entry>
+    <title>Ultron (Bridge): about $333.4 thousand lost</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-ultron-bridge-2026-12-28"/>
+    <id>https://watcher.pythai.net/news/#defillama-ultron-bridge-2026-12-28</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="event"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>Swerve: about $112.8 thousand lost (Token &amp; Share Accounting: Incorrect Share Accounting)</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-swerve-2026-12-28"/>
+    <id>https://watcher.pythai.net/news/#defillama-swerve-2026-12-28</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="event"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>Save: about $10 thousand lost</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-save-2026-12-28"/>
+    <id>https://watcher.pythai.net/news/#defillama-save-2026-12-28</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="event"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>Parallel Lending: about $10.7 thousand lost (Protocol Logic: Withdrawal Logic Flaw)</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-parallel-lending-2026-12-28"/>
+    <id>https://watcher.pythai.net/news/#defillama-parallel-lending-2026-12-28</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="event"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>Nexion (LP Rewards): about $840 lost (Protocol Logic: Unknown)</title>
+    <link rel="alternate" href="https://watcher.pythai.net/news/#defillama-nexion-lp-rewards-2026-12-28"/>
+    <id>https://watcher.pythai.net/news/#defillama-nexion-lp-rewards-2026-12-28</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="events"/>
+    <category scheme="tone" term="event"/>
+    <source><title>WATCHER, exploits and losses</title><link rel="alternate" href="https://watcher.pythai.net/news/"/></source>
+  </entry>
+  <entry>
+    <title>Game of Trees moves to base, port removed</title>
+    <link rel="alternate" href="https://undeadly.org/cgi?action=article;sid=20261227194742"/>
+    <id>https://undeadly.org/cgi?action=article;sid=20261227194742</id>
+    <updated>2026-12-27T19:47:42Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenBSD Journal</title><link rel="alternate" href="https://undeadly.org/"/></source>
+  </entry>
+  <entry>
+    <title>Friday Squid Blogging: El Nino Bringing More Jumbo Squid to California</title>
+    <link rel="alternate" href="https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-el-nino-bringing-more-jumbo-squid-to-california.html"/>
+    <id>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-el-nino-bringing-more-jumbo-squid-to-california.html</id>
+    <updated>2026-12-25T22:01:45Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Schneier on Security</title><link rel="alternate" href="https://www.schneier.com/"/></source>
+  </entry>
+  <entry>
+    <title>Anthropic’s 222 Cryptography Research Results</title>
+    <link rel="alternate" href="https://www.schneier.com/blog/archives/2026/12/anthropics-222-cryptography-research-results.html"/>
+    <id>https://www.schneier.com/blog/archives/2026/12/anthropics-222-cryptography-research-results.html</id>
+    <updated>2026-12-24T12:07:47Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Schneier on Security</title><link rel="alternate" href="https://www.schneier.com/"/></source>
+  </entry>
+  <entry>
+    <title>EthBench: how well does AI understand Ethereum?</title>
+    <link rel="alternate" href="https://blog.ethereum.org/en/2026/12/23/ethbench"/>
+    <id>https://blog.ethereum.org/en/2026/12/23/ethbench</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Ethereum Foundation blog</title><link rel="alternate" href="https://blog.ethereum.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Optech Newsletter #436 Recap Podcast</title>
+    <link rel="alternate" href="https://bitcoinops.org/en/podcast/2026/12/22/"/>
+    <id>https://bitcoinops.org/en/podcast/2026/12/22/</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Optech</title><link rel="alternate" href="https://bitcoinops.org/"/></source>
+  </entry>
+  <entry>
+    <title>Concurrency in the Linux IP stack using RSS and IP fragmentation</title>
+    <link rel="alternate" href="https://projectzero.google/2026/12/linux-ip-concurrency.html"/>
+    <id>https://projectzero.google/2026/12/linux-ip-concurrency.html</id>
+    <updated>2026-12-18T08:00:00Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Google Project Zero</title><link rel="alternate" href="https://projectzero.google/"/></source>
+  </entry>
+  <entry>
+    <title>Game of Trees 0.133 released</title>
+    <link rel="alternate" href="https://undeadly.org/cgi?action=article;sid=20261218062326"/>
+    <id>https://undeadly.org/cgi?action=article;sid=20261218062326</id>
+    <updated>2026-12-18T06:23:26Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenBSD Journal</title><link rel="alternate" href="https://undeadly.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Optech Newsletter #436: 2026 Year-in-Review Special</title>
+    <link rel="alternate" href="https://bitcoinops.org/en/newsletters/2026/12/18/"/>
+    <id>https://bitcoinops.org/en/newsletters/2026/12/18/</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Optech</title><link rel="alternate" href="https://bitcoinops.org/"/></source>
+  </entry>
+  <entry>
+    <title>liboqs 0.17.0: every Round 3 on-ramp signature, ready to test</title>
+    <link rel="alternate" href="https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/"/>
+    <id>https://pqca.org/blog/2026/liboqs-0-17-0-every-round-3-on-ramp-signature-ready-to-test/</id>
+    <updated>2026-12-17T16:41:13Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Post-Quantum Cryptography Alliance</title><link rel="alternate" href="https://pqca.org/"/></source>
+  </entry>
+  <entry>
+    <title>Tails 7.19.1</title>
+    <link rel="alternate" href="https://tails.net/news/version_7.19.1/"/>
+    <id>https://tails.net/news/version_7.19.1/</id>
+    <updated>2026-12-17T16:26:54Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Tails</title><link rel="alternate" href="https://tails.net/"/></source>
+  </entry>
+  <entry>
+    <title>OpenBSD 64 bit architectures now randomize kernel virtual address space</title>
+    <link rel="alternate" href="https://undeadly.org/cgi?action=article;sid=20261217090450"/>
+    <id>https://undeadly.org/cgi?action=article;sid=20261217090450</id>
+    <updated>2026-12-17T09:04:50Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenBSD Journal</title><link rel="alternate" href="https://undeadly.org/"/></source>
+  </entry>
+  <entry>
+    <title>QSB-132: Override-redirect window state confusion for minimized windows</title>
+    <link rel="alternate" href="https://www.qubes-os.org/news/2026/12/17/qsb-132/"/>
+    <id>https://www.qubes-os.org/news/2026/12/17/qsb-132/</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Qubes OS</title><link rel="alternate" href="https://www.qubes-os.org/"/></source>
+  </entry>
+  <entry>
+    <title>New Release: Tails 7.19.1</title>
+    <link rel="alternate" href="https://blog.torproject.org/new-release-tails-7_19_1/"/>
+    <id>https://blog.torproject.org/new-release-tails-7_19_1/</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Tor Project</title><link rel="alternate" href="https://www.torproject.org/"/></source>
+  </entry>
+  <entry>
+    <title>VU#234332: Rowhammer-based fault-injection attacks can expose keys in CRYSTALS-Kyber and CRYSTALS-Dilithium</title>
+    <link rel="alternate" href="https://kb.cert.org/vuls/id/234332"/>
+    <id>https://kb.cert.org/vuls/id/234332</id>
+    <updated>2026-12-16T17:32:48Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>CERT/CC vulnerability notes</title><link rel="alternate" href="https://www.kb.cert.org/vuls/"/></source>
+  </entry>
+  <entry>
+    <title>Agility Expectations for 2027 and Beyond</title>
+    <link rel="alternate" href="https://pqca.org/blog/2026/agility-expectations-for-2027-and-beyond/"/>
+    <id>https://pqca.org/blog/2026/agility-expectations-for-2027-and-beyond/</id>
+    <updated>2026-12-16T15:36:30Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Post-Quantum Cryptography Alliance</title><link rel="alternate" href="https://pqca.org/"/></source>
+  </entry>
+  <entry>
+    <title>[Update] XSAs released on 2026-12-15</title>
+    <link rel="alternate" href="https://www.qubes-os.org/news/2026/12/16/update-xsas-released-on-2026-12-15/"/>
+    <id>https://www.qubes-os.org/news/2026/12/16/update-xsas-released-on-2026-12-15/</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Qubes OS</title><link rel="alternate" href="https://www.qubes-os.org/"/></source>
+  </entry>
+  <entry>
+    <title>New Alpha Release: Tor Browser 17.0a2</title>
+    <link rel="alternate" href="https://blog.torproject.org/new-alpha-release-tor-browser-170a2/"/>
+    <id>https://blog.torproject.org/new-alpha-release-tor-browser-170a2/</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Tor Project</title><link rel="alternate" href="https://www.torproject.org/"/></source>
+  </entry>
+  <entry>
+    <title>Why upstream-downstream collaboration is critical for the CRA to succeed | Tech Talk</title>
+    <link rel="alternate" href="https://openssf.org/policy/2026/12/15/why-upstream-downstream-collaboration-is-critical-for-the-cra-to-succeed-tech-talk/"/>
+    <id>https://openssf.org/policy/2026/12/15/why-upstream-downstream-collaboration-is-critical-for-the-cra-to-succeed-tech-talk/</id>
+    <updated>2026-12-15T22:06:21Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSF</title><link rel="alternate" href="https://openssf.org/"/></source>
+  </entry>
+  <entry>
+    <title>VU#171529: MediaTek WiFi AP driver heap buffer overflow in 802.11 fragment reassembly</title>
+    <link rel="alternate" href="https://kb.cert.org/vuls/id/171529"/>
+    <id>https://kb.cert.org/vuls/id/171529</id>
+    <updated>2026-12-15T15:26:08Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>CERT/CC vulnerability notes</title><link rel="alternate" href="https://www.kb.cert.org/vuls/"/></source>
+  </entry>
+  <entry>
+    <title>VU#690630: Multiple vulnerabilities identified in SmartOS versions that impact ADTRAN and SmartRG routers</title>
+    <link rel="alternate" href="https://kb.cert.org/vuls/id/690630"/>
+    <id>https://kb.cert.org/vuls/id/690630</id>
+    <updated>2026-12-15T15:13:07Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>CERT/CC vulnerability notes</title><link rel="alternate" href="https://www.kb.cert.org/vuls/"/></source>
+  </entry>
+  <entry>
+    <title>VU#368168: Multiple versions of SmartOS contain an OS command injection vulnerability</title>
+    <link rel="alternate" href="https://kb.cert.org/vuls/id/368168"/>
+    <id>https://kb.cert.org/vuls/id/368168</id>
+    <updated>2026-12-15T15:05:58Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>CERT/CC vulnerability notes</title><link rel="alternate" href="https://www.kb.cert.org/vuls/"/></source>
+  </entry>
+  <entry>
+    <title>What’s in the SOSS? Podcast #79 – S3E31 2026 Year End Wrap Up: The Guest Who Changed Your Mind</title>
+    <link rel="alternate" href="https://openssf.org/podcast/2026/12/15/whats-in-the-soss-podcast-79-s3e31-2026-year-end-wrap-up-the-guest-who-changed-your-mind/"/>
+    <id>https://openssf.org/podcast/2026/12/15/whats-in-the-soss-podcast-79-s3e31-2026-year-end-wrap-up-the-guest-who-changed-your-mind/</id>
+    <updated>2026-12-15T15:02:34Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSF</title><link rel="alternate" href="https://openssf.org/"/></source>
+  </entry>
+  <entry>
+    <title>Alpine 3.25.1 released</title>
+    <link rel="alternate" href="https://alpinelinux.org/posts/alpine-3.25.1-released/"/>
+    <id>https://alpinelinux.org/posts/alpine-3.25.1-released/</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Alpine Linux news</title><link rel="alternate" href="https://alpinelinux.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Optech Newsletter #435 Recap Podcast</title>
+    <link rel="alternate" href="https://bitcoinops.org/en/podcast/2026/12/15/"/>
+    <id>https://bitcoinops.org/en/podcast/2026/12/15/</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Optech</title><link rel="alternate" href="https://bitcoinops.org/"/></source>
+  </entry>
+  <entry>
+    <title>Algorand 5.1.2</title>
+    <link rel="alternate" href="https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable"/>
+    <id>https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable</id>
+    <updated>2026-12-14T16:41:17Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>go-algorand releases</title><link rel="alternate" href="https://github.com/algorand/go-algorand/releases"/></source>
+  </entry>
+  <entry>
+    <title>Algorand BetaNet 5.1.2</title>
+    <link rel="alternate" href="https://github.com/algorand/go-algorand/releases/tag/v5.1.2-beta"/>
+    <id>https://github.com/algorand/go-algorand/releases/tag/v5.1.2-beta</id>
+    <updated>2026-12-14T16:41:02Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>go-algorand releases</title><link rel="alternate" href="https://github.com/algorand/go-algorand/releases"/></source>
+  </entry>
+  <entry>
+    <title>Tech Talk Recap: How Upstream Contribution Minimizes Technical Debt and Streamlines CRA Reporting</title>
+    <link rel="alternate" href="https://openssf.org/blog/2026/12/14/tech-talk-recap-how-upstream-contribution-minimizes-technical-debt-and-streamlines-cra-reporting/"/>
+    <id>https://openssf.org/blog/2026/12/14/tech-talk-recap-how-upstream-contribution-minimizes-technical-debt-and-streamlines-cra-reporting/</id>
+    <updated>2026-12-14T16:15:15Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSF</title><link rel="alternate" href="https://openssf.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Optech Newsletter #435</title>
+    <link rel="alternate" href="https://bitcoinops.org/en/newsletters/2026/12/11/"/>
+    <id>https://bitcoinops.org/en/newsletters/2026/12/11/</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Optech</title><link rel="alternate" href="https://bitcoinops.org/"/></source>
+  </entry>
+  <entry>
+    <title>v32.2rc1: Bitcoin Core 32.2 release candidate 1</title>
+    <link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases/tag/v32.2rc1"/>
+    <id>https://github.com/bitcoin/bitcoin/releases/tag/v32.2rc1</id>
+    <updated>2026-12-10T19:10:42Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Bitcoin Core releases</title><link rel="alternate" href="https://github.com/bitcoin/bitcoin/releases"/></source>
+  </entry>
+  <entry>
+    <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
+    <link rel="alternate" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
+    <id>https://projectzero.google/2026/12/ubiquitous-binary-zlib.html</id>
+    <updated>2026-12-10T08:00:00Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Google Project Zero</title><link rel="alternate" href="https://projectzero.google/"/></source>
+  </entry>
+  <entry>
+    <title>Security release policy changes</title>
+    <link rel="alternate" href="https://openssl-library.org/post/2026-12-10-security-release-policy/"/>
+    <id>https://openssl-library.org/post/2026-12-10-security-release-policy/</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSL</title><link rel="alternate" href="https://openssl-library.org/"/></source>
+  </entry>
+  <entry>
+    <title>Introducing the Ethereum Kernel</title>
+    <link rel="alternate" href="https://blog.ethereum.org/en/2026/12/09/introducing-kernel"/>
+    <id>https://blog.ethereum.org/en/2026/12/09/introducing-kernel</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Ethereum Foundation blog</title><link rel="alternate" href="https://blog.ethereum.org/"/></source>
+  </entry>
+  <entry>
+    <title>Tails 7.19</title>
+    <link rel="alternate" href="https://tails.net/news/version_7.19/"/>
+    <id>https://tails.net/news/version_7.19/</id>
+    <updated>2026-12-08T16:38:40Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Tails</title><link rel="alternate" href="https://tails.net/"/></source>
+  </entry>
+  <entry>
+    <title>New Release: Tor Browser 16.0.4</title>
+    <link rel="alternate" href="https://blog.torproject.org/new-release-tor-browser-1604/"/>
+    <id>https://blog.torproject.org/new-release-tor-browser-1604/</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Tor Project</title><link rel="alternate" href="https://www.torproject.org/"/></source>
+  </entry>
+  <entry>
+    <title>New Release: Tails 7.19</title>
+    <link rel="alternate" href="https://blog.torproject.org/new-release-tails-7_19/"/>
+    <id>https://blog.torproject.org/new-release-tails-7_19/</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Tor Project</title><link rel="alternate" href="https://www.torproject.org/"/></source>
+  </entry>
+  <entry>
+    <title>PQAI #2: Cryptographic War Mode</title>
+    <link rel="alternate" href="https://blog.ethereum.org/en/2026/12/08/pqai-2"/>
+    <id>https://blog.ethereum.org/en/2026/12/08/pqai-2</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Ethereum Foundation blog</title><link rel="alternate" href="https://blog.ethereum.org/"/></source>
+  </entry>
+  <entry>
+    <title>Post-Quantum Cryptography Migration Explained—and How PQCA Helps</title>
+    <link rel="alternate" href="https://pqca.org/blog/2026/post-quantum-cryptography-migration-explained-and-how-pqca-helps/"/>
+    <id>https://pqca.org/blog/2026/post-quantum-cryptography-migration-explained-and-how-pqca-helps/</id>
+    <updated>2026-12-07T19:44:22Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Post-Quantum Cryptography Alliance</title><link rel="alternate" href="https://pqca.org/"/></source>
+  </entry>
+  <entry>
+    <title>Reproducible Builds in November 2026</title>
+    <link rel="alternate" href="https://reproducible-builds.org/reports/2026-11/"/>
+    <id>https://reproducible-builds.org/reports/2026-11/</id>
+    <updated>2026-12-06T19:23:47Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Reproducible Builds</title><link rel="alternate" href="https://reproducible-builds.org/"/></source>
+  </entry>
+  <entry>
+    <title>Tails 7.18</title>
+    <link rel="alternate" href="https://tails.net/news/version_7.18/"/>
+    <id>https://tails.net/news/version_7.18/</id>
+    <updated>2026-12-04T09:48:02Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Tails</title><link rel="alternate" href="https://tails.net/"/></source>
+  </entry>
+  <entry>
+    <title>Tails 7.17.1</title>
+    <link rel="alternate" href="https://tails.net/news/version_7.17.1/"/>
+    <id>https://tails.net/news/version_7.17.1/</id>
+    <updated>2026-12-04T09:48:02Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Tails</title><link rel="alternate" href="https://tails.net/"/></source>
+  </entry>
+  <entry>
+    <title>Alpine 3.25.0 released</title>
+    <link rel="alternate" href="https://alpinelinux.org/posts/alpine-3.25.0-released/"/>
+    <id>https://alpinelinux.org/posts/alpine-3.25.0-released/</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Alpine Linux news</title><link rel="alternate" href="https://alpinelinux.org/"/></source>
+  </entry>
+  <entry>
+    <title>Ring-LWE Is Solvable in Quantum Quasipolynomial Time, and More: the PQCA Perspective</title>
+    <link rel="alternate" href="https://pqca.org/blog/2026/ring-lwe-is-solvable-in-quantum-quasipolynomial-time-and-more-the-pqca-perspective/"/>
+    <id>https://pqca.org/blog/2026/ring-lwe-is-solvable-in-quantum-quasipolynomial-time-and-more-the-pqca-perspective/</id>
+    <updated>2026-12-02T22:48:07Z</updated>
+    <category term="cryptography"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Post-Quantum Cryptography Alliance</title><link rel="alternate" href="https://pqca.org/"/></source>
+  </entry>
+  <entry>
+    <title>FreeBSD-SA-26:99.linux</title>
+    <link rel="alternate" href="https://www.freebsd.org/security/advisories/FreeBSD-SA-26:99.linux.asc"/>
+    <id>https://www.freebsd.org/security/advisories/FreeBSD-SA-26:99.linux.asc</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>FreeBSD security advisories</title><link rel="alternate" href="https://www.freebsd.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>FreeBSD-SA-26:98.bsnmp</title>
+    <link rel="alternate" href="https://www.freebsd.org/security/advisories/FreeBSD-SA-26:98.bsnmp.asc"/>
+    <id>https://www.freebsd.org/security/advisories/FreeBSD-SA-26:98.bsnmp.asc</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>FreeBSD security advisories</title><link rel="alternate" href="https://www.freebsd.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>FreeBSD-SA-26:97.pam_xdg</title>
+    <link rel="alternate" href="https://www.freebsd.org/security/advisories/FreeBSD-SA-26:97.pam_xdg.asc"/>
+    <id>https://www.freebsd.org/security/advisories/FreeBSD-SA-26:97.pam_xdg.asc</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>FreeBSD security advisories</title><link rel="alternate" href="https://www.freebsd.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>FreeBSD-SA-26:96.krb5</title>
+    <link rel="alternate" href="https://www.freebsd.org/security/advisories/FreeBSD-SA-26:96.krb5.asc"/>
+    <id>https://www.freebsd.org/security/advisories/FreeBSD-SA-26:96.krb5.asc</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>FreeBSD security advisories</title><link rel="alternate" href="https://www.freebsd.org/security/"/></source>
+  </entry>
+  <entry>
+    <title>GLSA 202611-17: ImageMagick: Multiple Vulnerabilities</title>
+    <link rel="alternate" href="https://security.gentoo.org/glsa/202611-17"/>
+    <id>https://security.gentoo.org/glsa/202611-17</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Gentoo security advisories</title><link rel="alternate" href="https://security.gentoo.org/glsa"/></source>
+  </entry>
+  <entry>
+    <title>GLSA 202611-16: FreeType: Multiple Vulnerabilities</title>
+    <link rel="alternate" href="https://security.gentoo.org/glsa/202611-16"/>
+    <id>https://security.gentoo.org/glsa/202611-16</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Gentoo security advisories</title><link rel="alternate" href="https://security.gentoo.org/glsa"/></source>
+  </entry>
+  <entry>
+    <title>VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?</title>
+    <link rel="alternate" href="https://projectzero.google/2026/11/virtualbox-process-hardening.html"/>
+    <id>https://projectzero.google/2026/11/virtualbox-process-hardening.html</id>
+    <updated>2026-11-23T08:00:00Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Google Project Zero</title><link rel="alternate" href="https://projectzero.google/"/></source>
+  </entry>
+  <entry>
+    <title>CVE-2026-117348 - Node stall through duplicate orphan announcements</title>
+    <link rel="alternate" href="https://bitcoincore.org/en/2026/11/20/disclose-orphan-inv-stall/"/>
+    <id>https://bitcoincore.org/en/2026/11/20/disclose-orphan-inv-stall/</id>
+    <updated>2026-11-20T05:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Core announcements</title><link rel="alternate" href="https://bitcoincore.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Core 31.3 released</title>
+    <link rel="alternate" href="https://bitcoincore.org/en/2026/11/20/release-31.3/"/>
+    <id>https://bitcoincore.org/en/2026/11/20/release-31.3/</id>
+    <updated>2026-11-20T05:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Core announcements</title><link rel="alternate" href="https://bitcoincore.org/"/></source>
+  </entry>
+  <entry>
+    <title>Bitcoin Core 30.5 released</title>
+    <link rel="alternate" href="https://bitcoincore.org/en/2026/11/20/release-30.5/"/>
+    <id>https://bitcoincore.org/en/2026/11/20/release-30.5/</id>
+    <updated>2026-11-20T05:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Core announcements</title><link rel="alternate" href="https://bitcoincore.org/"/></source>
+  </entry>
+  <entry>
+    <title>Algorand 5.1.1</title>
+    <link rel="alternate" href="https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable"/>
+    <id>https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable</id>
+    <updated>2026-11-19T21:55:53Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>go-algorand releases</title><link rel="alternate" href="https://github.com/algorand/go-algorand/releases"/></source>
+  </entry>
+  <entry>
+    <title>Algorand BetaNet 5.1.1</title>
+    <link rel="alternate" href="https://github.com/algorand/go-algorand/releases/tag/v5.1.1-beta"/>
+    <id>https://github.com/algorand/go-algorand/releases/tag/v5.1.1-beta</id>
+    <updated>2026-11-19T21:41:08Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="release"/>
+    <source><title>go-algorand releases</title><link rel="alternate" href="https://github.com/algorand/go-algorand/releases"/></source>
+  </entry>
+  <entry>
+    <title>Reproducible Builds in October 2026</title>
+    <link rel="alternate" href="https://reproducible-builds.org/reports/2026-10/"/>
+    <id>https://reproducible-builds.org/reports/2026-10/</id>
+    <updated>2026-11-13T21:32:53Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Reproducible Builds</title><link rel="alternate" href="https://reproducible-builds.org/"/></source>
+  </entry>
+  <entry>
+    <title>Policy and Disclosure: 2026 Edition</title>
+    <link rel="alternate" href="https://projectzero.google/2026/11/disclosure-policy.html"/>
+    <id>https://projectzero.google/2026/11/disclosure-policy.html</id>
+    <updated>2026-11-13T08:00:00Z</updated>
+    <category term="disclosure"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Google Project Zero</title><link rel="alternate" href="https://projectzero.google/"/></source>
+  </entry>
+  <entry>
+    <title>CVE-2025-62860 - Inbound Tor connections wrongly receive -whitelist permissions</title>
+    <link rel="alternate" href="https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62860/"/>
+    <id>https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62860/</id>
+    <updated>2026-11-10T05:00:00Z</updated>
+    <category term="chains"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Bitcoin Core announcements</title><link rel="alternate" href="https://bitcoincore.org/"/></source>
+  </entry>
+  <entry>
+    <title>Security advisory: openssh-server password authentication bypass</title>
+    <link rel="alternate" href="https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/"/>
+    <id>https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/</id>
+    <updated>2026-11-05T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Alpine Linux news</title><link rel="alternate" href="https://alpinelinux.org/"/></source>
+  </entry>
+  <entry>
+    <title>Alpine 3.21.10, 3.22.8, 3.23.8 and 3.24.4 released</title>
+    <link rel="alternate" href="https://alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/"/>
+    <id>https://alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/</id>
+    <updated>2026-11-05T00:00:00Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="release"/>
+    <source><title>Alpine Linux news</title><link rel="alternate" href="https://alpinelinux.org/"/></source>
+  </entry>
+  <entry>
+    <title>OpenSSL 3.4 and 3.6 End of Life</title>
+    <link rel="alternate" href="https://openssl-library.org/post/2026-11-01-eol34-36/"/>
+    <id>https://openssl-library.org/post/2026-11-01-eol34-36/</id>
+    <updated>2026-11-01T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSL</title><link rel="alternate" href="https://openssl-library.org/"/></source>
+  </entry>
+  <entry>
+    <title>OpenSSL 4.1 Final Release - Live</title>
+    <link rel="alternate" href="https://openssl-library.org/post/2026-10-23-openssl-41-final-release/"/>
+    <id>https://openssl-library.org/post/2026-10-23-openssl-41-final-release/</id>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSL</title><link rel="alternate" href="https://openssl-library.org/"/></source>
+  </entry>
+  <entry>
+    <title>[ASA-202610-2] php-legacy: arbitrary code execution</title>
+    <link rel="alternate" href="https://security.archlinux.org/ASA-202610-2"/>
+    <id>https://security.archlinux.org/ASA-202610-2</id>
+    <updated>2026-10-21T16:25:13Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Arch Linux security advisories</title><link rel="alternate" href="https://security.archlinux.org/"/></source>
+  </entry>
+  <entry>
+    <title>[ASA-202610-1] php: arbitrary code execution</title>
+    <link rel="alternate" href="https://security.archlinux.org/ASA-202610-1"/>
+    <id>https://security.archlinux.org/ASA-202610-1</id>
+    <updated>2026-10-21T16:20:39Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Arch Linux security advisories</title><link rel="alternate" href="https://security.archlinux.org/"/></source>
+  </entry>
+  <entry>
+    <title>Reproducible Builds in September 2026</title>
+    <link rel="alternate" href="https://reproducible-builds.org/reports/2026-09/"/>
+    <id>https://reproducible-builds.org/reports/2026-09/</id>
+    <updated>2026-10-14T18:34:14Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Reproducible Builds</title><link rel="alternate" href="https://reproducible-builds.org/"/></source>
+  </entry>
+  <entry>
+    <title>OpenSSL 4.1 Beta Release Announcement</title>
+    <link rel="alternate" href="https://openssl-library.org/post/2026-09-23-openssl-4.1-beta/"/>
+    <id>https://openssl-library.org/post/2026-09-23-openssl-4.1-beta/</id>
+    <updated>2026-09-23T00:00:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>OpenSSL</title><link rel="alternate" href="https://openssl-library.org/"/></source>
+  </entry>
+  <entry>
+    <title>Supporter spotlight: Jochen Sprickerhof on ... Reproducible Builds!</title>
+    <link rel="alternate" href="https://reproducible-builds.org/news/2026/09/15/supporter-spotlight-jochen-sprickerhof/"/>
+    <id>https://reproducible-builds.org/news/2026/09/15/supporter-spotlight-jochen-sprickerhof/</id>
+    <updated>2026-09-15T03:54:00Z</updated>
+    <category term="open source"/>
+    <category scheme="tone" term="note"/>
+    <source><title>Reproducible Builds</title><link rel="alternate" href="https://reproducible-builds.org/"/></source>
+  </entry>
+  <entry>
+    <title>[ASA-202506-6] python-django: content spoofing</title>
+    <link rel="alternate" href="https://security.archlinux.org/ASA-202506-6"/>
+    <id>https://security.archlinux.org/ASA-202506-6</id>
+    <updated>2025-06-12T07:48:46Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Arch Linux security advisories</title><link rel="alternate" href="https://security.archlinux.org/"/></source>
+  </entry>
+  <entry>
+    <title>[ASA-202506-5] konsole: arbitrary code execution</title>
+    <link rel="alternate" href="https://security.archlinux.org/ASA-202506-5"/>
+    <id>https://security.archlinux.org/ASA-202506-5</id>
+    <updated>2025-06-11T03:16:24Z</updated>
+    <category term="linux"/>
+    <category scheme="tone" term="warning"/>
+    <source><title>Arch Linux security advisories</title><link rel="alternate" href="https://security.archlinux.org/"/></source>
+  </entry>
+</feed>

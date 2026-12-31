@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head>
+    <title>cypherpunk.pythai.net: the feeds this site watches</title>
+  </head>
+  <body>
+    <outline text="linux">
+      <outline type="rss" text="kernel.org releases" xmlUrl="https://www.kernel.org/feeds/kdist.xml" htmlUrl="https://www.kernel.org/"/>
+      <outline type="rss" text="Linux kernel CVE announcements" xmlUrl="https://lore.kernel.org/linux-cve-announce/new.atom" htmlUrl="https://lore.kernel.org/linux-cve-announce/"/>
+      <outline type="rss" text="oss-security list" xmlUrl="https://seclists.org/rss/oss-sec.rss" htmlUrl="https://www.openwall.com/lists/oss-security/"/>
+      <outline type="rss" text="Debian security advisories" xmlUrl="https://www.debian.org/security/dsa" htmlUrl="https://www.debian.org/security/"/>
+      <outline type="rss" text="Arch Linux security advisories" xmlUrl="https://security.archlinux.org/advisory/feed.atom" htmlUrl="https://security.archlinux.org/"/>
+      <outline type="rss" text="Gentoo security advisories" xmlUrl="https://security.gentoo.org/glsa/feed.rss" htmlUrl="https://security.gentoo.org/glsa"/>
+      <outline type="rss" text="Fedora security updates" xmlUrl="https://bodhi.fedoraproject.org/rss/updates/?type=security" htmlUrl="https://bodhi.fedoraproject.org/updates/?type=security"/>
+      <outline type="rss" text="Alpine Linux news" xmlUrl="https://alpinelinux.org/atom.xml" htmlUrl="https://alpinelinux.org/"/>
+      <outline type="rss" text="LWN.net" xmlUrl="https://lwn.net/headlines/rss" htmlUrl="https://lwn.net/"/>
+    </outline>
+    <outline text="open source">
+      <outline type="rss" text="OpenSSF" xmlUrl="https://openssf.org/feed/" htmlUrl="https://openssf.org/"/>
+      <outline type="rss" text="Reproducible Builds" xmlUrl="https://reproducible-builds.org/blog/index.rss" htmlUrl="https://reproducible-builds.org/"/>
+      <outline type="rss" text="OpenSSL" xmlUrl="https://openssl-library.org/post/index.xml" htmlUrl="https://openssl-library.org/"/>
+      <outline type="rss" text="RustSec advisories" xmlUrl="https://rustsec.org/feed.xml" htmlUrl="https://rustsec.org/"/>
+      <outline type="rss" text="Qubes OS" xmlUrl="https://www.qubes-os.org/feed.xml" htmlUrl="https://www.qubes-os.org/"/>
+      <outline type="rss" text="Tails" xmlUrl="https://tails.net/news/index.en.atom" htmlUrl="https://tails.net/"/>
+      <outline type="rss" text="Tor Project" xmlUrl="https://blog.torproject.org/feed.xml" htmlUrl="https://www.torproject.org/"/>
+      <outline type="rss" text="FreeBSD security advisories" xmlUrl="https://www.freebsd.org/security/rss.xml" htmlUrl="https://www.freebsd.org/security/"/>
+      <outline type="rss" text="OpenBSD Journal" xmlUrl="https://undeadly.org/cgi?action=rss" htmlUrl="https://undeadly.org/"/>
+    </outline>
+    <outline text="disclosure">
+      <outline type="rss" text="CERT/CC vulnerability notes" xmlUrl="https://www.kb.cert.org/vuls/atomfeed/" htmlUrl="https://www.kb.cert.org/vuls/"/>
+      <outline type="rss" text="Full Disclosure list" xmlUrl="https://seclists.org/rss/fulldisclosure.rss" htmlUrl="https://seclists.org/fulldisclosure/"/>
+      <outline type="rss" text="Google Project Zero" xmlUrl="https://projectzero.google/feed.xml" htmlUrl="https://projectzero.google/"/>
+    </outline>
+    <outline text="cryptography">
+      <outline type="rss" text="IACR ePrint archive" xmlUrl="https://eprint.iacr.org/rss/rss.xml" htmlUrl="https://eprint.iacr.org/"/>
+      <outline type="rss" text="Post-Quantum Cryptography Alliance" xmlUrl="https://pqca.org/feed/" htmlUrl="https://pqca.org/"/>
+      <outline type="rss" text="Schneier on Security" xmlUrl="https://www.schneier.com/feed/atom/" htmlUrl="https://www.schneier.com/"/>
+      <outline type="rss" text="EFF" xmlUrl="https://www.eff.org/rss/updates.xml" htmlUrl="https://www.eff.org/"/>
+    </outline>
+    <outline text="chains">
+      <outline type="rss" text="Bitcoin Core announcements" xmlUrl="https://bitcoincore.org/en/announcements.xml" htmlUrl="https://bitcoincore.org/"/>
+      <outline type="rss" text="Bitcoin Core releases" xmlUrl="https://github.com/bitcoin/bitcoin/releases.atom" htmlUrl="https://github.com/bitcoin/bitcoin/releases"/>
+      <outline type="rss" text="Bitcoin Optech" xmlUrl="https://bitcoinops.org/feed.xml" htmlUrl="https://bitcoinops.org/"/>
+      <outline type="rss" text="go-algorand releases" xmlUrl="https://github.com/algorand/go-algorand/releases.atom" htmlUrl="https://github.com/algorand/go-algorand/releases"/>
+      <outline type="rss" text="Ethereum Foundation blog" xmlUrl="https://blog.ethereum.org/feed.xml" htmlUrl="https://blog.ethereum.org/"/>
+    </outline>
+  </body>
+</opml>

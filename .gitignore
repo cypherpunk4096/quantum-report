@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# the icebreaker page is its own repository: github.com/cypherpunk4096/icebreaker (served at /icebreaker/)
+/break/

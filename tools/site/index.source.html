@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cypherpunk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Compliance Architecture | cypherpunk4096</title>
+<meta name="claude:search" content="A public guide reviewing the cypherpunk2048 and cypherpunk4096 GitHub organizations as a reference for quantum compliance architecture. It explains the CP2048-QR conformance tiers, the cypherpunk4096 quantum compliance rules, the working code behind them, the ongoing post-quantum work in the BANKON BTC WaaS vault, a guide to the codebases and a FAQ. A long-form standards-paper page with a side contents list, a tier ladder diagram and status tables, also describable as a post-quantum cryptography readiness guide.">
+<meta name="description" content="Quantum compliance in plain words: the CP2048-QR tiers, the cypherpunk4096 rules for contracts that can change signature scheme, working code, and Bitcoin Core diagnostics.">
+<meta name="author" content="Professor Codephreak">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="keywords" content="quantum compliance, quantum resistance, post-quantum cryptography, crypto-agility, CP2048-QR, cypherpunk2048, cypherpunk4096, Falcon-1024, FN-DSA, ML-KEM, ML-DSA, harvest now decrypt later, Bitcoin quantum, BANKON BTC WaaS, Bitcoin Core diagnostics, PARSEC wallet, SCIEN·TIFIC, ERC-1271, EIP-8141, is Bitcoin quantum resistant">
+<link rel="canonical" href="https://cypherpunk.pythai.net/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="cypherpunk4096.jpg">
+<link rel="alternate" type="text/markdown" href="REPORT.md" title="This report as markdown">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt, the short guide for language models">
+<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+<meta name="theme-color" content="#08070d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cypherpunk.pythai.net">
+<meta property="og:title" content="Quantum compliance architecture: label it by what it runs">
+<meta property="og:description" content="Two open standards, working post-quantum code, a diagnostic interface for Bitcoin Core, and a status table that claims nothing it does not run.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://cypherpunk.pythai.net/">
+<meta property="og:image" content="https://cypherpunk.pythai.net/og.png">
+<meta property="og:image:secure_url" content="https://cypherpunk.pythai.net/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quantum compliance architecture. A three-step ladder: Tier-C classical, Tier-A crypto-agile, Tier-Q quantum-native.">
+<meta property="article:published_time" content="2026-12-23T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-31T00:00:00Z">
+<meta property="og:updated_time" content="2026-12-31T00:00:00Z">
+<meta property="article:section" content="Cryptography">
+<meta property="article:tag" content="post-quantum cryptography">
+<meta property="article:tag" content="quantum compliance">
+<meta property="article:tag" content="Bitcoin Core">
+<meta property="article:tag" content="crypto-agility">
+<meta property="article:author" content="Professor Codephreak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quantum compliance architecture: label it by what it runs">
+<meta name="twitter:description" content="Two open standards, working post-quantum code, a diagnostic interface for Bitcoin Core, and a status table that claims nothing it does not run.">
+<meta name="twitter:image" content="https://cypherpunk.pythai.net/og.png">
+<meta name="twitter:image:alt" content="Quantum compliance architecture. A three-step ladder: Tier-C classical, Tier-A crypto-agile, Tier-Q post-quantum live.">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Quantum compliance architecture: label it by what it runs", "description": "Quantum compliance in plain words: the CP2048-QR tiers, the cypherpunk4096 rules for contracts that can change signature scheme, working code, and Bitcoin Core diagnostics.", "url": "https://cypherpunk.pythai.net/", "mainEntityOfPage": "https://cypherpunk.pythai.net/", "image": {"@type": "ImageObject", "url": "https://cypherpunk.pythai.net/og.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-31", "inLanguage": "en", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "author": {"@type": "Person", "name": "Professor Codephreak", "url": "https://github.com/Professor-Codephreak"}, "publisher": {"@type": "Organization", "name": "cypherpunk4096", "url": "https://github.com/cypherpunk4096", "sameAs": ["https://github.com/cypherpunk2048", "https://github.com/parsec-wallet", "https://bankon.pythai.net"], "logo": {"@type": "ImageObject", "url": "https://cypherpunk.pythai.net/cypherpunk4096.jpg", "width": 360, "height": 360}}, "about": ["Post-quantum cryptography", "Crypto-agility", "Falcon", "ML-KEM", "ML-DSA", "Bitcoin custody", "Account abstraction", "Bitcoin Core diagnostics"], "isBasedOn": ["https://github.com/cypherpunk2048/quantum-standard", "https://github.com/cypherpunk4096/standard", "https://github.com/cypherpunk4096/BANKONBTCWaaS", "https://github.com/parsec-wallet/PARSEC"], "hasPart": [{"@type": "SoftwareSourceCode", "name": "break_demo.py", "codeRepository": "https://cypherpunk.pythai.net/break_demo.py", "programmingLanguage": "Python", "description": "A dependency-free simulation of Shor's algorithm breaking a toy RSA key and a toy elliptic-curve key."}], "mentions": [{"@type": "SoftwareSourceCode", "name": "BANKON BTC WaaS", "codeRepository": "https://github.com/cypherpunk4096/BANKONBTCWaaS", "description": "A diagnostic extension and interface for your own Bitcoin Core node, with wallets and a vault. Diagnostics build, pending audit."}, {"@type": "SoftwareSourceCode", "name": "PARSEC", "codeRepository": "https://github.com/parsec-wallet/PARSEC", "description": "A sovereign multi-chain desktop wallet, Algorand first. Classical signatures today; Tier-Q on Algorand is its target."}, {"@type": "SoftwareSourceCode", "name": "icebreaker", "codeRepository": "https://github.com/cypherpunk4096/icebreaker", "url": "https://cypherpunk.pythai.net/icebreaker/", "description": "How the keys break, at toy size, on the visitor's own machine."}, {"@type": "WebSite", "name": "SCIEN·TIFIC deployment record", "url": "https://scientific.pythai.net/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is quantum compliance?", "acceptedAnswer": {"@type": "Answer", "text": "Quantum compliance means every place a system checks a signature can change its signature scheme without moving the assets it protects. In the cypherpunk4096 standard that is three checkable rules: signatures are passed as bytes, ERC-1271 contract signers are accepted, and the verifier can be replaced behind a published timelock."}}, {"@type": "Question", "name": "Is Bitcoin quantum-resistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bitcoin signs with secp256k1, which Shor's algorithm breaks. BIP-360 is a draft that hides public keys until spend and adds no post-quantum signature. Until Bitcoin itself changes, the honest label for Bitcoin signing is classical, and the work that can be done now is around the signature: hybrid ML-KEM custody, post-quantum approval quorums and sealed secrets."}}, {"@type": "Question", "name": "Is Ethereum quantum-resistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ordinary Ethereum accounts sign with secp256k1. Account abstraction (ERC-4337, EIP-7702 and the proposed EIP-8141) makes the signature scheme replaceable, which is the step called Tier-A or quantum-ready. The current EIP-8141 draft also specifies a hash-based post-quantum verifier, but it is not live on mainnet."}}, {"@type": "Question", "name": "Which chain do these standards use for post-quantum accounts?", "acceptedAnswer": {"@type": "Answer", "text": "Algorand. Its state proofs have been signed with Falcon since 2022 and native Falcon-1024 accounts are live on mainnet as an opt-in. Algorand's consensus voting is still classical, so a claim of quantum resistance there must name the account layer."}}, {"@type": "Question", "name": "What is harvest now, decrypt later?", "acceptedAnswer": {"@type": "Answer", "text": "An adversary records encrypted data and signatures today and keeps them until a quantum computer can break the keys. It is why long-lived secrets need post-quantum protection before such a computer exists."}}, {"@type": "Question", "name": "What is crypto-agility?", "acceptedAnswer": {"@type": "Answer", "text": "Crypto-agility means the signature scheme is a replaceable part and is never hard-wired into the protocol it secures. It is the first requirement of CP2048-QR, because post-quantum schemes will themselves be replaced one day."}}, {"@type": "Question", "name": "What is the difference between quantum-ready and quantum-resistant?", "acceptedAnswer": {"@type": "Answer", "text": "Quantum-ready means the system can swap in a post-quantum scheme but still runs a classical one. Quantum-resistant means a post-quantum scheme is running now on the layer being described. CP2048-QR calls the first Tier-A and the second Tier-Q, and forbids using the second word for the first thing."}}, {"@type": "Question", "name": "Does AES-256 or SHA-256 need replacing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Grover's algorithm only halves their effective strength, which leaves AES-256 at about 128 bits. The standards keep AES-256, SHA-256, SHA-512, SHA-3 and HKDF unchanged and concentrate the migration on signatures and key exchange."}}, {"@type": "Question", "name": "How do I certify my own project?", "acceptedAnswer": {"@type": "Answer", "text": "Publish five lines for each rail you run on: the tier, the signature scheme and whether it is hybrid, the symmetric and hash core, the key custody model, and the path to a post-quantum scheme. Then run the three C5 checks on every interface that verifies a signature. Both standards are CC0 and need no permission."}}, {"@type": "Question", "name": "Has a quantum computer broken RSA or Bitcoin?", "acceptedAnswer": {"@type": "Answer", "text": "No. The largest numbers factored with Shor's algorithm on real hardware are 15 and 21, and no machine today can break RSA-2048 or secp256k1. What exists is the algorithm, published in 1994, and resource estimates that keep falling: under one million noisy qubits for RSA-2048 (2025) and under 500,000 for Bitcoin's curve (2026)."}}]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "cypherpunk.pythai.net", "url": "https://cypherpunk.pythai.net/", "inLanguage": "en"}]</script>
+<style>
+/* Layout idea: a standards paper. One reading column, mono labels in a left rail on wide screens,
+   tables and the tier ladder break slightly wider. Tier colour is the only semantic colour. */
+:root{
+  /* cypherpunk, the default: ivory on night ink, lavender with a cool cyan, panels framed twice */
+  --paper:#08070d; --sheet:#14111f; --ink:#ecebf5; --muted:#a9a4c4; --rule:#2e2748;
+  --accent:#c58cff; --accent-soft:#241b3d; --hi:#6fe7f0;
+  --q:#5fd6b6; --q-bg:#11362e; --a:#f0b961; --a-bg:#3a2a0c; --c:#f09aa6; --c-bg:#3d1a20;
+  --frame:#5b3f8a; --halo:rgba(111,231,240,.2); --bw:3px; --bs:double; --radius:4px;
+  --lift:0 21px 34px -13px rgba(0,0,0,.7),0 8px 13px -8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);
+  --lattice:rgba(197,140,255,.045);
+  --display:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --body:Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  color-scheme:dark;
+}
+:root[data-theme="algofi"]{
+  --paper:#0d1014; --sheet:#151a21; --ink:#e6ebf1; --muted:#a3afbd; --rule:#262e39;
+  --accent:#5ad1b3; --accent-soft:#12302a; --hi:#e8b34b;
+  --q:#5fd6b6; --q-bg:#11362e; --a:#f0b961; --a-bg:#3a2a0c; --c:#f09aa6; --c-bg:#3d1a20;
+  --frame:#3a4656; --halo:rgba(90,209,179,.22); --bw:2px; --bs:solid; --radius:6px;
+  --lift:inset 0 1px 0 rgba(255,255,255,.05),0 3px 5px rgba(0,0,0,.3),0 8px 13px -3px rgba(0,0,0,.34),0 21px 34px -13px rgba(0,0,0,.55);
+  --lattice:transparent; color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root[data-theme="algofi"]{
+    --paper:#f5f7f9; --sheet:#ffffff; --ink:#161b22; --muted:#4a5665; --rule:#d8dee6;
+    --accent:#086a55; --accent-soft:#dcefe9; --hi:#7a5200;
+    --q:#0b7a62; --q-bg:#dcf3ec; --a:#9a5b00; --a-bg:#fbeccd; --c:#8f2f3c; --c-bg:#f8dfe2;
+    --frame:#93a0b0; --halo:rgba(10,122,98,.25);
+    --lift:inset 0 1px 0 rgba(255,255,255,.9),0 3px 5px rgba(22,27,34,.08),0 8px 13px -3px rgba(22,27,34,.1),0 21px 34px -13px rgba(22,27,34,.22);
+    color-scheme:light;
+  }
+}
+:root[data-theme="terminal"]{
+  --paper:#000; --sheet:#010c04; --ink:#33ff66; --muted:#22c55e; --rule:#0f4a22;
+  --accent:#b6ffc8; --accent-soft:#062a12; --hi:#ffd75e;
+  --q:#33ff66; --q-bg:#04260f; --a:#ffd75e; --a-bg:#2b2204; --c:#ff8f8f; --c-bg:#2e0a0a;
+  --frame:#1f9d45; --halo:#0f4a22; --bw:3px; --bs:double; --radius:0px;
+  --lift:none; --lattice:transparent; color-scheme:dark;
+}
+:root[data-theme="paper"]{
+  --paper:#f3f5f8; --sheet:#ffffff; --ink:#131a26; --muted:#566074; --rule:#cfd6e2;
+  --accent:#3a2fb8; --accent-soft:#e7e5fa; --hi:#0b7a62;
+  --q:#0b7a62; --q-bg:#dcf3ec; --a:#9a5b00; --a-bg:#fbeccd; --c:#8f2f3c; --c-bg:#f8dfe2;
+  --frame:#8f9bb0; --halo:rgba(58,47,184,.2); --bw:2px; --bs:solid; --radius:4px;
+  --lift:0 3px 5px rgba(19,26,38,.07),0 8px 13px -3px rgba(19,26,38,.1),0 21px 34px -13px rgba(19,26,38,.24);
+  --lattice:transparent; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="paper"]{
+    --paper:#0f131b; --sheet:#161c27; --ink:#e6eaf2; --muted:#9aa5ba; --rule:#2c3546;
+    --accent:#a8a0ff; --accent-soft:#252347; --hi:#5fd6b6;
+    --q:#5fd6b6; --q-bg:#11362e; --a:#f0b961; --a-bg:#3a2a0c; --c:#f09aa6; --c-bg:#3d1a20;
+    --frame:#46536b; --halo:rgba(168,160,255,.22);
+    --lift:0 3px 5px rgba(0,0,0,.3),0 8px 13px -3px rgba(0,0,0,.34),0 21px 34px -13px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+a{color:var(--accent);text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+code{font-family:var(--display);font-size:.84em;background:var(--accent-soft);padding:.08em .35em;border-radius:3px;overflow-wrap:anywhere}
+.wrap{max-width:60rem;margin:0 auto;padding:0 20px}
+.col{max-width:41rem}
+
+header.top{border-bottom:1px solid var(--rule);background:var(--sheet)}
+.top .wrap{padding-top:44px;padding-bottom:40px}
+.docline{font-family:var(--display);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 26px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{font-size:1.18rem;max-width:40rem;margin:0 0 22px}
+.by{font-family:var(--display);font-size:.8rem;color:var(--muted);margin:0}
+.notice{margin:26px 0 0;border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;max-width:41rem;font-size:1rem}
+.notice strong{font-family:var(--display);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+nav.toc{border-bottom:1px solid var(--rule)}
+nav.toc ol{list-style:none;margin:0;padding:14px 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--display);font-size:.76rem;counter-reset:s}
+nav.toc li{counter-increment:s}
+nav.toc li::before{content:counter(s,decimal-leading-zero) " ";color:var(--muted)}
+nav.toc a{text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+
+section{padding:52px 0 8px;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+.sec{font-family:var(--display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h2{font-family:var(--display);font-size:clamp(1.35rem,3.2vw,1.8rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+h3{font-family:var(--display);font-size:1.02rem;margin:34px 0 8px;text-wrap:balance}
+h3 a{text-decoration:none}
+h3 a:hover{text-decoration:underline}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 16px;padding-left:1.25em}
+li{margin-bottom:8px}
+.repo{font-family:var(--display);font-size:.78rem;color:var(--muted);margin:-2px 0 12px}
+
+.tablewrap{overflow-x:auto;margin:20px 0 26px;border:1px solid var(--rule);background:var(--sheet);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.45;min-width:34rem}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--display);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--paper)}
+td.src{font-family:var(--display);font-size:.74rem;color:var(--muted)}
+
+.tier{display:inline-block;font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:.18em .6em;border-radius:3px;white-space:nowrap}
+.tq{color:var(--q);background:var(--q-bg)} .ta{color:var(--a);background:var(--a-bg)} .tc{color:var(--c);background:var(--c-bg)}
+.tn{color:var(--muted);background:var(--paper);border:1px solid var(--rule)}
+.broken{color:var(--c);font-weight:700} .holds{color:var(--q);font-weight:700}
+
+figure{margin:26px 0 30px}
+figure svg{display:block;max-width:100%;height:auto}
+.figbox{overflow-x:auto;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:18px}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:10px;max-width:41rem}
+
+.field{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:14px;margin:20px 0 26px}
+.field div{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:14px 16px;font-size:.95rem;line-height:1.5}
+.field b{font-family:var(--display);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--accent)}
+
+.rules{counter-reset:r;list-style:none;padding:0;display:grid;gap:10px;max-width:41rem}
+.rules li{counter-increment:r;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:12px 16px 12px 54px;position:relative;margin:0}
+.rules li::before{content:counter(r);position:absolute;left:16px;top:11px;font-family:var(--display);font-weight:700;color:var(--accent);font-size:1.05rem}
+
+pre{font-family:var(--display);font-size:.8rem;line-height:1.55;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;overflow-x:auto;margin:0 0 18px}
+.note{font-size:.95rem;color:var(--muted)}
+.sources{font-size:.95rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);margin-top:52px;padding:30px 0 60px;font-family:var(--display);font-size:.8rem;color:var(--muted)}
+footer p{margin:0 0 6px}
+@media (max-width:520px){body{font-size:17px}.top .wrap{padding-top:30px}section{padding-top:40px}}
+
+/* v2: readability. Sans body, larger leading, side contents on wide screens, key lines, glossary, guide, FAQ. */
+:root{--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif}
+body{font-size:18.5px;line-height:1.72}
+.wrap{max-width:74rem}
+.col{max-width:39rem}
+h2,h3{font-family:var(--body);letter-spacing:-.012em}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:750}
+h3{font-size:1.14rem;margin-top:38px}
+li{margin-bottom:10px}
+p{margin-bottom:18px}
+table{font-size:.95rem;line-height:1.5}
+th,td{padding:12px 16px}
+section{scroll-margin-top:16px}
+.key{font-size:1.14rem;line-height:1.55;font-weight:600;border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin:0 0 24px;max-width:39rem}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sheet);padding:8px 12px;border:1px solid var(--rule);font-family:var(--display);font-size:.8rem}
+.skip:focus{left:12px;z-index:5}
+nav.toc ol{font-size:.8rem}
+nav.toc a{color:var(--ink)}
+nav.toc a.on{color:var(--accent);font-weight:700}
+@media (min-width:1080px){
+  .shell{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:56px;align-items:start}
+  nav.toc{border-bottom:0;position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:44px 0 20px}
+  nav.toc ol{flex-direction:column;flex-wrap:nowrap;gap:9px;padding:0}
+  nav.toc .toch{display:block}
+  main>section:first-of-type{padding-top:44px}
+}
+nav.toc .toch{display:none;font-family:var(--display);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+dl.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:12px;margin:8px 0 26px}
+dl.terms div{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:14px 16px}
+dl.terms dt{font-family:var(--display);font-size:.84rem;font-weight:700;color:var(--accent);margin-bottom:4px}
+dl.terms dd{margin:0;font-size:.96rem;line-height:1.55}
+.orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:16px;margin:8px 0 28px}
+.org{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:18px 20px}
+.org h3{margin:0 0 4px;font-family:var(--display);font-size:1.05rem}
+.org p{font-size:.96rem;margin:0 0 12px;color:var(--muted)}
+.org ul{list-style:none;padding:0;margin:0;font-size:.95rem}
+.org li{margin:0;padding:8px 0;border-top:1px solid var(--rule);line-height:1.45}
+.org li a{font-family:var(--display);font-size:.86rem;font-weight:700}
+td.go a{font-family:var(--display);font-size:.8rem;display:block;margin-bottom:4px;overflow-wrap:anywhere}
+.faq h3{margin-top:30px}
+.faq p{max-width:39rem}
+.faq details.qa{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:6px;background:var(--sheet);margin:0 0 10px;max-width:44rem}
+.faq details.qa[open]{box-shadow:0 8px 21px -13px rgba(0,0,0,.45)}
+.faq summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;padding:13px 16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";flex:none;width:1.2em;text-align:center;font-weight:700;color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace}
+.faq details[open]>summary::before{content:"\2212"}
+.faq summary h3{margin:0;font-size:1.05rem;line-height:1.35}
+.faq summary:hover h3{color:var(--accent)}
+.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.faq .qa-body{padding:0 16px 16px calc(16px + 1.2em + 12px);border-top:1px solid var(--rule)}
+.faq .qa-body p{max-width:39rem;margin:13px 0 0}
+.faq .qa-short{font-weight:600}
+.faq .qa-ref{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:21px}
+.faq .qa-links{margin:6px 0 0;padding-left:1.1em}
+.faq .qa-links li{margin:3px 0}
+.faq .faqtools{display:flex;gap:8px;margin:0 0 13px}
+.faq .faqtools button{font:inherit;font-size:.8rem;padding:5px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.faq .faqtools button:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:560px){.faq .qa-body{padding-left:16px}}
+@media print{.faq .faqtools{display:none}}
+.cite{font-family:var(--display);font-size:.82rem;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;overflow-wrap:anywhere;max-width:39rem}
+.top a.cta{display:inline-block;font-family:var(--display);font-size:.84rem;font-weight:700;text-decoration:none;border:1.5px solid var(--accent);border-radius:4px;padding:9px 14px;margin:0 10px 10px 0}
+.top a.cta.fill{background:var(--accent);color:var(--sheet)}
+.ctas{margin:22px 0 0}
+
+/* v3: evidence section */
+.steps{counter-reset:st;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px;margin:8px 0 24px}
+.steps li{counter-increment:st;border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:14px 16px;margin:0;font-size:.96rem;line-height:1.55}
+.steps li::before{content:"Step " counter(st);display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.steps li.q{border-color:var(--accent);background:var(--accent-soft)}
+.demo{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:18px;margin:8px 0 26px}
+.demo .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.demo button{font-family:var(--display);font-size:.84rem;font-weight:700;color:var(--sheet);background:var(--accent);border:0;border-radius:4px;padding:10px 16px;cursor:pointer}
+.demo button:hover{filter:brightness(1.1)}
+.demo button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.demo pre{margin:0;min-height:11.5em;background:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere}
+.demo p{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+td.yr{font-family:var(--display);font-weight:700;white-space:nowrap}
+
+/* v4: the cypherpunk4096 mark as a stamp in the header */
+.stamp{float:right;display:block;width:clamp(88px,16vw,176px);margin:-8px 4px 16px 30px;border-radius:50%;shape-outside:circle(50%);transform:rotate(-8deg);box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--q),0 10px 26px rgba(0,0,0,.35);transition:transform .25s ease}
+.stamp img{display:block;width:100%;height:auto;border-radius:50%}
+.stamp:hover,.stamp:focus-visible{transform:rotate(0deg)}
+@media (prefers-reduced-motion:reduce){.stamp{transition:none}}
+@media (max-width:520px){.stamp{margin:-4px 0 10px 16px}}
+
+/* v5: the top bar with the style toggle, and deeper borders in every style and at every width.
+   A panel has a frame (--bw, --bs, --frame), a hairline halo outside it, and a shadow that sets it above the page. */
+html{scroll-padding-top:64px}
+body{background-image:linear-gradient(var(--lattice) 1px,transparent 1px),linear-gradient(90deg,var(--lattice) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}
+:root[data-theme="terminal"]{--body:var(--display)}
+.bar{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:var(--bw) var(--bs) var(--frame);box-shadow:0 8px 13px -8px rgba(0,0,0,.45)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-top:8px;padding-bottom:8px;font-family:var(--display);font-size:.78rem}
+.bar .home{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.04em}
+.bar .home b{color:var(--hi)}
+.bar .links{display:flex;gap:14px;flex-wrap:wrap}
+.bar .links a{text-decoration:none;color:var(--muted)}
+.bar .links a:hover{color:var(--accent);text-decoration:underline}
+.styles{margin-left:auto;display:flex;align-items:center;gap:8px}
+.styles .lab{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
+.styles .tabs{display:flex;border:2px solid var(--frame);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
+.styles button{font:inherit;color:var(--muted);background:transparent;border:0;border-left:1px solid var(--frame);padding:6px 11px;min-height:32px;cursor:pointer}
+.styles button:first-child{border-left:0}
+.styles button:hover{color:var(--ink)}
+.styles button[aria-checked="true"]{background:var(--accent);color:var(--paper);font-weight:700}
+.styles button:focus-visible{outline:2px solid var(--hi);outline-offset:-3px}
+@media (max-width:640px){.bar .links{display:none}.styles{margin-left:0;width:100%}.styles .tabs{flex:1}.styles button{flex:1;padding:8px 4px}html{scroll-padding-top:96px}}
+@media (min-width:1080px){nav.toc{top:52px;max-height:calc(100vh - 52px)}}
+@media print{.bar{display:none}}
+
+header.top{border-bottom:var(--bw) var(--bs) var(--frame)}
+section{border-top:2px solid var(--rule)}
+footer{border-top:var(--bw) var(--bs) var(--frame)}
+.tablewrap,.figbox,.field div,.rules li,pre,dl.terms div,.steps li,.demo,.org,.faq details.qa,.cite{
+  border:var(--bw) var(--bs) var(--frame);border-radius:var(--radius);box-shadow:var(--lift);outline:1px solid var(--halo);outline-offset:4px}
+.tablewrap,.figbox,.demo,.org,pre{margin-top:26px;margin-bottom:32px}
+.faq details.qa{border-left:6px solid var(--accent);margin-bottom:16px}
+.faq details.qa[open]{box-shadow:var(--lift)}
+.steps li.q{border-color:var(--accent)}
+th,td{border-bottom:2px solid var(--rule)}
+th{border-bottom:var(--bw) var(--bs) var(--frame)}
+.org li{border-top:2px solid var(--rule)}
+.faq .qa-body{border-top:2px solid var(--rule)}
+.key{border-left-width:6px}
+.notice{border-left-width:7px;box-shadow:var(--lift)}
+.tn{border:2px solid var(--frame)}
+.faq .faqtools button,.skip{border:2px solid var(--frame)}
+.top a.cta{border-width:2px}
+.field,.rules,dl.terms,.steps,.orgs{gap:18px}
+:root[data-theme="terminal"] *:not(.stamp):not(.stamp img){border-radius:0 !important}
+:root[data-theme="terminal"] h2::before{content:"$ ";color:var(--muted)}
+</style>
+<script>
+// the chosen style is set before the page paints; cypherpunk when nothing is saved
+(function(){var ok=["cypherpunk","algofi","terminal","paper"],t=null;try{t=localStorage.getItem("cypherpunk.style")}catch(e){}document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:"cypherpunk")})();
+</script>
+</head>
+<body>
+<a class="skip" href="#summary">Skip to the report</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="home" href="#summary">cypherpunk<b>.</b>pythai<b>.</b>net</a>
+    <span class="links"><a href="icebreaker/index.html">icebreaker</a><a href="#btc-waas">BANKON BTC WaaS</a><a href="#guide">guide</a><a href="#faq">questions</a><a href="llms.txt">llms.txt</a></span>
+    <div class="styles"><span class="lab" id="styles-lab">Style</span>
+      <div class="tabs" role="radiogroup" aria-labelledby="styles-lab">
+        <button type="button" role="radio" aria-checked="true" data-style="cypherpunk">cypherpunk</button><button type="button" role="radio" aria-checked="false" data-style="algofi">algofi</button><button type="button" role="radio" aria-checked="false" data-style="terminal">terminal</button><button type="button" role="radio" aria-checked="false" data-style="paper">paper</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){var root=document.documentElement,b=document.querySelectorAll('.styles button');
+  function set(t,save){root.setAttribute('data-theme',t);
+    for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-style')===t;b[i].setAttribute('aria-checked',String(on));b[i].tabIndex=on?0:-1}
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',getComputedStyle(root).getPropertyValue('--paper').trim());
+    if(save)try{localStorage.setItem('cypherpunk.style',t)}catch(e){}}
+  for(var i=0;i<b.length;i++)(function(x,i){x.addEventListener('click',function(){set(x.getAttribute('data-style'),true)});
+    x.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=b[(i+d+b.length)%b.length];set(n.getAttribute('data-style'),true);n.focus()})})(b[i],i);
+  set(root.getAttribute('data-theme')||'cypherpunk',false)})();
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="stamp" href="https://github.com/cypherpunk4096" aria-label="cypherpunk4096 on GitHub"><img src="cypherpunk4096.jpg" width="360" height="360" alt="The cypherpunk4096 mark: a hooded figure drawn in green code, wearing glasses, inside a ring of hex digits marked 4096"></a>
+    <p class="docline"><span>Public review</span><span>23 December 2026</span><span>checked 31 December 2026</span><span>cypherpunk2048 · cypherpunk4096</span></p>
+    <h1>Quantum compliance architecture: <span>label it by what it runs.</span></h1>
+    <p class="lede">Two public organizations, <a href="https://github.com/cypherpunk2048">cypherpunk2048</a> and <a href="https://github.com/cypherpunk4096">cypherpunk4096</a>, hold one line of work on carrying keys, contracts and custody through the quantum transition. This report reviews the standards, the code that already exists, and the ongoing work in <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a>, the diagnostic extension and interface for Bitcoin Core. The wallet the rail map names is <a href="https://github.com/parsec-wallet">PARSEC</a>.</p>
+    <p class="by">By Professor Codephreak · <a href="https://bankon.pythai.net">bankon.pythai.net</a> · about 12 minutes to read</p>
+    <p class="ctas"><a class="cta fill" href="https://github.com/cypherpunk2048/quantum-standard">Read CP2048-QR</a><a class="cta" href="https://github.com/cypherpunk4096/standard">Read the cypherpunk4096 standard</a><a class="cta" href="#guide">Guide to the codebases</a></p>
+    <div class="notice"><strong>The first rule</strong>A system is named by what it runs today. Calling a classical signature quantum-resistant is a conformance violation, and both standards apply that to their own projects first. Every status in this report is the project's own declared one.</div>
+  </div>
+</header>
+
+<div class="wrap shell">
+<nav class="toc" aria-label="Contents">
+  <p class="toch">Contents</p>
+  <ol>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#terms">Terms in plain words</a></li>
+    <li><a href="#why-now">Why now</a></li>
+    <li><a href="#evidence">How they break</a></li>
+    <li><a href="#architecture">The architecture</a></li>
+    <li><a href="#checks">What to check</a></li>
+    <li><a href="#code">Working code</a></li>
+    <li><a href="#btc-waas">BANKON BTC WaaS</a></li>
+    <li><a href="#status">Status, as declared</a></li>
+    <li><a href="#forward">Forward path</a></li>
+    <li><a href="#guide">Guide to the codebases</a></li>
+    <li><a href="#adopt">Adopt it</a></li>
+    <li><a href="#faq">Questions</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="summary">
+  <p class="sec">01 · Summary</p>
+  <h2>What the two organizations offer</h2>
+  <p class="key">Two open standards, working code, and a rule against overclaiming. Start here if you have two minutes.</p>
+  <div class="col">
+    <ul>
+      <li><strong>cypherpunk2048</strong> publishes <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md"><strong>CP2048-QR</strong></a>, a quantum-resistance standard with three conformance tiers. <strong>cypherpunk4096</strong> is a strict superset whose fifth commitment, <a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md"><strong>quantum compliance</strong></a>, turns the idea into rules a contract can be tested against.</li>
+      <li>The architecture is crypto-agility: keep the symmetric and hash core, make every signature scheme replaceable, run classical and post-quantum together through the change, and keep keys with the holder.</li>
+      <li>There is working code behind it: Falcon-1024 master phrases for Algorand's native post-quantum accounts (<a href="https://github.com/cypherpunk4096/dmnemonic">dmnemonic</a>), a timelock that never parses a signature (<a href="https://github.com/cypherpunk4096/liqlocker">liqlocker</a>), and hybrid ML-KEM custody with an ML-DSA quorum in the <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">BANKON BTC WaaS vault</a>.</li>
+      <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> is cypherpunk4096's extension and interface for your own Bitcoin Core node: a diagnostics console, a desktop instrument panel and a vault. It is a diagnostics build pending audit, and diagnostics are its supported use today. Its Bitcoin signatures stay classical because Bitcoin's are. Everything around the Bitcoin signature is being moved to post-quantum primitives now, in public.</li>
+      <li><a href="https://github.com/parsec-wallet/PARSEC">PARSEC</a>, the wallet at <a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a>, is the Algorand rail in the status table. It signs with classical keys today and <a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">says so</a>; Tier-Q on Algorand is its target.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="terms">
+  <p class="sec">02 · Terms</p>
+  <h2>Terms in plain words</h2>
+  <p class="key">Twelve terms carry the whole report. Skip this if you know them.</p>
+  <dl class="terms">
+    <div><dt>Shor's algorithm</dt><dd>The quantum method that breaks RSA and elliptic-curve keys. It is the reason today's signatures have an expiry date.</dd></div>
+    <div><dt>Grover's algorithm</dt><dd>A quantum speed-up for brute-force search. It halves the strength of ciphers and hashes, which AES-256 and SHA-256 can afford.</dd></div>
+    <div><dt>Post-quantum cryptography (PQC)</dt><dd>Schemes that run on ordinary computers and are believed to resist quantum attack.</dd></div>
+    <div><dt>ML-KEM (FIPS 203)</dt><dd>The NIST standard for agreeing on a secret key. Formerly Kyber.</dd></div>
+    <div><dt>ML-DSA (FIPS 204)</dt><dd>The main NIST standard for signatures. Formerly Dilithium.</dd></div>
+    <div><dt>FN-DSA / Falcon (FIPS 206, pending)</dt><dd>A compact lattice signature. Algorand uses it for state proofs and post-quantum accounts.</dd></div>
+    <div><dt>SLH-DSA (FIPS 205)</dt><dd>A signature built only from hash functions. Large, and conservative. Formerly SPHINCS+.</dd></div>
+    <div><dt>Hybrid</dt><dd>A classical scheme and a post-quantum scheme used together, so breaking one alone is not enough.</dd></div>
+    <div><dt>Crypto-agility</dt><dd>The signature scheme is a replaceable part and is never welded into the protocol.</dd></div>
+    <div><dt>Harvest now, decrypt later</dt><dd>Recording encrypted data and signatures today in order to break them once a quantum computer exists.</dd></div>
+    <div><dt>ERC-1271</dt><dd>The Ethereum rule that lets a contract, such as a smart account or multisig, act as a signer.</dd></div>
+    <div><dt>Tier-Q · Tier-A · Tier-C</dt><dd>The CP2048-QR labels: post-quantum live, classical but replaceable, classical and fixed.</dd></div>
+  </dl>
+</section>
+
+<section id="why-now">
+  <p class="sec">03 · Why now</p>
+  <h2>What breaks, what holds, and who is already recording</h2>
+  <p class="key">Signatures and key exchange break. Ciphers and hashes hold. Data recorded today can be opened later.</p>
+  <div class="col">
+    <p>Two quantum algorithms matter and they do very different damage. Shor's algorithm breaks the public-key schemes that sign nearly every transaction today. Grover's only weakens symmetric ciphers and hashes, which stay safe at the sizes already in use.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Primitive</th><th>Attack</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>RSA-2048 / RSA-4096</td><td>Shor</td><td><span class="broken">Broken</span></td></tr>
+      <tr><td>ECDSA secp256k1 (Bitcoin, Ethereum)</td><td>Shor</td><td><span class="broken">Broken</span>: private key recovered from a public key</td></tr>
+      <tr><td>EdDSA ed25519</td><td>Shor</td><td><span class="broken">Broken</span></td></tr>
+      <tr><td>AES-256</td><td>Grover</td><td><span class="holds">Holds</span> at about 128-bit strength</td></tr>
+      <tr><td>SHA-256 / SHA-512 / SHA-3</td><td>Grover</td><td><span class="holds">Holds</span></td></tr>
+      <tr><td>HKDF, PBKDF2, Argon2id over a strong core</td><td>Grover</td><td><span class="holds">Holds</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p class="note">From CP2048-QR, <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md#12-what-breaks-vs-what-survives"><code>STANDARD.md</code> §1.2</a>. The <a href="#evidence">next section</a> shows how the breaks work, with code.</p>
+    <p>The danger sits almost entirely in signatures and key exchange. <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md#11-adversaries">The standard names three adversaries</a>: the classical one, the future machine that runs Shor's algorithm at scale, and the one already at work, <strong>harvest now, decrypt later</strong>, who records ciphertext and signatures today to open them when that machine exists. Anything long-lived that is signed or sealed under an elliptic-curve key is already exposed to the third.</p>
+    <h3>Where the wider field stood in December 2026</h3>
+  </div>
+  <div class="field">
+    <div><b>NIST</b>FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA) have been final since August 2024. FIPS 206, the Falcon standard, is still in development and not final. <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST project page</a> · <a href="https://csrc.nist.gov/pubs/fips/203/final">203</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">204</a> · <a href="https://csrc.nist.gov/pubs/fips/205/final">205</a></div>
+    <div><b>Algorand</b>Native Falcon-1024 accounts are live on mainnet, enabled by consensus v42 and shipped in go-algorand 5.0.0 (August 2026). They are a new account type that a holder chooses. Consensus voting and the VRF are still classical. <a href="https://algorand.co/blog/how-algorand-uses-post-quantum-signatures">Algorand</a> · <a href="https://github.com/algorand/go-algorand/pull/6639">go-algorand PR 6639</a> · <a href="https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable">release 5.0.0</a></div>
+    <div><b>Ethereum</b>EIP-8141, native account abstraction, is a Draft Scheduled for Inclusion in the Hegotá upgrade, with no activation date set. Its current draft includes a hash-based post-quantum verifier and a way to turn an account's ECDSA key off. The draft says the scheme is under audit and its parameters may change. None of it is live. <a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141</a> · <a href="https://eips.ethereum.org/EIPS/eip-8081">EIP-8081, Hegotá</a></div>
+    <div><b>Bitcoin</b>BIP-360, Pay-to-Merkle-Root, is a draft with no activation path. It removes the key-path spend so public keys stay hidden until spend, and adds no post-quantum signature. BIP-361, a migration and sunset of the old signatures, is also a draft. <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361</a> · <a href="https://bip360.org/">bip360.org</a></div>
+  </div>
+</section>
+
+<section id="evidence">
+  <p class="sec">04 · Evidence</p>
+  <h2>How they break: the evidence</h2>
+  <p class="key">RSA and elliptic-curve signatures have had a known, efficient break since 1994. What is missing is a machine large enough to run it, and the size it needs keeps falling.</p>
+  <p class="key" style="border-left-color:var(--q)"><a href="icebreaker/index.html">Run it yourself: four experiments on your own processor, memory and graphics card →</a></p>
+  <div class="col">
+    <p>Both families rest on one kind of problem: a function that repeats with a secret period. Finding that period is slow on any ordinary computer. A quantum computer finds it quickly, and ordinary arithmetic turns the period into the private key. A public key is all the attacker needs.</p>
+    <h3>RSA, in four steps</h3>
+  </div>
+  <ol class="steps">
+    <li>Take the public modulus N and pick any number a. The sequence a, a², a³, … mod N repeats with some period r. The period is the secret.</li>
+    <li class="q"><strong>The quantum step.</strong> Compute a<sup>x</sup> mod N for every x at once, then apply a quantum Fourier transform. The measurement lands near a multiple of Q/r.</li>
+    <li>Read r off the measured number with continued fractions. This is schoolbook arithmetic.</li>
+    <li>gcd(a<sup>r/2</sup> ± 1, N) gives the two primes. The primes give the private exponent, and the attacker can sign as the owner.</li>
+  </ol>
+  <div class="col">
+    <h3>Elliptic curves: Bitcoin, Ethereum, ed25519</h3>
+    <p>A public key is Q = k·G, where k is the private key. The function f(a, b) = a·G + b·Q does not change when you step by (k, −1), so its period is the private key itself. The same quantum step, in two dimensions, measures a pair (c, d) with d = c·k. One division gives k.</p>
+    <p>A public key is exposed whenever a Bitcoin output is spent, in every Taproot output, with the first transaction of an Ethereum account, and in every Algorand ed25519 address.</p>
+    <h3>Run it</h3>
+    <p>The buttons below run both attacks in your browser against toy keys: the textbook 12-bit RSA key N = 3233, and a 7-bit curve with Bitcoin's own equation y² = x³ + 7. The quantum step is simulated, and a simulation pays the exponential cost that a quantum computer avoids. That is why the keys are tiny. Everything after the measurement is the real mathematics at any size.</p>
+  </div>
+  <div class="demo">
+    <div class="row"><button type="button" id="run-rsa">Break the RSA key</button><button type="button" id="run-ec">Break the curve key</button></div>
+    <pre id="demo-out" aria-live="polite">Press a button. Each run picks new random values, so the numbers change.</pre>
+    <p>Nothing leaves this page. The same program in Python, with no dependencies: <a href="break_demo.py">break_demo.py</a>.</p>
+  </div>
+  <div class="col">
+    <h3>The part that is ordinary arithmetic</h3>
+    <p>These lines are condensed from <a href="break_demo.py">break_demo.py</a>, which prints every step of its working and has a self-test (<code>--selftest</code>). Nothing in them is quantum. Its companion <a href="crack.py">crack.py</a> runs the ordinary-computer attacks (trial division, Fermat, Pollard p − 1, Pollard rho, baby-step giant-step) and measures the wall they hit; <code>break_demo.py 143 --compare</code> sets the two side by side. Once the measurement exists, a laptop finishes the job.</p>
+  </div>
+<pre>def period_from_measurement(y, Q, a, N):
+    # y/Q is close to j/r, so the continued fraction of y/Q reveals the period r
+    n, d, k0, k1 = y, Q, 1, 0
+    while d:
+        q = n // d
+        n, d = d, n - q * d
+        k0, k1 = k1, q * k1 + k0                # k1: the next denominator to try
+        if k1 &gt;= N: break
+        for m in range(1, 9):                   # j and r may share a factor
+            if k1 * m &gt; 1 and pow(a, k1 * m, N) == 1:
+                return k1 * m
+
+# RSA: the period gives the factors, the factors give the private key
+p = gcd(pow(a, r // 2, N) - 1, N);  q = N // p
+d = pow(e, -1, (p - 1) * (q - 1))
+forged = pow(hash_of_message, d, N)          # verifies under the victim's public key
+
+# Elliptic curve: the measured pair (c, d) satisfies d = c·k mod n
+k = d * pow(c, -1, n) % n                    # the private key, from one measurement
+assert ec_mul(k, G) == public_key</pre>
+  <div class="col"><h3>The record</h3></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Year</th><th>What was shown</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td class="yr">1994</td><td><strong>The algorithm.</strong> Peter Shor shows that a quantum computer factors integers and computes discrete logarithms in polynomial time. Every later result is an engineering estimate of the same algorithm.</td><td class="src"><a href="https://arxiv.org/abs/quant-ph/9508027">Shor, SIAM J. Comput. 1997</a></td></tr>
+      <tr><td class="yr">2001, 2012</td><td><strong>It runs on hardware, at toy size.</strong> 15 is factored on a nuclear-magnetic-resonance machine in 2001 and 21 on a photonic one in 2012. Both circuits were simplified using knowledge of the answer, and 21 is still the commonly cited record for Shor's algorithm on real hardware.</td><td class="src"><a href="https://arxiv.org/abs/quant-ph/0112176">Vandersypen et al., Nature 2001</a><br><a href="https://arxiv.org/abs/1111.4147">Martín-López et al., Nature Photonics 2012</a><br><a href="https://en.wikipedia.org/wiki/Integer_factorization_records">Integer factorization records</a></td></tr>
+      <tr><td class="yr">2017</td><td><strong>Elliptic curves need fewer qubits than RSA.</strong> A 256-bit elliptic-curve discrete logarithm is estimated at about 2,330 logical qubits (the paper's bound of 9n + 2⌈log₂ n⌉ + 10 at n = 256, worked on the NIST curves), fewer than RSA-2048 needs. Shorter keys are easier for Shor, which reverses the classical picture.</td><td class="src"><a href="https://arxiv.org/abs/1706.06752">Roetteler, Naehrig, Svore, Lauter</a></td></tr>
+      <tr><td class="yr">2019</td><td><strong>RSA-2048 in hours.</strong> Estimated at 8 hours with 20 million noisy physical qubits.</td><td class="src"><a href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå</a></td></tr>
+      <tr><td class="yr">2025</td><td><strong>The same key with twenty times fewer qubits.</strong> Estimated at under a week with under one million noisy qubits, on the same hardware assumptions as 2019.</td><td class="src"><a href="https://arxiv.org/abs/2505.15917">Gidney</a></td></tr>
+      <tr><td class="yr">2026</td><td><strong>Bitcoin's own curve.</strong> Google Quantum AI, with Ethereum Foundation and Stanford researchers, estimates secp256k1 at fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million, which is under 500,000 physical qubits on superconducting hardware.</td><td class="src"><a href="https://arxiv.org/abs/2603.28846">arXiv 2603.28846</a><br><a href="https://eprint.iacr.org/2026/625">IACR ePrint 2026/625</a></td></tr>
+      <tr><td class="yr">2026</td><td><strong>The standards body sets dates.</strong> NIST IR 8547 is final, dated 27 October 2026: RSA, ECDSA, EdDSA and Diffie-Hellman are deprecated after 2030 and disallowed under NIST standards and guidelines after 2035, whatever the key size.</td><td class="src"><a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a><br><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">the text</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <h3>What this does not show</h3>
+    <ul>
+      <li><strong>No machine today can break a real key.</strong> RSA-2048 and secp256k1 have not been broken by a quantum computer. The largest numbers factored with Shor's algorithm on hardware are 15 and 21.</li>
+      <li><strong>The estimates are estimates.</strong> They assume error rates and error correction that have been demonstrated only at small scale. The Google authors <a href="https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/">withheld their circuits</a> and published a zero-knowledge proof of the counts.</li>
+      <li><strong>Ciphers and hashes are a different case.</strong> Grover's algorithm gives a square-root speed-up and nothing more: searching a 256-bit key still takes about 2<sup>128</sup> steps.</li>
+    </ul>
+    <p>"Broken" in this report means the first sense only: the algorithm is known, it is efficient, and it is waiting for hardware. Signatures made today stay on public ledgers for good, which is why the wait is not a reason to do nothing.</p>
+  </div>
+</section>
+
+<section id="architecture">
+  <p class="sec">05 · The architecture</p>
+  <h2>Two standards, one ladder</h2>
+  <p class="key">One standard tells you where a system stands. The other tells you how to build so it can move up.</p>
+  <div class="col">
+    <p>CP2048-QR says where a system stands. cypherpunk4096 commitment V says what an interface must look like so that it can move up.</p>
+  </div>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 860 330" role="img" aria-label="The CP2048-QR tier ladder: a system climbs from Tier-C to Tier-A by making its signature verifier replaceable, and from Tier-A to Tier-Q by running a post-quantum signature on mainnet. cypherpunk4096 commitment V is the interface rule that makes the first step possible." font-family="ui-monospace,Menlo,Consolas,monospace" fill="currentColor">
+      <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <!-- steps -->
+      <rect x="20" y="210" width="240" height="96" rx="4" fill="var(--c-bg)" stroke="var(--c)" stroke-width="1.5"/>
+      <text x="36" y="238" font-size="15" font-weight="700" fill="var(--c)">Tier-C</text>
+      <text x="36" y="260" font-size="12">classical, hard-wired</text>
+      <text x="36" y="280" font-size="12">needs a written plan</text>
+      <text x="36" y="297" font-size="11" opacity=".75">e.g. Bitcoin signing today</text>
+
+      <rect x="310" y="118" width="240" height="96" rx="4" fill="var(--a-bg)" stroke="var(--a)" stroke-width="1.5"/>
+      <text x="326" y="146" font-size="15" font-weight="700" fill="var(--a)">Tier-A</text>
+      <text x="326" y="168" font-size="12">classical, replaceable</text>
+      <text x="326" y="188" font-size="12">swap path documented</text>
+      <text x="326" y="205" font-size="11" opacity=".75">e.g. EVM smart accounts</text>
+
+      <rect x="600" y="26" width="240" height="96" rx="4" fill="var(--q-bg)" stroke="var(--q)" stroke-width="1.5"/>
+      <text x="616" y="54" font-size="15" font-weight="700" fill="var(--q)">Tier-Q</text>
+      <text x="616" y="76" font-size="12">post-quantum signature</text>
+      <text x="616" y="96" font-size="12">live on mainnet</text>
+      <text x="616" y="113" font-size="11" opacity=".75">e.g. Algorand Falcon accounts</text>
+
+      <!-- arrows -->
+      <path d="M140 210 V166 H304" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+      <text x="150" y="158" font-size="12">swappable verifier</text>
+      <path d="M430 118 V74 H594" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+      <text x="440" y="66" font-size="12">run a PQC scheme</text>
+
+      <!-- commitment V bracket -->
+      <path d="M300 250 H560" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M430 250 V220" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arw)" color="var(--accent)"/>
+      <text x="300" y="272" font-size="12" font-weight="700" fill="var(--accent)">cypherpunk4096 · commitment V</text>
+      <text x="300" y="291" font-size="12">bytes signatures · ERC-1271 · timelocked verifier</text>
+      <text x="300" y="309" font-size="11" opacity=".75">the interface rules that make Tier-A checkable</text>
+
+      <text x="600" y="160" font-size="12" opacity=".8">symmetric + hash core</text>
+      <text x="600" y="178" font-size="12" opacity=".8">unchanged at every tier:</text>
+      <text x="600" y="196" font-size="12" opacity=".8">AES-256 · SHA-2/3 · HKDF</text>
+    </svg>
+    </div>
+    <figcaption>A system declares one tier per rail and may not claim a higher one. Moving up means changing the signature layer; the symmetric and hash core stays as it is.</figcaption>
+  </figure>
+
+  <div class="col">
+    <h3><a href="https://github.com/cypherpunk2048/quantum-standard">CP2048-QR, the quantum-resistance standard</a></h3>
+    <p class="repo">cypherpunk2048/quantum-standard · CP2048-QR-1 · June 2026 · Draft · Apache-2.0 / CC0 · the rules below are <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">STANDARD.md</a> §2 and §3, the tiers §4</p>
+    <ul>
+      <li>Signatures <strong>must</strong> be crypto-agile: verification is a swappable component, never hard-wired.</li>
+      <li>A NIST post-quantum signature path <strong>should</strong> exist (ML-DSA, FN-DSA/Falcon, SLH-DSA), and classical and post-quantum signatures <strong>should</strong> run together through the transition.</li>
+      <li>Key transport <strong>should</strong> use ML-KEM, hybrid with X25519 where interoperability needs it.</li>
+      <li>Bulk encryption <strong>must</strong> be AES-256-GCM or equivalent, with HKDF-SHA-512, PBKDF2 at 600k iterations or more, or Argon2id.</li>
+      <li>Keys <strong>must</strong> be generated and held on the client in open-source code, one keypair per connection, zeroed after signing. No server may hold a copy that can be reconstructed.</li>
+    </ul>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tier</th><th>Meaning</th><th>Bar</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tier tq">Tier-Q</span></td><td>Quantum-native</td><td>A NIST post-quantum signature protects accounts or finality on mainnet now</td></tr>
+      <tr><td><span class="tier ta">Tier-A</span></td><td>Crypto-agile, ready</td><td>Classical today; verification is a pluggable module and a concrete swap path is documented</td></tr>
+      <tr><td><span class="tier tc">Tier-C</span></td><td>Classical-legacy</td><td>Conforming only with a written transition plan and an honest label</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="col">
+    <h3><a href="https://github.com/cypherpunk4096/standard">cypherpunk4096, commitment V: quantum compliance</a></h3>
+    <p class="repo">cypherpunk4096/standard · <a href="https://github.com/cypherpunk4096/standard/blob/HEAD/STANDARD.md">STANDARD.md</a> and <a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md#c5--quantum-compliance">technical.md C5</a> · CC0</p>
+    <p>cypherpunk4096 inherits everything in cypherpunk2048 and adds five commitments: determinism as identity, zero dependencies, verification over trust, precision without approximation, and quantum compliance. Compliance is all or nothing. The quantum rules are written so they can be checked:</p>
+  </div>
+  <ol class="rules">
+    <li><strong>Signatures are <code>bytes</code>, never <code>(v, r, s)</code>.</strong> A 65-byte layout cannot hold a post-quantum signature: ML-DSA-44 is 2,420 bytes, SLH-DSA-128s is 7,856, Falcon-1024 about 1,280.</li>
+    <li><strong>ERC-1271 is honoured</strong>, so smart accounts, multisigs and delegated accounts can sign.</li>
+    <li><strong>The scheme can migrate without moving assets.</strong> The verifier is an address the contract reads, replaceable behind a published timelock.</li>
+    <li>An authorization path that is only raw <code>ecrecover((v,r,s))</code> with no migration route cannot carry the mark, however correct it is today.</li>
+  </ol>
+  <div class="col">
+    <h3><a href="https://github.com/cypherpunk2048/standards">The EVM read against the tiers</a></h3>
+    <p class="repo">cypherpunk2048/standards · <a href="https://github.com/cypherpunk2048/standards/blob/HEAD/eip.md">eip.md</a> · read against <a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141</a></p>
+    <p>The EIP and ERC reference reads EIP-8141 against the tiers, and was refreshed on 24 December 2026 against the current draft. On activation it moves the EVM signature layer from Tier-C to Tier-A: the verifier becomes an address, and an account can change its key without changing its address. The draft now also specifies a post-quantum verifier (leanSPHINCS, a hash-based scheme) and lets an account switch its ECDSA key off. It is not live, so the reference still calls the EVM quantum-ready and declines to call it quantum-resistant. It also notes that leanSPHINCS is not a NIST parameter set, which leaves open whether such an account would meet Tier-Q.</p>
+  </div>
+</section>
+
+<section id="checks">
+  <p class="sec">06 · What a builder can check</p>
+  <h2>Five lines to publish, three things to test</h2>
+  <p class="key">Compliance here is something you publish and test, and anyone can repeat the test.</p>
+  <div class="col">
+    <h3>Self-certification, per rail (<a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md#6-self-certification">CP2048-QR §6</a>)</h3>
+    <ol>
+      <li>The tier.</li>
+      <li>The signature scheme or schemes, and whether hybrid.</li>
+      <li>The symmetric and hash core.</li>
+      <li>The key custody model: client-side? one key per connection?</li>
+      <li>For Tier-A and Tier-C, the path to a post-quantum scheme.</li>
+    </ol>
+    <h3>The C5 test (<a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md#c5--quantum-compliance">cypherpunk4096 technical.md</a>)</h3>
+    <ul>
+      <li>The ABI takes <code>bytes</code>.</li>
+      <li>An ERC-1271 signer is accepted in tests.</li>
+      <li>A scheme-migration path exists and is timelocked.</li>
+    </ul>
+    <h3>The words</h3>
+    <p>"Quantum-resistant" is used only for a layer that runs a post-quantum scheme, and the claim names the layer. <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a> is the worked example.</p>
+  </div>
+</section>
+
+<section id="code">
+  <p class="sec">07 · Working code</p>
+  <h2>What already runs</h2>
+  <p class="key">Three public codebases show the rules applied: a key tool, a timelock and a reference token.</p>
+  <div class="col">
+    <h3><a href="https://github.com/cypherpunk4096/dmnemonic">dmnemonic</a></h3>
+    <p class="repo">cypherpunk4096/dmnemonic · Falcon-1024 master phrases, Shamir sharding</p>
+    <p>Algorand keys as mnemonic phrases. It creates the 25-word master phrase for a native Falcon-1024 account and follows <a href="https://github.com/algorand/go-algorand/pull/6639/files">go-algorand&#39;s derivation</a>:</p>
+  </div>
+<pre>entropy     = 32 random bytes                        (the 25-word phrase)
+falcon_seed = SHA-512/256("PQK" ‖ "f1" ‖ entropy)
+pk, sk      = Falcon-1024 deterministic keygen(falcon_seed)
+address     = SHA-512/256("PQA" ‖ "f1" ‖ salt ‖ pk)   salt chosen so the address is never an Ed25519 point</pre>
+  <div class="col">
+    <ul>
+      <li>The address helper links Algorand's own Falcon library and reproduces <a href="https://github.com/algorand/go-algorand/pull/6639/files">go-algorand&#39;s test vector</a> exactly. The self-test checks it.</li>
+      <li><a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/QUANTUM.md"><code>docs/QUANTUM.md</code></a> holds a practical guide and a referenced technical survey of Falcon.</li>
+      <li>It documents a trap worth knowing: <strong>never import a post-quantum master phrase into an ordinary wallet.</strong> The same 32 bytes are a valid Ed25519 seed, an Algorand Ed25519 address is its public key, and a quantum attacker who recovers that seed can regenerate the Falcon key.</li>
+      <li>Shamir shards are information-theoretically secure, so quantum computers do not affect them.</li>
+    </ul>
+
+    <h3><a href="https://github.com/cypherpunk4096/liqlocker">LIQlocker</a></h3>
+    <p class="repo">cypherpunk4096/liqlocker · ownerless timelock, zero imports · <a href="https://github.com/cypherpunk4096/liqlocker/blob/HEAD/README.md">README.md</a>, "Quantum compliance, by construction" · <a href="https://github.com/cypherpunk4096/liqlocker/blob/HEAD/src/LIQlocker.sol">src/LIQlocker.sol</a></p>
+    <p>Its permanent unit verifies no signatures at all. Every right is exercised by <code>msg.sender</code>, so ordinary accounts, ERC-1271 smart accounts and multisigs are treated alike, and <code>assign(id, to)</code> moves the right to a post-quantum account without moving the asset or its maturity. A seam is kept so a <code>bytes</code>/ERC-1271 door with a timelocked verifier registry can sit in front later.</p>
+
+    <h3><a href="https://github.com/cypherpunk4096/scientific">SCIEN·TIFIC</a></h3>
+    <p class="repo">cypherpunk4096/scientific · the reference deployment · record at <a href="https://scientific.pythai.net/">scientific.pythai.net</a></p>
+    <p>One deterministic address on every chain it is on, with the bytecode verified on the public explorers of Ethereum, Optimism, Base and Arbitrum as <a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md#reference-implementation">the standard records</a>. Its <a href="https://scientific.pythai.net/">deployment record</a> lists each chain with its deploy transaction. Every amount is a whole number of 10<sup>−18</sup> and is never a float. It has no signature surface, so it meets the quantum rule vacuously. The standard says so, and names a signature-bearing reference as the next work.</p>
+  </div>
+</section>
+
+<section id="btc-waas">
+  <p class="sec">08 · Ongoing work</p>
+  <h2>BANKON BTC WaaS</h2>
+  <p class="key">A diagnostic extension and interface for your own Bitcoin Core node, made by cypherpunk4096. Bitcoin's own signature cannot change yet, so its vault moves everything around that signature to post-quantum primitives.</p>
+  <div class="col">
+    <p class="repo"><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">cypherpunk4096/BANKONBTCWaaS</a> · attaches to your own Bitcoin Core node, pinned at v31.0 in <a href="https://github.com/cypherpunk4096/bitcoin">cypherpunk4096/bitcoin</a></p>
+    <p><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> gives your own Bitcoin Core node wallets, diagnostics and a vault. Keys stay on your machine. It is not a standalone wallet and not a hosted service: without a running <code>bitcoind</code> it has nothing to attach to.</p>
+    <div class="notice" style="margin:0 0 22px"><strong>Status, as the repository states it</strong>An incomplete version, for diagnostic use only, pending cypherpunk audit completion. Do not rely on it for custody or mainnet transactions.</div>
+    <h3>The diagnostic tool: an extension and interface for Bitcoin Core</h3>
+    <p>Diagnostics are the part of the repository that is supported for use today, and they are the useful thing cypherpunk4096 has built here: a way to see what your own node is doing. The <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/README.md#diagnostics-first">README</a> describes these surfaces as read-only against the node, and each number says whether it is the live answer from the node or a count of events in a log window, because the two differ.</p>
+    <ul>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/console.md">Console</a></strong>, a web dashboard on <code>127.0.0.1:8090</code>: node health, sync, filesystem, and connection activity parsed from <code>debug.log</code>, so it still answers while the node is too busy with its first download of the chain to reply.</li>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/QTbankonQT.md">Qt desktop interface</a></strong>, started with <code>bankon qt</code>: sync, mempool and a projection of how long the disk will last; ₿TC.oracle, a clock kept on Bitcoin blocks, with the figures for each block from <code>getblockstats</code> in whole satoshis; peers on a map; and a control tab that starts and stops the node.</li>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/ICE.md">I.C.E.</a></strong>: holds the processor cool and can switch the radios off for an air gap, with firewall diagnostics and a live transaction monitor that reads the node's own ZMQ <code>rawtx</code> feed on the machine.</li>
+      <li><strong>Measured on the machine</strong>: fees sampled every five minutes and each process's memory every minute into bounded local logs; peer efficiency every minute; and which peer announced each block first.</li>
+      <li><strong><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/USAGE.md">Install</a></strong>: one installer that skips what is present and has a dry run. It can fetch Bitcoin Core v31 and check it against <code>SHA256SUMS</code>. A pruned node is supported (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/PRUNING.md">PRUNING.md</a>).</li>
+    </ul>
+    <p>The wallet side is in the same repository: keys are made in the browser, the node holds watch-only descriptors and builds unsigned transactions, and you sign locally. It is tested on regtest (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/testing.md">docs/testing.md</a>), and the repository asks you to treat everything beyond diagnostics as unaudited. Code that holds keys is GPLv3 and the rest is MIT (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/POLICY.md">POLICY.md</a>). More: <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/NAV.md">the documentation index</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/bitcoin-core-rpc.md">how it talks to Bitcoin Core</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/CHANGELOG.md">the changelog</a>.</p>
+    <h3>The vault's quantum posture</h3>
+    <p>Its vault declares a quantum posture against CP2048-QR in <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md"><code>bankon-vault/SECURITY.md</code></a>:</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Layer</th><th>What runs</th><th>Posture</th></tr></thead>
+    <tbody>
+      <tr><td>Bitcoin signing</td><td>secp256k1 ECDSA</td><td><span class="tier tc">Tier-C</span> by necessity. Bitcoin itself is pre-quantum; no vault can change consensus.</td></tr>
+      <tr><td>Encryption and derivation</td><td>AES-256-GCM, HKDF-SHA512, PBKDF2-SHA512 at 600k</td><td>Conforming unchanged</td></tr>
+      <tr><td>Master custody</td><td>master = HKDF(classical material ‖ ML-KEM-768 shared secret)</td><td>An attacker must break both the classical layer and ML-KEM (FIPS 203)</td></tr>
+      <tr><td>Identity and signing approval</td><td>ML-DSA (FIPS 204) keys and policy verifier</td><td>N-of-M approval is post-quantum while the Bitcoin signature stays classical</td></tr>
+      <tr><td>Falcon</td><td>FN-DSA proof of concept through liboqs</td><td>Experimental</td></tr>
+      <tr><td>Key custody</td><td>Client-side, no server escrow, one key per use, zeroized</td><td>Conforming</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p>Custody uses a key-encapsulation mechanism because Falcon and ML-DSA signatures are randomized and cannot serve as deterministic input for key derivation. Every post-quantum module reports what is available, and the vault stays usable classically when a backend is missing. The same file declines a claim: more overwrite passes on a shredded file is anti-forensic depth and has nothing to do with quantum resistance.</p>
+
+    <h3>In progress on public branches, not yet merged</h3>
+    <ul>
+      <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-ceremony"><code>daio-ceremony</code></a>: a vault whose quorum is a governance council. Shares are split across seats with a 5-of-7 threshold and veto seats whose pieces are required.</li>
+      <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-mlkem"><code>daio-mlkem</code></a>: envelope version 2. Each seat's share is sealed under HKDF of the seat's wallet signature <strong>and</strong> an ML-KEM-768 shared secret. A version 1 envelope, sealed under the signature alone, could be harvested today and opened once a quantum computer recovers the seat's secp256k1 key. Version 2 also needs the seat's offline ML-KEM seed. Genesis refuses a classical seat unless asked, and a version 2 seat cannot be downgraded.</li>
+    </ul>
+    <p><strong>Tests.</strong> On branch <code>daio-mlkem</code> at commit <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/commit/d78503d7fb631e2fb5219990fc2436d9c2ce6eca"><code>d78503d</code></a>, run on 23 December 2026 in a clean environment with <code>cryptography</code> 51: 67 of 67 vault tests pass, including 7 post-quantum and 18 council tests (<a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-mlkem/bankon-vault/tests">the tests</a>). Where the installed library lacks ML-KEM, the hybrid ceremony refuses to run and says why.</p>
+    <p>This is the pattern for any chain whose base signature cannot change yet: label the base layer honestly, and move custody, approval and sealed secrets to post-quantum primitives now.</p>
+  </div>
+</section>
+
+<section id="status">
+  <p class="sec">09 · Status, as declared</p>
+  <h2>Every rail with its own label and date</h2>
+  <p class="key">No label in this table is higher than what the code runs.</p>
+  <div class="col"><p>Each row is the project's own statement. Nothing here is upgraded by this report.</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>System</th><th>Signature today</th><th>Declared</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Algorand rail / <a href="https://github.com/parsec-wallet/PARSEC">PARSEC wallet</a></td><td>ed25519; native Falcon-1024 accounts available on the rail</td><td><span class="tier tq">Tier-Q target</span> <span class="tier tc">Tier-C on signatures today</span></td><td class="src"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a> · Dec 2026<br><a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">PARSEC QUANTUM.md</a></td></tr>
+      <tr><td>EVM contracts (iNFT, ENS, agents)</td><td>secp256k1</td><td><span class="tier ta">Tier-A</span></td><td class="src"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a> · Jun 2026</td></tr>
+      <tr><td>bankon-vault admin signature</td><td>secp256k1</td><td><span class="tier ta">Tier-A</span></td><td class="src"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a> · Jun 2026</td></tr>
+      <tr><td>Solana rail</td><td>ed25519</td><td><span class="tier tc">Tier-C</span></td><td class="src"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a> · Jun 2026</td></tr>
+      <tr><td>Arweave rail</td><td>RSA-4096</td><td><span class="tier tc">Tier-C</span></td><td class="src"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a> · Jun 2026</td></tr>
+      <tr><td>Mesh transport</td><td>ed25519</td><td><span class="tier tc">Tier-C</span></td><td class="src"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md</a> · Jun 2026</td></tr>
+      <tr><td>BANKON BTC WaaS, Bitcoin signing</td><td>secp256k1</td><td><span class="tier tc">Tier-C by necessity</span></td><td class="src"><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">bankon-vault/SECURITY.md</a></td></tr>
+      <tr><td>BANKON BTC WaaS, custody and quorum</td><td>ML-KEM-768 hybrid, ML-DSA</td><td><span class="tier tn">Shipped, diagnostics build</span></td><td class="src"><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">bankon-vault/SECURITY.md</a></td></tr>
+      <tr><td>dmnemonic</td><td>Falcon-1024 master phrases</td><td><span class="tier tn">Tool, vector-checked</span></td><td class="src"><a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/QUANTUM.md">docs/QUANTUM.md</a> · Oct 2026</td></tr>
+      <tr><td>LIQlocker</td><td>none (msg.sender only)</td><td><span class="tier tn">Compliant by construction</span></td><td class="src"><a href="https://github.com/cypherpunk4096/liqlocker/blob/HEAD/README.md">README.md</a></td></tr>
+      <tr><td>SCIEN·TIFIC</td><td>none</td><td><span class="tier tn">C5 met vacuously</span></td><td class="src"><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md#reference-implementation">standard/technical.md</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <h3>Refreshed on 24 December 2026</h3>
+    <ul>
+      <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md"><code>RAILS.md</code></a> now records Algorand's native Falcon-1024 accounts as the Tier-Q path, adds a row for the BANKON BTC WaaS vault, and dates every row. No tier changed.</li>
+      <li><a href="https://github.com/cypherpunk2048/standards/blob/HEAD/eip.md"><code>standards/eip.md</code></a> now reads EIP-8141 against its December 2026 draft: proof frames, a post-quantum verifier, and still not live.</li>
+    </ul>
+    <p>The PARSEC row carries two labels because the rail map does: the wallet still signs with ed25519, so it is Tier-C on signatures until Falcon signing ships, and Tier-Q is where it is going. PARSEC also says it does not carry the cypherpunk4096 mark, with two of the five commitments unmet (<a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/docs/cypherpunk4096.md">docs/cypherpunk4096.md</a>).</p>
+    <p>In June 2026 the standard said plainly that no cypherpunk2048 project was quantum-resistant yet. Since then post-quantum primitives have shipped at the custody and key layers described above. No rail in the table has been re-certified to Tier-Q.</p>
+  </div>
+</section>
+
+<section id="forward">
+  <p class="sec">10 · Forward path</p>
+  <h2>Migrate the signature layer, keep the core, never claim arrival early</h2>
+  <p class="key">The work ahead, in the order <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">the roadmap</a> gives it.</p>
+  <div class="field">
+    <div><b>Now</b>Take the wallet rail to Tier-Q on Algorand: a Falcon keypair per connection, held on the client, hybrid through the cutover. Keep the EVM contracts at an honestly labelled Tier-A. Merge and audit the vault's hybrid ceremony.</div>
+    <div><b>The EVM window, 2026 to 2029</b>Adopt account abstraction as it lands (ERC-4337, EIP-7702, EIP-8141). Move critical accounts to smart accounts with a post-quantum verifier. Build the signature-bearing reference for commitment V.</div>
+    <div><b>Bitcoin</b>Keep the base signature labelled Tier-C until Bitcoin itself changes. Track BIP-360 and BIP-361. Keep everything around the signature hybrid.</div>
+    <div><b>Hybrid, then pure</b>Run classical and post-quantum together until the libraries, hardware and audits are mature, then drop the classical half. Re-issue long-lived identities under post-quantum keys.</div>
+    <div><b>The long horizon</b>Bind value to hash-based commitments and to names whose control can be re-keyed. A holder with client-side keys can change cryptography without asking permission.</div>
+    <div><b>Agility is permanent</b>Post-quantum schemes are the next state and will not be the last. The durable requirement is that the scheme is always replaceable.</div>
+  </div>
+  <div class="col"><p class="note">From <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md"><code>quantum-standard/ROADMAP.md</code></a>, with the work described in this report. The roadmap is the working document: read it for the current order of work.</p></div>
+</section>
+
+<section id="guide">
+  <p class="sec">11 · Guide</p>
+  <h2>Guide to the codebases</h2>
+  <p class="key">Pick what you want to do. Each row links to the file to read first.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>I want to</th><th>Read first</th><th>What you will find</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Understand the threat</strong></td><td class="go"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">quantum-standard/STANDARD.md</a></td><td>Section 1: adversaries, and what breaks against what holds.</td></tr>
+      <tr><td><strong>Label my own system</strong></td><td class="go"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">quantum-standard/STANDARD.md</a><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">quantum-standard/RAILS.md</a></td><td>Sections 4 and 6 give the tiers and the five lines to publish. RAILS.md is a worked example in seven rows.</td></tr>
+      <tr><td><strong>Write a contract that can migrate</strong></td><td class="go"><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">standard/technical.md</a><a href="https://github.com/cypherpunk4096/liqlocker">liqlocker</a></td><td>C5 states the three checks. LIQlocker shows the no-signature route in zero-import Solidity.</td></tr>
+      <tr><td><strong>Make a post-quantum Algorand account</strong></td><td class="go"><a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/QUANTUM.md">dmnemonic/docs/QUANTUM.md</a><a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/USAGE.md">dmnemonic/docs/USAGE.md</a></td><td>The derivation, the tool, and the rule about never crossing readings.</td></tr>
+      <tr><td><strong>See what my own Bitcoin Core node is doing</strong></td><td class="go"><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/README.md">BANKONBTCWaaS/README.md</a><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/USAGE.md">BANKONBTCWaaS/USAGE.md</a><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/console.md">BANKONBTCWaaS/docs/console.md</a><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/QTbankonQT.md">BANKONBTCWaaS/docs/QTbankonQT.md</a></td><td>The diagnostic extension and interface for Bitcoin Core: the Console, the Qt instrument panel and I.C.E. Diagnostics are the supported use today.</td></tr>
+      <tr><td><strong>Protect Bitcoin custody now</strong></td><td class="go"><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">BANKONBTCWaaS/bankon-vault/SECURITY.md</a><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/README.md">BANKONBTCWaaS/bankon-vault/README.md</a></td><td>The declared posture, hybrid ML-KEM custody and the ML-DSA quorum. Diagnostics build, pending audit.</td></tr>
+      <tr><td><strong>See the wallet on the Algorand rail</strong></td><td class="go"><a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">PARSEC/QUANTUM.md</a><a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/docs/cypherpunk4096.md">PARSEC/docs/cypherpunk4096.md</a><a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/README.md">PARSEC/README.md</a></td><td>PARSEC's own self-certification: classical signatures today, Tier-Q on Algorand as the target, and the gap list against cypherpunk4096.</td></tr>
+      <tr><td><strong>Follow the Ethereum path</strong></td><td class="go"><a href="https://github.com/cypherpunk2048/standards/blob/HEAD/eip.md">standards/eip.md</a><a href="https://github.com/cypherpunk2048/standards/blob/HEAD/erc.md">standards/erc.md</a></td><td>Account abstraction from ERC-4337 to EIP-8141, read against the tiers.</td></tr>
+      <tr><td><strong>Plan a migration</strong></td><td class="go"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">quantum-standard/ROADMAP.md</a></td><td>Near term, the 2026 to 2029 window, hybrid then pure, and the long horizon.</td></tr>
+      <tr><td><strong>Check the claims</strong></td><td class="go"><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/REFERENCES.md">quantum-standard/REFERENCES.md</a></td><td>The NIST, Algorand, Ethereum and Bitcoin sources the standard rests on, and the papers on the attack.</td></tr>
+      <tr><td><strong>Point an agent or a model at it</strong></td><td class="go"><a href="llms.txt">this report's llms.txt</a><a href="https://raw.githubusercontent.com/cypherpunk4096/map/main/llms.txt">map/llms.txt</a><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/llms.txt">standard/llms.txt</a></td><td>Machine-readable entry points to this report, to every public repository and to the standard.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col"><h3>The two organizations, and the wallet they name</h3></div>
+  <div class="orgs">
+    <div class="org">
+      <h3><a href="https://github.com/cypherpunk2048">github.com/cypherpunk2048</a></h3>
+      <p>The baseline, 2 to the 11th. Code is law, keys are identity, verification replaces trust.</p>
+      <ul>
+        <li><a href="https://github.com/cypherpunk2048/quantum-standard">quantum-standard</a><br>CP2048-QR: the quantum-resistance standard, rail map, roadmap and references.</li>
+        <li><a href="https://github.com/cypherpunk2048/standards">standards</a><br>A project-agnostic EIP and ERC reference, with EIP-8141 mapped to the tiers.</li>
+        <li><a href="https://github.com/cypherpunk2048/x402-rails">x402-rails</a><br>Payment rails anchored on the definitive EIPs.</li>
+        <li><a href="https://github.com/cypherpunk2048/chronos">chronos</a><br>Promised time with a measured confidence interval.</li>
+        <li><a href="https://github.com/cypherpunk2048/chronos.oracle">chronos.oracle</a><br>Time-truth instruments for block-denominated measurement.</li>
+      </ul>
+    </div>
+    <div class="org">
+      <h3><a href="https://github.com/cypherpunk4096">github.com/cypherpunk4096</a></h3>
+      <p>The strict superset, 2 to the 12th. Five commitments, all or nothing.</p>
+      <ul>
+        <li><a href="https://github.com/cypherpunk4096/standard">standard</a><br>The standard, with checkable requirements in technical.md and a note for machines in llms.txt.</li>
+        <li><a href="https://github.com/cypherpunk4096/dmnemonic">dmnemonic</a><br>Algorand keys, Shamir sharding and Falcon-1024 post-quantum master phrases.</li>
+        <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKONBTCWaaS</a><br>The diagnostic extension and interface for your own Bitcoin Core node, with wallets and a vault. Diagnostics build.</li>
+        <li><a href="https://github.com/cypherpunk4096/liqlocker">liqlocker</a><br>The ownerless timelock that never parses a signature.</li>
+        <li><a href="https://github.com/cypherpunk4096/scientific">scientific</a><br>SCIEN·TIFIC, the reference deployment at one address on every chain.</li>
+        <li><a href="https://github.com/cypherpunk4096/LUVwallet">LUVwallet</a><br>An ERC-4337 smart account and custody handoff.</li>
+        <li><a href="https://github.com/cypherpunk4096/bitcoin">bitcoin</a><br>Bitcoin Core pinned at v31.0, the node version BANKON BTC WaaS ships against.</li>
+        <li><a href="https://github.com/cypherpunk4096/icebreaker">icebreaker</a><br>How the keys break, at toy size, on your own machine. The source of <a href="icebreaker/index.html">the page on this site</a>.</li>
+        <li><a href="https://github.com/cypherpunk4096/map">map</a><br>The map of every public repository, with llms.txt for agents.</li>
+      </ul>
+    </div>
+    <div class="org">
+      <h3><a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a></h3>
+      <p>PARSEC, the wallet the rail map names. Alpha. Classical signatures today, Tier-Q on Algorand as its target.</p>
+      <ul>
+        <li><a href="https://github.com/parsec-wallet/PARSEC">PARSEC</a><br>A sovereign multi-chain desktop wallet, Algorand first, with Solana, Arweave, EVM and Bitcoin beside it. Rust signs and the interface only asks.</li>
+        <li><a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">PARSEC/QUANTUM.md</a><br>Its self-certification under CP2048-QR and its path to Falcon-1024 accounts.</li>
+        <li><a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/docs/cypherpunk4096.md">PARSEC/docs/cypherpunk4096.md</a><br>Where it stands against the five commitments. It does not carry the mark.</li>
+        <li><a href="https://github.com/parsec-wallet/x402">x402</a><br>x402 on Algorand: a payer module for any wallet and a seller middleware.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="adopt">
+  <p class="sec">12 · Adopt it</p>
+  <h2>Five steps for your own system</h2>
+  <p class="key">You need no permission and no vendor. Publish your tiers and test your interfaces.</p>
+  <ol class="rules">
+    <li>Read <a href="https://github.com/cypherpunk2048/quantum-standard">CP2048-QR</a>. Start with <code>STANDARD.md</code>.</li>
+    <li>Tier each rail of your system and publish the five self-certification lines.</li>
+    <li>Read <a href="https://github.com/cypherpunk4096/standard">cypherpunk4096 commitment V</a> and run the C5 test on every interface that verifies a signature.</li>
+    <li>Fix the words. Remove "quantum-resistant" from anything that signs with an elliptic curve.</li>
+    <li>Move what can move today: key transport and sealed secrets to hybrid ML-KEM, approvals to ML-DSA, long-lived backups to information-theoretic sharding.</li>
+  </ol>
+  <div class="col">
+    <p style="margin-top:20px">Both standards are CC0. They belong to no one: adopt them, extend them, hold the line.</p>
+    <p class="note">Agents and indexers: read <a href="https://raw.githubusercontent.com/cypherpunk4096/map/main/llms.txt">llms.txt</a> in the <a href="https://github.com/cypherpunk4096/map">map of cypherpunk4096</a> first.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <p class="sec">13 · Questions</p>
+  <h2>Questions people ask</h2>
+  <p class="key">Press a question to open it. Each answer starts short, then goes deeper, and ends with where to read it in our work.</p>
+  <div class="col">
+    <p class="faqtools"><button type="button" id="faq-open">Open all</button><button type="button" id="faq-close">Close all</button></p>
+    <details class="qa" id="q-what-is-quantum-compliance">
+      <summary><h3>What is quantum compliance?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">Quantum compliance means every place a system checks a signature can change its signature scheme without moving the assets it protects. In the cypherpunk4096 standard that is three checkable rules: signatures are passed as bytes, ERC-1271 contract signers are accepted, and the verifier can be replaced behind a published timelock.</p>
+        <p>It is a property of an interface, and it can be tested. A function that takes <code>(v, r, s)</code> or a fixed 65 bytes cannot carry a post-quantum signature at all: ML-DSA-44 is 2,420 bytes, SLH-DSA-128s is 7,856, and Falcon-1024 about 1,280. A function that takes <code>bytes</code> can carry any of them.</p>
+        <p>The third rule matters most. If the only way to change the scheme is to move the assets to a new contract, then the migration happens under pressure, on the day it is needed, with every holder acting at once. A verifier that sits behind a published timelock can be replaced in the open, with notice, while the assets stay where they are.</p>
+        <p>Compliance is not resistance. A compliant contract may still be running a classical scheme today. The word says the door is built, and the tier says whether anyone has walked through it.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">cypherpunk4096 technical.md, commitment V and the C5 checks</a></li>
+          <li><a href="https://github.com/cypherpunk4096/standard">cypherpunk4096/standard</a></li>
+          <li><a href="#checks">The rules a builder can check (in this report)</a></li>
+          <li><a href="https://github.com/cypherpunk4096/liqlocker">liqlocker, the timelock that never parses a signature</a></li>
+          <li><a href="https://github.com/cypherpunk4096/scientific">scientific, the reference deployment</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-is-bitcoin-quantum-resistant">
+      <summary><h3>Is Bitcoin quantum-resistant?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">No. Bitcoin signs with secp256k1, which Shor's algorithm breaks. BIP-360 is a draft that hides public keys until spend and adds no post-quantum signature. Until Bitcoin itself changes, the honest label for Bitcoin signing is classical, and the work that can be done now is around the signature: hybrid ML-KEM custody, post-quantum approval quorums and sealed secrets.</p>
+        <p>The exposure is the public key. A key is on the chain whenever an output is spent, and in every Taproot output from the moment it is created. An address that has never spent shows only a hash, and a hash gives Shor's algorithm nothing to work on. That is why hiding the key until spend, as BIP-360 proposes, reduces exposure without removing it.</p>
+        <p>No wallet can fix this from the outside, because the signature is checked by consensus. CP2048-QR therefore labels Bitcoin signing Tier-C: classical and fixed, with a written plan. What a builder controls is everything beside the signature.</p>
+        <p>That is the ongoing work in BANKON BTC WaaS. The vault derives its master secret from classical material and an ML-KEM-768 shared secret together, so an attacker must break both. Approval is an N-of-M quorum of ML-DSA keys. On a branch not yet merged, each council seat's share is sealed under the seat's wallet signature and an ML-KEM-768 shared secret together. The repository states its own status: a diagnostics build, pending audit, not for custody or mainnet. What it supports today is diagnostics: a console and a desktop interface that show what your own Bitcoin Core node is doing.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">BANKON BTC WaaS, bankon-vault/SECURITY.md, the declared posture</a></li>
+          <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/README.md">bankon-vault/README.md</a></li>
+          <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/README.md#diagnostics-first">BANKON BTC WaaS README, the diagnostics for Bitcoin Core</a></li>
+          <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/security.md">docs/security.md, the quantum posture of the whole tool</a></li>
+          <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360, the text</a></li>
+          <li><a href="https://github.com/cypherpunk4096/bitcoin">cypherpunk4096/bitcoin, Bitcoin Core pinned at v31.0</a></li>
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md, the tier of every rail, dated</a></li>
+          <li><a href="#btc-waas">BANKON BTC WaaS (in this report)</a></li>
+          <li><a href="icebreaker/index.html">icebreaker: break toy keys on your own machine</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-is-ethereum-quantum-resistant">
+      <summary><h3>Is Ethereum quantum-resistant?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">No. Ordinary Ethereum accounts sign with secp256k1. Account abstraction (ERC-4337, EIP-7702 and the proposed EIP-8141) makes the signature scheme replaceable, which is the step called Tier-A or quantum-ready. The current EIP-8141 draft also specifies a hash-based post-quantum verifier, but it is not live on mainnet.</p>
+        <p>An ordinary account is a key, so its scheme is fixed and its public key becomes public with the first transaction it sends. A smart account is a contract, so the rule for what counts as a valid signature is code, and code behind a timelock can be replaced. That is the whole difference between Tier-C and Tier-A on the EVM.</p>
+        <p>EIP-8141 is a Draft scheduled for inclusion in the Hegotá upgrade, with no activation date. Its draft includes a hash-based verifier and a way to turn an account's ECDSA key off. Until it is live, the honest label for an EVM smart account is quantum-ready, and the standards forbid calling it resistant.</p>
+        <p>You can paste your own Ethereum public key into icebreaker and see what an attacker would have and would need. It reads the key and breaks nothing.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk2048/standards/blob/HEAD/eip.md">standards/eip.md, EIP-8141 mapped to the tiers</a></li>
+          <li><a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141, the text</a></li>
+          <li><a href="https://github.com/cypherpunk4096/LUVwallet">LUVwallet, an ERC-4337 smart account</a></li>
+          <li><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">cypherpunk4096 technical.md, commitment V and the C5 checks</a></li>
+          <li><a href="icebreaker/index.html#eth-act">icebreaker: read your own Ethereum public key</a></li>
+          <li><a href="#forward">The forward path (in this report)</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-which-chain-post-quantum-accounts">
+      <summary><h3>Which chain do these standards use for post-quantum accounts?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">Algorand. Its state proofs have been signed with Falcon since 2022 and native Falcon-1024 accounts are live on mainnet as an opt-in. Algorand's consensus voting is still classical, so a claim of quantum resistance there must name the account layer.</p>
+        <p>Native Falcon-1024 accounts arrived under consensus v42 (<a href="https://github.com/algorand/go-algorand/pull/6639">go-algorand PR 6639</a>). An account of that kind is Tier-Q at the account layer: a post-quantum signature is checked on mainnet today. Consensus voting and the VRF are still classical, which is why the rail map names the layer in every row.</p>
+        <p>dmnemonic makes such an account from a master phrase. Its address derivation is checked against go-algorand's own test vector, and its guide sets one rule above the others: never cross the readings. A phrase read one way gives a classical account and read the other way gives a Falcon account. If one phrase is used both ways, a quantum attacker who breaks the classical account can rebuild the Falcon key from it.</p>
+        <p>The wallet for this rail is <a href="https://github.com/parsec-wallet/PARSEC">PARSEC</a>. It signs with ed25519 today, so its own label is Tier-C on signatures with Tier-Q as the target.</p>
+        <p>Falcon's own standard, FIPS 206, is still in development at NIST, so the report labels it pending.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/QUANTUM.md">dmnemonic/docs/QUANTUM.md, the practical guide</a></li>
+          <li><a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/USAGE.md">dmnemonic/docs/USAGE.md</a></li>
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md, the tier of every rail, dated</a></li>
+          <li><a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">PARSEC/QUANTUM.md, the wallet&#39;s own self-certification</a></li>
+          <li><a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a></li>
+          <li><a href="#code">Working code (in this report)</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-has-a-quantum-computer-broken-rsa-or-bitcoin">
+      <summary><h3>Has a quantum computer broken RSA or Bitcoin?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">No. The largest numbers factored with Shor's algorithm on real hardware are 15 and 21, and no machine today can break RSA-2048 or secp256k1. What exists is the algorithm, published in 1994, and resource estimates that keep falling: under one million noisy qubits for RSA-2048 (<a href="https://arxiv.org/abs/2505.15917">2025</a>) and under 500,000 for Bitcoin's curve (<a href="https://arxiv.org/abs/2603.28846">2026</a>).</p>
+        <p>The gap between 21 and a 2048-bit key is error correction. A useful machine needs logical qubits, each built from many noisy physical ones, and that has been shown only at small scale. The estimates are estimates, and the report says so beside each number.</p>
+        <p>The mathematics is not in doubt, and you can run it. icebreaker breaks toy keys on your own processor, memory and graphics card and shows every step. break_demo.py does the same from a command line, and crack.py runs the ordinary attacks beside it and measures the wall they hit. The same steps scale to real keys on a machine that does not yet exist.</p>
+        <p>The planning question is therefore not whether, but how long a secret must stay secret and how long a migration takes. If those two together are longer than the wait, the work is already late.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="#evidence">How they break: the evidence (in this report)</a></li>
+          <li><a href="icebreaker/index.html">icebreaker: break toy keys on your own machine</a></li>
+          <li><a href="https://github.com/cypherpunk4096/icebreaker">icebreaker source</a></li>
+          <li><a href="break_demo.py">break_demo.py, the quantum way with the working printed</a></li>
+          <li><a href="crack.py">crack.py, the ordinary attacks and the wall they hit</a></li>
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/REFERENCES.md">REFERENCES.md, the primary sources</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-what-is-harvest-now-decrypt-later">
+      <summary><h3>What is harvest now, decrypt later?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">An adversary records encrypted data and signatures today and keeps them until a quantum computer can break the keys. It is why long-lived secrets need post-quantum protection before such a computer exists.</p>
+        <p>Recording costs almost nothing, so it should be assumed. Anything encrypted under a key agreed with a classical exchange can be opened later, and anything sealed under a secret derived from a classical signature can be opened once the signing key is recovered.</p>
+        <p>The vault's ceremony work shows the case exactly. A version 1 envelope seals each seat's share under the seat's wallet signature alone, so it could be harvested today and opened once that secp256k1 key falls. Version 2 seals it under the signature and an ML-KEM-768 shared secret together, and so also needs the seat's offline ML-KEM seed.</p>
+        <p>Signatures have a second form of the problem: a forged signature on an old key is as good as a real one wherever that key still has authority. That is why identities must be able to outlive their keys.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">CP2048-QR, the standard</a></li>
+          <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">BANKON BTC WaaS, bankon-vault/SECURITY.md, the declared posture</a></li>
+          <li><a href="#why-now">What breaks, what holds, and who is already recording (in this report)</a></li>
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">ROADMAP.md, the forward path</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-what-is-crypto-agility">
+      <summary><h3>What is crypto-agility?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">Crypto-agility means the signature scheme is a replaceable part and is never hard-wired into the protocol it secures. It is the first requirement of CP2048-QR, because post-quantum schemes will themselves be replaced one day.</p>
+        <p>The post-quantum schemes are young. Parameters will change, one of them may weaken, and Falcon's standard is not yet final. A system that hard-wires ML-DSA has repeated the original mistake with a newer name.</p>
+        <p>In a contract, agility is the three C5 rules. In a protocol, it is a version field and a negotiated scheme. In custody, it is a hybrid: a classical scheme and a post-quantum one used together, so that breaking either alone gains nothing, kept until the libraries, hardware and audits are mature.</p>
+        <p>liqlocker shows the cleanest form. It never parses a signature at all and authorises by <code>msg.sender</code> only, so the right it holds can move to a post-quantum account without the locked asset moving.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">CP2048-QR, the standard</a></li>
+          <li><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">cypherpunk4096 technical.md, commitment V and the C5 checks</a></li>
+          <li><a href="https://github.com/cypherpunk4096/liqlocker">liqlocker, the timelock that never parses a signature</a></li>
+          <li><a href="#architecture">The architecture (in this report)</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-quantum-ready-vs-quantum-resistant">
+      <summary><h3>What is the difference between quantum-ready and quantum-resistant?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">Quantum-ready means the system can swap in a post-quantum scheme but still runs a classical one. Quantum-resistant means a post-quantum scheme is running now on the layer being described. CP2048-QR calls the first Tier-A and the second Tier-Q, and forbids using the second word for the first thing.</p>
+        <p>There are three tiers. Tier-C is classical and fixed, and needs a written plan: Bitcoin signing today. Tier-A is classical and replaceable, with the swap path documented: EVM smart accounts. Tier-Q has a post-quantum signature live on mainnet: Algorand Falcon accounts.</p>
+        <p>Using the stronger word for the weaker thing is what the standard calls PQ-washing. The test is simple: name the scheme that is actually checking signatures today, on the layer you are describing. If it is an elliptic curve, the word is not resistant.</p>
+        <p>A tier belongs to a layer, not to a product. One system can be Tier-Q for accounts, Tier-C for consensus and Tier-A for its contracts, and an honest label says all three.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">CP2048-QR, the standard</a></li>
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md, the tier of every rail, dated</a></li>
+          <li><a href="#status">The status table (in this report)</a></li>
+          <li><a href="#terms">Terms in plain words (in this report)</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-does-aes-256-or-sha-256-need-replacing">
+      <summary><h3>Does AES-256 or SHA-256 need replacing?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">No. Grover's algorithm only halves their effective strength, which leaves AES-256 at about 128 bits. The standards keep AES-256, SHA-256, SHA-512, SHA-3 and HKDF unchanged and concentrate the migration on signatures and key exchange.</p>
+        <p>Shor's algorithm works because RSA and elliptic curves hide a repeating pattern, and a quantum computer can read the length of a pattern directly. Ciphers and hashes have no such pattern. The best quantum attack on them is a faster search, and a search that is still 2¹²⁸ steps long is out of reach.</p>
+        <p>icebreaker shows the difference: the first experiment is the pattern itself, and the rest follow from it. The practical rule is to prefer the 256-bit sizes, and to remember that AES-128 falls to about 64 bits.</p>
+        <p>The vault's symmetric core is unchanged for this reason: AES-256-GCM, HKDF-SHA512 and PBKDF2-SHA512.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">CP2048-QR, the standard</a></li>
+          <li><a href="icebreaker/index.html">icebreaker: break toy keys on your own machine</a></li>
+          <li><a href="#why-now">What breaks and what holds (in this report)</a></li>
+          <li><a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">BANKON BTC WaaS, bankon-vault/SECURITY.md, the declared posture</a></li>
+        </ul>
+      </div>
+    </details>
+    <details class="qa" id="q-how-do-i-certify-my-own-project">
+      <summary><h3>How do I certify my own project?</h3></summary>
+      <div class="qa-body">
+        <p class="qa-short">Publish five lines for each rail you run on: the tier, the signature scheme and whether it is hybrid, the symmetric and hash core, the key custody model, and the path to a post-quantum scheme. Then run the three C5 checks on every interface that verifies a signature. Both standards are CC0 and need no permission.</p>
+        <p>There is no fee, no vendor and no registry. The claim is yours, it is public, and anyone can check it. RAILS.md is a worked example: one row per rail, each with its tier and the date it was last checked.</p>
+        <p>Then fix the words. Remove quantum-resistant from anything that signs with an elliptic curve, and say quantum-ready where the swap path is real and documented.</p>
+        <p>The cypherpunk4096 mark is stricter and all-or-nothing: five commitments, of which quantum compliance is the fifth. A tool or a page reports each commitment separately and does not claim the mark, which belongs to a deployed artifact. <a href="https://scientific.pythai.net/">scientific</a> is the reference deployment, and it states plainly that it meets the fifth commitment vacuously, because it has no signature surface.</p>
+        <p class="qa-ref">In our work</p>
+        <ul class="qa-links">
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">CP2048-QR, the standard</a></li>
+          <li><a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">RAILS.md, the tier of every rail, dated</a></li>
+          <li><a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">cypherpunk4096 technical.md, commitment V and the C5 checks</a></li>
+          <li><a href="https://github.com/cypherpunk4096/standard">cypherpunk4096/standard</a></li>
+          <li><a href="https://github.com/cypherpunk4096/scientific">scientific, the reference deployment</a></li>
+          <li><a href="https://github.com/cypherpunk4096/map">the map of every public repository</a></li>
+          <li><a href="#adopt">Adopt it (in this report)</a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+  <script>
+  (function () {
+    var all = document.querySelectorAll('#faq details.qa');
+    function each(open) { for (var i = 0; i < all.length; i++) all[i].open = open; }
+    document.getElementById('faq-open').addEventListener('click', function () { each(true); });
+    document.getElementById('faq-close').addEventListener('click', function () { each(false); });
+    function fromHash() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); } }
+    window.addEventListener('hashchange', fromHash); fromHash();
+    window.addEventListener('beforeprint', function () { each(true); });      // paper shows every answer
+  })();
+  </script>
+</section>
+
+<section id="sources">
+  <p class="sec">14 · Sources</p>
+  <h2>What this report was read from</h2>
+  <p class="key">Everything above traces to a public repository or a primary source.</p>
+  <div class="col sources">
+    <h3>Repositories reviewed, public, 23 December 2026, read again 31 December 2026</h3>
+    <ul>
+      <li>cypherpunk2048: <a href="https://github.com/cypherpunk2048/quantum-standard">quantum-standard</a>, <a href="https://github.com/cypherpunk2048/standards">standards</a>, <a href="https://github.com/cypherpunk2048/x402-rails">x402-rails</a>, <a href="https://github.com/cypherpunk2048/chronos">chronos</a>, <a href="https://github.com/cypherpunk2048/chronos.oracle">chronos.oracle</a></li>
+      <li>cypherpunk4096: <a href="https://github.com/cypherpunk4096/standard">standard</a>, <a href="https://github.com/cypherpunk4096/dmnemonic">dmnemonic</a>, <a href="https://github.com/cypherpunk4096/liqlocker">liqlocker</a>, <a href="https://github.com/cypherpunk4096/scientific">scientific</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKONBTCWaaS</a>, <a href="https://github.com/cypherpunk4096/bitcoin">bitcoin</a>, <a href="https://github.com/cypherpunk4096/LUVwallet">LUVwallet</a>, <a href="https://github.com/cypherpunk4096/map">map</a>, <a href="https://github.com/cypherpunk4096/icebreaker">icebreaker</a></li>
+      <li>parsec-wallet: <a href="https://github.com/parsec-wallet/PARSEC">PARSEC</a> (<a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">QUANTUM.md</a>, <a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/docs/cypherpunk4096.md">docs/cypherpunk4096.md</a>), <a href="https://github.com/parsec-wallet/x402">x402</a></li>
+      <li>Deployment record of the reference: <a href="https://scientific.pythai.net/">scientific.pythai.net</a></li>
+    </ul>
+    <h3>Where each part was read from</h3>
+    <ul>
+      <li>What breaks and what holds, the adversaries, the rules, the tiers and the five lines: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">quantum-standard/STANDARD.md</a></li>
+      <li>The status table: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">quantum-standard/RAILS.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">BANKONBTCWaaS/bankon-vault/SECURITY.md</a>, <a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">PARSEC/QUANTUM.md</a></li>
+      <li>The three checks and the reference deployment: <a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">standard/technical.md</a></li>
+      <li>The Bitcoin Core diagnostics: <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/README.md">BANKONBTCWaaS/README.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/console.md">docs/console.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/QTbankonQT.md">docs/QTbankonQT.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/ICE.md">docs/ICE.md</a></li>
+      <li>The council ceremony and its tests: <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-mlkem/bankon-vault">branch daio-mlkem, bankon-vault</a></li>
+      <li>The Falcon account derivation: <a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/QUANTUM.md">dmnemonic/docs/QUANTUM.md</a></li>
+      <li>The forward path: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">quantum-standard/ROADMAP.md</a>. The outside references the standard keeps: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/REFERENCES.md">quantum-standard/REFERENCES.md</a></li>
+    </ul>
+    <h3>Outside sources</h3>
+    <ul>
+      <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST post-quantum cryptography project</a>; <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>; <a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a></li>
+      <li><a href="https://algorand.co/blog/how-algorand-uses-post-quantum-signatures">Algorand: how Algorand uses post-quantum signatures</a>; <a href="https://github.com/algorand/go-algorand/pull/6639">go-algorand PR 6639, native PQ accounts</a>; <a href="https://github.com/algorand/go-algorand/blob/master/config/consensus.go">config/consensus.go</a>; <a href="https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable">release 5.0.0</a>; <a href="https://dev.algorand.co/concepts/protocol/state-proofs/">state proofs</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141, Frame Transaction</a>; <a href="https://eips.ethereum.org/EIPS/eip-8081">EIP-8081, Hardfork Meta, Hegotá</a>; <a href="https://eips.ethereum.org/EIPS/eip-1271">ERC-1271</a></li>
+      <li><a href="https://ethereum.org/roadmap/future-proofing/quantum-resistance/">Ethereum quantum-resistance roadmap</a></li>
+      <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360, Pay-to-Merkle-Root</a> (<a href="https://bip360.org/">bip360.org</a>); <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361, Post Quantum Migration and Legacy Signature Sunset</a>; <a href="https://bitcoincore.org/en/releases/31.0/">Bitcoin Core 31.0</a></li>
+      <li>The attack: <a href="https://arxiv.org/abs/quant-ph/9508027">Shor</a>; <a href="https://arxiv.org/abs/quant-ph/0112176">Vandersypen et al.</a>; <a href="https://arxiv.org/abs/1111.4147">Martín-López et al.</a>; <a href="https://arxiv.org/abs/1706.06752">Roetteler et al.</a>; <a href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå</a>; <a href="https://arxiv.org/abs/2505.15917">Gidney</a>; <a href="https://arxiv.org/abs/2603.28846">Babbush et al.</a></li>
+    </ul>
+    <h3>Cite or link this report</h3>
+    <p class="cite">Professor Codephreak. Quantum compliance architecture: label it by what it runs. cypherpunk2048 and cypherpunk4096, 23 December 2026. https://cypherpunk.pythai.net/</p>
+    <p>The same text is available as <a href="REPORT.md">markdown</a> and as <a href="llms.txt">llms.txt</a>. The report is CC0, like the standards it describes.</p>
+    <p class="note">The outside statements were checked again on 31 December 2026 against the primary pages linked above. Two were not settled from a primary page: that 21 is still the largest number factored with Shor's algorithm on hardware, and the word "opt-in" for Algorand's Falcon accounts, which is this report's description of a new account type that leaves existing accounts unchanged. Standards and fork scopes move. Check the primary sources before relying on them.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Quantum aware verifiable proof.</p>
+    <p><a href="https://github.com/cypherpunk2048">github.com/cypherpunk2048</a> · <a href="https://github.com/cypherpunk4096">github.com/cypherpunk4096</a> · <a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a> · <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> · <a href="https://bankon.pythai.net">bankon.pythai.net</a> · <a href="https://github.com/Professor-Codephreak">Professor Codephreak</a></p>
+    <p><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a>: objective accuracy in measurement. Every amount is a whole number of 10<sup>−18</sup>, kept exact and never rounded, at one address on every chain it is on. <a href="https://scientific.pythai.net/">scientific.pythai.net</a></p>
+    <p>CC0. Adopt it, extend it, hold the line. For language models and agents: <a href="llms.txt">llms.txt</a> · <a href="REPORT.md">REPORT.md</a> · <a href="sitemap.xml">sitemap</a> · <a href="#summary">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+// Shor's algorithm at toy size. A port of break_demo.py: the quantum step is simulated, the rest is the real arithmetic.
+(function(){
+  var out=document.getElementById('demo-out'); if(!out) return;
+  function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+  function mul(a,b,m){return (a*b)%m}                       // operands stay below 2^12, products below 2^53
+  function pow(b,e,m){var r=1;b%=m;while(e>0){if(e&1)r=mul(r,b,m);b=mul(b,b,m);e=Math.floor(e/2)}return r}
+  function inv(a,m){a=((a%m)+m)%m;var r0=m,r1=a,t0=0,t1=1;while(r1){var q=Math.floor(r0/r1),x=r0-q*r1;r0=r1;r1=x;x=t0-q*t1;t0=t1;t1=x}return ((t0%m)+m)%m}
+  function rnd(n){return Math.floor(Math.random()*n)}
+  function pick(items,weights){var sum=0,i;for(i=0;i<weights.length;i++)sum+=weights[i];var u=Math.random()*sum;for(i=0;i<weights.length;i++){u-=weights[i];if(u<=0)return items[i]}return items[items.length-1]}
+  function digest(text,m){                                 // SHA-256 of the message, reduced mod m
+    var bytes=new TextEncoder().encode(text);
+    if(!(window.crypto&&crypto.subtle))return Promise.resolve(bytes.reduce(function(h,b){return (h*31+b)%m},7));
+    return crypto.subtle.digest('SHA-256',bytes).then(function(buf){var h=0;new Uint8Array(buf).forEach(function(b){h=(h*256+b)%m});return h});
+  }
+
+  // ---- RSA ----
+  function measurePeriod(a,N,Q){                           // simulate one run of the circuit; returns the measured y
+    var r=1,v=a%N;while(v!==1){v=mul(v,a,N);r++}           // brute force: the step a quantum computer skips
+    var x0=rnd(r),M=Math.floor((Q-1-x0)/r)+1,ys=[],ps=[];
+    for(var j=0;j<r;j++){var c=Math.round(j*Q/r);
+      for(var y=c-64;y<=c+64;y++){var yy=((y%Q)+Q)%Q,s=Math.sin(Math.PI*r*yy/Q);
+        ys.push(yy);ps.push(Math.abs(s)<1e-12?M/Q:Math.pow(Math.sin(Math.PI*M*r*yy/Q),2)/(Q*M*s*s))}}
+    return pick(ys,ps);
+  }
+  function periodFrom(y,Q,a,N){                            // continued fraction of y/Q: try each convergent's denominator
+    var n=y,d=Q,k0=1,k1=0;
+    while(d){var q=Math.floor(n/d),t=n-q*d;n=d;d=t;t=q*k1+k0;k0=k1;k1=t;if(k1>=N)break;
+      for(var m=1;m<9;m++)if(k1*m>1&&pow(a,k1*m,N)===1)return k1*m}
+    return 0;
+  }
+  function runRSA(){
+    var N=3233,e=17,Q=Math.pow(2,24),runs=0,a,y,r,p;
+    for(;;){a=2+rnd(N-3);if(gcd(a,N)!==1)continue;runs++;y=measurePeriod(a,N,Q);r=periodFrom(y,Q,a,N);
+      if(!r||r%2||pow(a,r/2,N)===N-1)continue;p=gcd(pow(a,r/2,N)-1,N);if(p>1&&p<N)break}
+    var q=N/p,d=inv(e,(p-1)*(q-1)),msg='pay the attacker';
+    digest(msg,N).then(function(h){var sig=pow(h,d,N);
+      out.textContent='RSA public key: N = '+N+', e = '+e+'\n'
+        +'  quantum runs needed     '+runs+'\n  base a                  '+a+'\n'
+        +'  measured y              '+y+'   (register size Q = '+Q+')\n'
+        +'  y/Q = '+(y/Q).toFixed(6)+' ≈ j/r  →  period r = '+r+'\n'
+        +'  gcd(a^(r/2) ± 1, N)     N = '+p+' × '+q+'\n  private exponent d      '+d+'\n'
+        +'  forged signature on "'+msg+'": '+sig+'\n  verifies with the public key: '+(pow(sig,e,N)===h)});
+  }
+
+  // ---- elliptic curve y² = x³ + 7 over F_163, prime group order 139 ----
+  var F=163,n=139,G=[2,34];
+  function add(A,B){if(!A)return B;if(!B)return A;if(A[0]===B[0]&&(A[1]+B[1])%F===0)return null;
+    var same=A[0]===B[0]&&A[1]===B[1],m=same?mul(mul(3,mul(A[0],A[0],F),F),inv(2*A[1],F),F):mul(((B[1]-A[1])%F+F)%F,inv(B[0]-A[0],F),F);
+    var x=((m*m-A[0]-B[0])%F+F)%F;return [x,((m*(A[0]-x)-A[1])%F+F)%F]}
+  function smul(k,A){var R=null;while(k>0){if(k&1)R=add(R,A);A=add(A,A);k>>=1}return R}
+  function eq(A,B){return (!A&&!B)||(A&&B&&A[0]===B[0]&&A[1]===B[1])}
+  function measureDlog(Qp){                                // builds the table from PUBLIC points only; never reads k
+    var aG=[null],bQ=[null],i,a,b,c,d;for(i=1;i<n;i++){aG.push(add(aG[i-1],G));bQ.push(add(bQ[i-1],Qp))}
+    var seen=add(aG[rnd(n)],bQ[rnd(n)]),pairs=[];
+    for(a=0;a<n;a++)for(b=0;b<n;b++)if(eq(add(aG[a],bQ[b]),seen))pairs.push([a,b]);
+    var co=[],si=[];for(i=0;i<n;i++){co.push(Math.cos(2*Math.PI*i/n));si.push(Math.sin(2*Math.PI*i/n))}
+    var cds=[],ps=[];for(c=0;c<n;c++)for(d=0;d<n;d++){var re=0,im=0;
+      for(i=0;i<pairs.length;i++){var t=(pairs[i][0]*c+pairs[i][1]*d)%n;re+=co[t];im+=si[t]}
+      cds.push([c,d]);ps.push(re*re+im*im)}
+    return pick(cds,ps);
+  }
+  function runEC(){
+    var secret=2+rnd(n-2),Qp=smul(secret,G),cd;do{cd=measureDlog(Qp)}while(!cd[0]);
+    var k=mul(cd[1],inv(cd[0],n),n),msg='send all coins to the attacker';
+    digest(msg,n).then(function(h){var j,r,s2;do{j=1+rnd(n-1);r=smul(j,G)[0]%n;s2=mul(inv(j,n),(h+r*k)%n,n)}while(!r||!s2);
+      var u=inv(s2,n),Rv=add(smul(mul(h,u,n),G),smul(mul(r,u,n),Qp)),ok=!!Rv&&Rv[0]%n===r;
+      out.textContent='Curve y² = x³ + 7 over F_'+F+', group order '+n+', G = ('+G+')\n'
+        +'  public key Q            ('+Qp+')\n  measured (c, d)         ('+cd+')\n'
+        +'  k = d · c⁻¹ mod '+n+'     '+k+'\n  check k·G = Q           '+eq(smul(k,G),Qp)+'\n'
+        +'  forged ECDSA signature on "'+msg+'": ('+r+', '+s2+')\n  verifies with the public key: '+ok});
+  }
+  function go(f){return function(){out.textContent='Running…';setTimeout(f,30)}}
+  document.getElementById('run-rsa').addEventListener('click',go(runRSA));
+  document.getElementById('run-ec').addEventListener('click',go(runEC));
+})();
+</script>
+<script>
+// highlight the section being read in the contents list
+(function(){var L={};document.querySelectorAll('nav.toc a').forEach(function(a){L[a.getAttribute('href').slice(1)]=a});
+if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in L)L[k].classList.remove('on');if(L[e.target.id])L[e.target.id].classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main section[id]').forEach(function(x){io.observe(x)})})();
+</script>
+</body>
+</html>

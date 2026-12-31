@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme="cypherpunk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References: standards, papers and primary sources for the quantum transition | cypherpunk4096</title>
+<meta name="description" content="The reading list behind the quantum compliance report: 90 references to NIST standards, IETF documents, the quantum algorithms, resource estimates, post-quantum schemes and the primary pages of Bitcoin, Ethereum and Algorand.">
+<meta name="author" content="Professor Codephreak">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://cypherpunk.pythai.net/references.html">
+<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Security updates from major open sources" href="updates.xml">
+<meta name="theme-color" content="#08070d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cypherpunk.pythai.net">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="References: standards, papers and primary sources for the quantum transition">
+<meta property="og:description" content="The reading list behind the quantum compliance report: 90 references to NIST standards, IETF documents, the quantum algorithms, resource estimates, post-quantum schemes and the primary pages of Bitcoin, Ethereum and Algorand.">
+<meta property="og:url" content="https://cypherpunk.pythai.net/references.html">
+<meta property="og:image" content="https://cypherpunk.pythai.net/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quantum compliance architecture: label it by what it runs. cypherpunk2048 and cypherpunk4096.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="References: standards, papers and primary sources for the quantum transition">
+<meta name="twitter:description" content="The reading list behind the quantum compliance report: 90 references to NIST standards, IETF documents, the quantum algorithms, resource estimates, post-quantum schemes and the primary pages of Bitcoin, Ethereum and Algorand.">
+<meta name="twitter:image" content="https://cypherpunk.pythai.net/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"References: standards, papers and primary sources for the quantum transition","description":"The reading list behind the quantum compliance report: 90 references to NIST standards, IETF documents, the quantum algorithms, resource estimates, post-quantum schemes and the primary pages of Bitcoin, Ethereum and Algorand.","url":"https://cypherpunk.pythai.net/references.html","isPartOf":{"@type":"WebSite","name":"cypherpunk.pythai.net","url":"https://cypherpunk.pythai.net/"},"dateModified":"2026-12-31","inLanguage":"en","license":"https://creativecommons.org/publicdomain/zero/1.0/","author":{"@type":"Person","name":"Professor Codephreak","url":"https://github.com/Professor-Codephreak"}}</script>
+<link rel="stylesheet" href="site.css?v=f2709146">
+<script>
+// the chosen style is set before the page paints; cypherpunk when nothing is saved
+(function(){var ok=["cypherpunk","algofi","terminal","paper"],t=null;try{t=localStorage.getItem("cypherpunk.style")}catch(e){}document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:"cypherpunk")})();
+</script>
+</head>
+<body>
+<a class="skip" href="#sources">Skip to the page</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="home" href="index.html">cypherpunk<b>.</b>pythai<b>.</b>net</a>
+    <span class="links"><a href="index.html">the report</a><a href="answers.html">answers in depth</a><a href="waas.html">BANKON BTC WaaS</a><a href="watch.html">watch</a><a href="references.html" aria-current="page">references</a><a href="icebreaker/index.html">icebreaker</a><a href="llms.txt">llms.txt</a></span>
+    <details class="styles stylepick">
+      <summary><span class="lab" id="styles-lab">Style</span><b data-style-name>cypherpunk</b></summary>
+      <div class="tabs" role="radiogroup" aria-labelledby="styles-lab">
+        <button type="button" role="radio" aria-checked="true" data-style="cypherpunk">cypherpunk</button><button type="button" role="radio" aria-checked="false" data-style="algofi">algofi</button><button type="button" role="radio" aria-checked="false" data-style="terminal">terminal</button><button type="button" role="radio" aria-checked="false" data-style="paper">paper</button>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="ticker" role="region" aria-label="Warnings and events from the sources we watch" hidden>
+  <a class="tk-lab" href="watch.html#latest">Watch</a>
+  <div class="tk-view"><ul class="tk-run" data-ticker></ul></div>
+  <button type="button" class="tk-pause" aria-pressed="false">pause</button>
+</div>
+
+<header class="top sub">
+  <div class="wrap">
+    <p class="docline"><span>Reading list</span><span>31 December 2026</span><span>cypherpunk2048 · cypherpunk4096</span></p>
+    <h1>References: <span>where every statement can be read.</span></h1>
+    <p class="lede">The repositories the report reviewed, where each part was read from, and 90 further references grouped by subject. Each entry links to the primary page.</p>
+    <p class="by"><a href="index.html">Back to the report</a> · By Professor Codephreak</p>
+  </div>
+</header>
+
+<div class="wrap shell">
+<nav class="toc" aria-label="Contents">
+  <p class="toch">On this page</p>
+  <ol>
+    <li><a href="#sources">Sources of the report</a></li>
+    <li><a href="#ref-nist">NIST standards and reports</a></li>
+    <li><a href="#ref-ietf">IETF documents</a></li>
+    <li><a href="#ref-algo">The quantum algorithms</a></li>
+    <li><a href="#ref-cost">Experiments, hardware and resource estimates</a></li>
+    <li><a href="#ref-pq">The post-quantum schemes and how to combine them</a></li>
+    <li><a href="#ref-chains">The chains</a></li>
+    <li><a href="#ref-practice">Hybrid key exchange in open software</a></li>
+    <li><a href="#more">Further</a></li>
+  </ol>
+  <p class="tocp">Pages</p>
+  <ul>
+    <li><a href="index.html">The report</a></li>
+    <li><a href="answers.html">Answers in depth</a></li>
+    <li><a href="waas.html">BANKON BTC WaaS</a></li>
+    <li><a href="watch.html">Watch</a></li>
+    <li><a href="references.html" aria-current="page">References</a></li>
+    <li><a href="icebreaker/index.html">Icebreaker</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="sources">
+  <p class="sec">01 · Sources of the report</p>
+  <h2>What the report was read from</h2>
+  <p class="key">Everything in the report traces to a public repository or a primary source.</p>
+  <div class="col sources">
+    <h3>Repositories reviewed, public, 23 December 2026, read again 31 December 2026</h3>
+    <ul>
+      <li>cypherpunk2048: <a href="https://github.com/cypherpunk2048/quantum-standard">quantum-standard</a>, <a href="https://github.com/cypherpunk2048/standards">standards</a>, <a href="https://github.com/cypherpunk2048/x402-rails">x402-rails</a>, <a href="https://github.com/cypherpunk2048/chronos">chronos</a>, <a href="https://github.com/cypherpunk2048/chronos.oracle">chronos.oracle</a></li>
+      <li>cypherpunk4096: <a href="https://github.com/cypherpunk4096/standard">standard</a>, <a href="https://github.com/cypherpunk4096/dmnemonic">dmnemonic</a>, <a href="https://github.com/cypherpunk4096/liqlocker">liqlocker</a>, <a href="https://github.com/cypherpunk4096/scientific">scientific</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKONBTCWaaS</a>, <a href="https://github.com/cypherpunk4096/bitcoin">bitcoin</a>, <a href="https://github.com/cypherpunk4096/LUVwallet">LUVwallet</a>, <a href="https://github.com/cypherpunk4096/map">map</a>, <a href="https://github.com/cypherpunk4096/icebreaker">icebreaker</a></li>
+      <li>parsec-wallet: <a href="https://github.com/parsec-wallet/PARSEC">PARSEC</a> (<a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">QUANTUM.md</a>, <a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/docs/cypherpunk4096.md">docs/cypherpunk4096.md</a>), <a href="https://github.com/parsec-wallet/x402">x402</a></li>
+      <li>Deployment record of the reference: <a href="https://scientific.pythai.net/">scientific.pythai.net</a></li>
+    </ul>
+    <h3>Where each part was read from</h3>
+    <ul>
+      <li>What breaks and what holds, the adversaries, the rules, the tiers and the five lines: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">quantum-standard/STANDARD.md</a></li>
+      <li>The status table: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/RAILS.md">quantum-standard/RAILS.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md">BANKONBTCWaaS/bankon-vault/SECURITY.md</a>, <a href="https://github.com/parsec-wallet/PARSEC/blob/HEAD/QUANTUM.md">PARSEC/QUANTUM.md</a></li>
+      <li>The three checks and the reference deployment: <a href="https://github.com/cypherpunk4096/standard/blob/HEAD/technical.md">standard/technical.md</a></li>
+      <li>The Bitcoin Core diagnostics: <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/README.md">BANKONBTCWaaS/README.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/console.md">docs/console.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/QTbankonQT.md">docs/QTbankonQT.md</a>, <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/docs/ICE.md">docs/ICE.md</a></li>
+      <li>The council ceremony and its tests: <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS/tree/daio-mlkem/bankon-vault">branch daio-mlkem, bankon-vault</a></li>
+      <li>The Falcon account derivation: <a href="https://github.com/cypherpunk4096/dmnemonic/blob/HEAD/docs/QUANTUM.md">dmnemonic/docs/QUANTUM.md</a></li>
+      <li>The forward path: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">quantum-standard/ROADMAP.md</a>. The outside references the standard keeps: <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/REFERENCES.md">quantum-standard/REFERENCES.md</a></li>
+    </ul>
+    <h3>Outside sources</h3>
+    <ul>
+      <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST post-quantum cryptography project</a>; <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>; <a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a></li>
+      <li><a href="https://algorand.co/blog/how-algorand-uses-post-quantum-signatures">Algorand: how Algorand uses post-quantum signatures</a>; <a href="https://github.com/algorand/go-algorand/pull/6639">go-algorand PR 6639, native PQ accounts</a>; <a href="https://github.com/algorand/go-algorand/blob/master/config/consensus.go">config/consensus.go</a>; <a href="https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable">release 5.0.0</a>; <a href="https://dev.algorand.co/concepts/protocol/state-proofs/">state proofs</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141, Frame Transaction</a>; <a href="https://eips.ethereum.org/EIPS/eip-8081">EIP-8081, Hardfork Meta, Hegotá</a>; <a href="https://eips.ethereum.org/EIPS/eip-1271">ERC-1271</a></li>
+      <li><a href="https://ethereum.org/roadmap/future-proofing/quantum-resistance/">Ethereum quantum-resistance roadmap</a></li>
+      <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360, Pay-to-Merkle-Root</a> (<a href="https://bip360.org/">bip360.org</a>); <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361, Post Quantum Migration and Legacy Signature Sunset</a>; <a href="https://bitcoincore.org/en/releases/31.0/">Bitcoin Core 31.0</a></li>
+      <li>The attack: <a href="https://arxiv.org/abs/quant-ph/9508027">Shor</a>; <a href="https://arxiv.org/abs/quant-ph/0112176">Vandersypen et al.</a>; <a href="https://arxiv.org/abs/1111.4147">Martín-López et al.</a>; <a href="https://arxiv.org/abs/1706.06752">Roetteler et al.</a>; <a href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå</a>; <a href="https://arxiv.org/abs/2505.15917">Gidney</a>; <a href="https://arxiv.org/abs/2603.28846">Babbush et al.</a></li>
+    </ul>
+    <h3>Cite or link this report</h3>
+    <p class="cite">Professor Codephreak. Quantum compliance architecture: label it by what it runs. cypherpunk2048 and cypherpunk4096, 23 December 2026. https://cypherpunk.pythai.net/</p>
+    <p>The same text is available as <a href="REPORT.md">markdown</a> and as <a href="llms.txt">llms.txt</a>. The report is CC0, like the standards it describes.</p>
+    <p class="note">The outside statements were checked again on 31 December 2026 against the primary pages linked above. Two were not settled from a primary page: that 21 is still the largest number factored with Shor's algorithm on hardware, and the word "opt-in" for Algorand's Falcon accounts, which is this report's description of a new account type that leaves existing accounts unchanged. Standards and fork scopes move. Check the primary sources before relying on them.</p>
+  </div>
+</section>
+
+<section id="ref-nist">
+  <p class="sec">02 · 16 references</p>
+  <h2>NIST standards and reports</h2>
+  <p class="key">The federal standards the tiers are measured against.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">16 entries, each a link to the primary page</span></summary>
+    <ol class="reflist">
+      <li><a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), 2024</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204, Module-Lattice-Based Digital Signature Standard (ML-DSA), 2024</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205, Stateless Hash-Based Digital Signature Standard (SLH-DSA), 2024</a></li>
+      <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST post-quantum cryptography project, including the status of FIPS 206 (FN-DSA, in development)</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547, Transition to Post-Quantum Cryptography Standards</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/ir/8413/upd1/final">NIST IR 8413, Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardization Process</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/ir/8105/final">NIST IR 8105, Report on Post-Quantum Cryptography, 2016</a></li>
+      <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)">NIST security evaluation criteria: the five categories and the depth limit</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/227/final">SP 800-227, Recommendations for Key-Encapsulation Mechanisms</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/208/final">SP 800-208, Recommendation for Stateful Hash-Based Signature Schemes</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final">SP 800-57 Part 1 Rev. 5, Recommendation for Key Management</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-cryptographic-agility/final">NIST CSWP 39, Considerations for Achieving Cryptographic Agility</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/1800/38/iprd-(1)">NIST SP 1800-38, Migration to Post-Quantum Cryptography (draft practice guide)</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/197/final">FIPS 197, Advanced Encryption Standard</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4, Secure Hash Standard</a></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/202/final">FIPS 202, SHA-3 Standard</a></li>
+    </ol>
+  </details>
+</section>
+
+<section id="ref-ietf">
+  <p class="sec">03 · 9 references</p>
+  <h2>IETF documents</h2>
+  <p class="key">Protocol practice.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">9 entries, each a link to the primary page</span></summary>
+    <ol class="reflist">
+      <li><a href="https://www.rfc-editor.org/rfc/rfc7696">RFC 7696 (BCP 201), Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc9794">RFC 9794, Terminology for Post-Quantum Traditional Hybrid Schemes</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc5869">RFC 5869, HMAC-based Extract-and-Expand Key Derivation Function (HKDF)</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc9180">RFC 9180, Hybrid Public Key Encryption</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc8391">RFC 8391, XMSS: eXtended Merkle Signature Scheme</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc8554">RFC 8554, Leighton-Micali Hash-Based Signatures</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc8032">RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA)</a></li>
+      <li><a href="https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/">draft-ietf-tls-ecdhe-mlkem, hybrid key agreement for TLS 1.3</a></li>
+      <li><a href="https://www.secg.org/sec2-v2.pdf">SEC 2, Recommended Elliptic Curve Domain Parameters (secp256k1)</a></li>
+    </ol>
+  </details>
+</section>
+
+<section id="ref-algo">
+  <p class="sec">04 · 8 references</p>
+  <h2>The quantum algorithms</h2>
+  <p class="key">What the attack is, and the proofs of what it cannot do.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">8 entries, each a link to the primary page</span></summary>
+    <ol class="reflist">
+      <li><a href="https://arxiv.org/abs/quant-ph/9508027">Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer, 1994</a></li>
+      <li><a href="https://arxiv.org/abs/quant-ph/9605043">Grover, A fast quantum mechanical algorithm for database search, 1996</a></li>
+      <li><a href="https://arxiv.org/abs/quant-ph/9701001">Bennett, Bernstein, Brassard, Vazirani, Strengths and Weaknesses of Quantum Computing, 1997</a></li>
+      <li><a href="https://arxiv.org/abs/quant-ph/9711070">Zalka, Grover&#x27;s quantum searching algorithm is optimal, 1997</a></li>
+      <li><a href="https://arxiv.org/abs/quant-ph/9705002">Brassard, Høyer, Tapp, Quantum Algorithm for the Collision Problem, 1997</a></li>
+      <li><a href="https://cr.yp.to/hash/collisioncost-20090823.pdf">Bernstein, Cost analysis of hash collisions: will quantum computers make SHARCS obsolete?, 2009</a></li>
+      <li><a href="https://arxiv.org/abs/quant-ph/0301141">Proos, Zalka, Shor&#x27;s discrete logarithm quantum algorithm for elliptic curves, 2003</a></li>
+      <li><a href="https://arxiv.org/abs/2308.06572">Regev, An Efficient Quantum Factoring Algorithm, 2023</a></li>
+    </ol>
+  </details>
+</section>
+
+<section id="ref-cost">
+  <p class="sec">05 · 16 references</p>
+  <h2>Experiments, hardware and resource estimates</h2>
+  <p class="key">What has been run, and what a full attack is estimated to need.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">16 entries, each a link to the primary page</span></summary>
+    <ol class="reflist">
+      <li><a href="https://arxiv.org/abs/quant-ph/0112176">Vandersypen et al., Experimental realization of Shor&#x27;s quantum factoring algorithm using nuclear magnetic resonance, 2001</a></li>
+      <li><a href="https://arxiv.org/abs/1111.4147">Martín-López et al., Experimental realisation of Shor&#x27;s quantum factoring algorithm using qubit recycling, 2012</a></li>
+      <li><a href="https://arxiv.org/abs/1301.7007">Smolin, Smith, Vargo, Pretending to factor large numbers on a quantum computer, 2013</a></li>
+      <li><a href="https://eprint.iacr.org/2025/1237">Gutmann, Neuhaus, Replication of Quantum Factorisation Records with an 8-bit Home Computer, an Abacus, and a Dog, 2025</a></li>
+      <li><a href="https://arxiv.org/abs/1208.0928">Fowler, Mariantoni, Martinis, Cleland, Surface codes: Towards practical large-scale quantum computation, 2012</a></li>
+      <li><a href="https://arxiv.org/abs/2408.13687">Google Quantum AI, Quantum error correction below the surface code threshold, 2024</a></li>
+      <li><a href="https://arxiv.org/abs/1706.06752">Roetteler, Naehrig, Svore, Lauter, Quantum resource estimates for computing elliptic curve discrete logarithms, 2017</a></li>
+      <li><a href="https://arxiv.org/abs/2001.09580">Häner, Jaques, Naehrig, Roetteler, Soeken, Improved quantum circuits for elliptic curve discrete logarithms, 2020</a></li>
+      <li><a href="https://arxiv.org/abs/2306.08585">Litinski, How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates, 2023</a></li>
+      <li><a href="https://arxiv.org/abs/2603.28846">Google Quantum AI, Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: resource estimates, 2026</a></li>
+      <li><a href="https://arxiv.org/abs/1905.09749">Gidney, Ekerå, How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits, 2019</a></li>
+      <li><a href="https://eprint.iacr.org/2024/222">Chevignard, Fouque, Schrottenloher, Reducing the Number of Qubits in Quantum Factoring, 2024</a></li>
+      <li><a href="https://arxiv.org/abs/2505.15917">Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits, 2025</a></li>
+      <li><a href="https://arxiv.org/abs/1512.04965">Grassl, Langenberg, Roetteler, Steinwandt, Applying Grover&#x27;s algorithm to AES: quantum resource estimates, 2015</a></li>
+      <li><a href="https://arxiv.org/abs/1910.01700">Jaques, Naehrig, Roetteler, Virdia, Implementing Grover oracles for quantum key search on AES and LowMC, 2019</a></li>
+      <li><a href="https://arxiv.org/abs/1902.02332">Gheorghiu, Mosca, Benchmarking the quantum cryptanalysis of symmetric, public-key and hash-based cryptographic schemes, 2019</a></li>
+    </ol>
+  </details>
+</section>
+
+<section id="ref-pq">
+  <p class="sec">06 · 15 references</p>
+  <h2>The post-quantum schemes and how to combine them</h2>
+  <p class="key">The designs behind the standards, and the breaks that argue for agility.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">15 entries, each a link to the primary page</span></summary>
+    <ol class="reflist">
+      <li><a href="https://eprint.iacr.org/2007/432">Gentry, Peikert, Vaikuntanathan, Trapdoors for Hard Lattices and New Cryptographic Constructions, 2008</a></li>
+      <li><a href="https://falcon-sign.info/">Falcon: specification, reference code and papers</a></li>
+      <li><a href="https://eprint.iacr.org/2012/090">Langlois, Stehlé, Worst-Case to Average-Case Reductions for Module Lattices, 2012</a></li>
+      <li><a href="https://eprint.iacr.org/2017/634">Bos et al., CRYSTALS-Kyber: a CCA-secure module-lattice-based KEM, 2017</a></li>
+      <li><a href="https://eprint.iacr.org/2017/633">Ducas et al., CRYSTALS-Dilithium: Digital Signatures from Module Lattices, 2017</a></li>
+      <li><a href="https://pq-crystals.org/">CRYSTALS project pages</a></li>
+      <li><a href="https://eprint.iacr.org/2019/1086">Bernstein et al., The SPHINCS+ Signature Framework, 2019</a></li>
+      <li><a href="https://sphincs.org/">SPHINCS+ project pages</a></li>
+      <li><a href="https://eprint.iacr.org/2018/024">Giacon, Heuer, Poettering, KEM Combiners, 2018</a></li>
+      <li><a href="https://eprint.iacr.org/2018/903">Bindel, Brendel, Fischlin, Goncalves, Stebila, Hybrid Key Encapsulation Mechanisms and Authenticated Key Exchange, 2018</a></li>
+      <li><a href="https://eprint.iacr.org/2024/039">Barbosa et al., X-Wing: The Hybrid KEM You&#x27;ve Been Looking For, 2024</a></li>
+      <li><a href="https://eprint.iacr.org/2017/460">Bindel, Herath, McKague, Stebila, Transitioning to a Quantum-Resistant Public Key Infrastructure, 2017</a></li>
+      <li><a href="https://eprint.iacr.org/2015/1075">Mosca, Cybersecurity in an era with quantum computers: will we be ready?, 2015</a></li>
+      <li><a href="https://eprint.iacr.org/2022/975">Castryck, Decru, An efficient key recovery attack on SIDH, 2022</a></li>
+      <li><a href="https://eprint.iacr.org/2022/214">Beullens, Breaking Rainbow Takes a Weekend on a Laptop, 2022</a></li>
+    </ol>
+  </details>
+</section>
+
+<section id="ref-chains">
+  <p class="sec">07 · 22 references</p>
+  <h2>The chains</h2>
+  <p class="key">Primary pages for Bitcoin, Ethereum and Algorand.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">22 entries, each a link to the primary page</span></summary>
+    <ol class="reflist">
+      <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP-340, Schnorr Signatures for secp256k1</a></li>
+      <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki">BIP-341, Taproot: SegWit version 1 spending rules</a></li>
+      <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360, Pay-to-Merkle-Root (draft)</a></li>
+      <li><a href="https://bip360.org/">bip360.org</a></li>
+      <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361, Post Quantum Migration and Legacy Signature Sunset (draft)</a></li>
+      <li><a href="https://bitcoincore.org/en/releases/31.0/">Bitcoin Core 31.0 release notes</a></li>
+      <li><a href="https://bitcoinops.org/en/topics/quantum-resistance/">Bitcoin Optech, quantum resistance</a></li>
+      <li><a href="https://arxiv.org/abs/1710.10377">Aggarwal, Brennen, Lee, Santha, Tomamichel, Quantum attacks on Bitcoin, and how to protect against them, 2017</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-1271">ERC-1271, Standard Signature Validation Method for Contracts</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-4337">ERC-4337, Account Abstraction Using Alt Mempool</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702, Set Code for EOAs</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-8141">EIP-8141, Frame Transaction (draft)</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-8081">EIP-8081, Hardfork Meta: Hegotá</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-4844">EIP-4844, Shard Blob Transactions</a></li>
+      <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028, Transaction data gas cost reduction</a></li>
+      <li><a href="https://ethereum.org/roadmap/future-proofing/quantum-resistance/">ethereum.org, quantum resistance on the roadmap</a></li>
+      <li><a href="https://algorand.co/blog/how-algorand-uses-post-quantum-signatures">Algorand, how Algorand uses post-quantum signatures</a></li>
+      <li><a href="https://github.com/algorand/go-algorand/pull/6639">go-algorand pull request 6639, native post-quantum accounts</a></li>
+      <li><a href="https://github.com/algorand/go-algorand/blob/master/config/consensus.go">go-algorand config/consensus.go</a></li>
+      <li><a href="https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable">go-algorand release 5.0.0</a></li>
+      <li><a href="https://dev.algorand.co/concepts/protocol/state-proofs/">Algorand developer documentation, state proofs</a></li>
+      <li><a href="https://eprint.iacr.org/2020/1568">Micali, Reyzin, Vlachos, Wahby, Zeldovich, Compact Certificates of Collective Knowledge, 2020</a></li>
+    </ol>
+  </details>
+</section>
+
+<section id="ref-practice">
+  <p class="sec">08 · 4 references</p>
+  <h2>Hybrid key exchange in open software</h2>
+  <p class="key">Evidence that recorded traffic is treated as a present risk.</p>
+  <details class="more" open>
+    <summary><b><span class="w-open">Open the list</span><span class="w-close">Close the list</span></b><span class="inside">4 entries, each a link to the primary page</span></summary>
+    <ol class="reflist">
+      <li><a href="https://www.openssh.com/txt/release-9.0">OpenSSH 9.0 release notes: hybrid Streamlined NTRU Prime and X25519 by default</a></li>
+      <li><a href="https://www.openssh.com/txt/release-9.9">OpenSSH 9.9 release notes: hybrid ML-KEM-768 and X25519</a></li>
+      <li><a href="https://signal.org/docs/specifications/pqxdh/">Signal, the PQXDH key agreement protocol</a></li>
+      <li><a href="https://openquantumsafe.org/">Open Quantum Safe</a></li>
+    </ol>
+  </details>
+</section>
+
+<section id="more">
+  <p class="sec">09 · Further</p>
+  <h2>Who keeps watch, and the standard's own list</h2>
+  <div class="col">
+    <p>The standard keeps its own list of outside references in <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/REFERENCES.md">quantum-standard/REFERENCES.md</a>. The sites that track flaws, releases and exploits day by day are on the watch page, with their feeds.</p>
+    <p>How these were checked: every link on this page answered on 31 December 2026, and the title of each paper was read from its own page. The OpenSSH release notes are cited from knowledge of their text and were not read again on that day.</p>
+    <p><a class="go fill" href="watch.html">Who watches</a><a class="go" href="answers.html">Answers in depth</a><a class="go" href="index.html">The report</a></p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Quantum aware verifiable proof.</p>
+    <p><a href="https://github.com/cypherpunk2048">github.com/cypherpunk2048</a> · <a href="https://github.com/cypherpunk4096">github.com/cypherpunk4096</a> · <a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a> · <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> · <a href="https://bankon.pythai.net">bankon.pythai.net</a> · <a href="https://github.com/Professor-Codephreak">Professor Codephreak</a></p>
+    <p><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a>: objective accuracy in measurement. Every amount is a whole number of 10<sup>−18</sup>, kept exact and never rounded, at one address on every chain it is on. <a href="https://scientific.pythai.net/">scientific.pythai.net</a></p>
+    <p>Pages: <a href="index.html">the report</a> · <a href="answers.html">answers in depth</a> · <a href="waas.html">BANKON BTC WaaS</a> · <a href="watch.html">watch</a> · <a href="references.html">references</a> · <a href="icebreaker/index.html">icebreaker</a> · <a href="updates.xml">updates (Atom)</a> · <a href="watch.opml">feed list (OPML)</a></p>
+    <p>CC0. Adopt it, extend it, hold the line. For language models and agents: <a href="llms.txt">llms.txt</a> · <a href="REPORT.md">REPORT.md</a> · <a href="sitemap.xml">sitemap</a> · <a href="#sources">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="site.js?v=7abeb515"></script>
+</body>
+</html>
