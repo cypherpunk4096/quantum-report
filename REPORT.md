@@ -240,6 +240,21 @@ Both rail documents were refreshed on 24 December 2026:
 
 In June 2026 the standard said plainly that no cypherpunk2048 project was quantum-resistant yet. Since then post-quantum primitives have shipped at the custody and key layers described above. No rail in the table has been re-certified to Tier-Q.
 
+## 7a. Four domains: DeFi, scifi, BitFi, AlgoFi
+
+This grouping is the report's own way of reading the table above. It is not text of either standard, and it raises no label.
+
+**Chaining** is carrying one thing across chains: one address, one amount, one name. **Containment** means a domain keeps its own chains, its own signature scheme and its own skills, so that a fault or a change in one does not travel into the next. Between domains a thing crosses only at a named place, and is counted the same on both sides.
+
+| Domain | The chains it keeps | Signature today, as declared | The skills it asks for |
+|---|---|---|---|
+| **DeFi** (contracts on the EVM) | Ethereum and the chains that run its machine | secp256k1, Tier-A | Solidity; signatures as `bytes`; ERC-1271; a replaceable verifier behind a published timelock; the explorer match of deployed bytecode |
+| **scifi** ([SCIEN·TIFIC](https://scientific.pythai.net/)) | one address on every chain its [record](https://scientific.pythai.net/#record) lists | none: no signature surface, C5 met vacuously | exact whole-number arithmetic at 10^-18, never a float; an address computed before deployment |
+| **BitFi** (Bitcoin) | Bitcoin, through BANKON BTC WaaS | secp256k1, Tier-C by necessity; custody and quorum post-quantum, in a diagnostics build pending audit | Bitcoin Core; no reuse of an address; custody sealed under hybrid ML-KEM-768; an ML-DSA quorum |
+| **AlgoFi** (Algorand) | Algorand, through PARSEC and dmnemonic | ed25519, Tier-C on signatures today, Tier-Q target | Falcon-1024 accounts and master phrases; moving an account to a new key without moving its assets |
+
+SCIEN·TIFIC is the measure, not a fourth place to trade: an amount is a whole number of 10^-18 and the same bytes wherever it is read. Its own statement is [accuracy, 18 decimals, exactly](https://scientific.pythai.net/#accuracy). It makes no quantum claim, because it signs nothing. AlgoFi here means finance on Algorand, not the former lending protocol of that name.
+
 ## 8. Forward path
 
 From [`quantum-standard/ROADMAP.md`](https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md), with the pieces already described:

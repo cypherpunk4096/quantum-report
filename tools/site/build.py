@@ -346,7 +346,7 @@ def fold(m):
             % (sid, cls, head, op, E(inside), mins, rest))
 i = s.index('<main>'); j = s.index('</main>')
 mainh, n = sec_re.subn(fold, s[i:j])
-assert n == 14, n
+assert n == 15, n
 assert set(moved) == {'btc-waas', 'sources'}
 # the feed, first on the front page
 UPD = '''

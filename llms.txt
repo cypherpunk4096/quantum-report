@@ -29,7 +29,7 @@
 - [bankon-vault/SECURITY.md](https://github.com/cypherpunk4096/BANKONBTCWaaS/blob/HEAD/bankon-vault/SECURITY.md): the vault's declared posture: hybrid ML-KEM-768 custody, ML-DSA quorum, Bitcoin signing Tier-C by necessity
 - [PARSEC](https://github.com/parsec-wallet/PARSEC): the wallet on the Algorand rail, at https://github.com/parsec-wallet. Alpha. Its QUANTUM.md self-certifies classical signatures today (Tier-C on signatures) with Tier-Q on Algorand as the target; docs/cypherpunk4096.md says it does not carry the cypherpunk4096 mark
 - [LIQlocker](https://github.com/cypherpunk4096/liqlocker): ownerless timelock that verifies no signatures
-- [SCIEN·TIFIC](https://github.com/cypherpunk4096/scientific): reference deployment; deployment record at https://scientific.pythai.net/ (objective accuracy in measurement: every amount a whole number of 10^-18, never a float)
+- [SCIEN·TIFIC](https://github.com/cypherpunk4096/scientific): reference deployment; deployment record at https://scientific.pythai.net/ (objective accuracy in measurement: every amount a whole number of 10^-18, never a float; its statement of policy is https://scientific.pythai.net/#accuracy). The report groups its rails in four domains, DeFi, scifi, BitFi and AlgoFi, at https://cypherpunk.pythai.net/#domains
 
 ## Organizations
 - [cypherpunk2048](https://github.com/cypherpunk2048)

@@ -360,6 +360,7 @@ th{border-bottom:var(--bw) var(--bs) var(--frame)}
     <li><a href="#code">Working code</a></li>
     <li><a href="#btc-waas">BANKON BTC WaaS</a></li>
     <li><a href="#status">Status, as declared</a></li>
+    <li><a href="#domains">Four domains</a></li>
     <li><a href="#forward">Forward path</a></li>
     <li><a href="#guide">Guide to the codebases</a></li>
     <li><a href="#adopt">Adopt it</a></li>
@@ -733,6 +734,30 @@ address     = SHA-512/256("PQA" ‖ "f1" ‖ salt ‖ pk)   salt chosen so the a
   </div>
 </section>
 
+<section id="domains">
+  <p class="sec">09a · Four domains</p>
+  <h2>DeFi, scifi, BitFi, AlgoFi: each keeps its own chains and its own skills</h2>
+  <p class="key">A chain and the skill to work on it stay inside one domain. What is carried from chain to chain is counted in one measure.</p>
+  <div class="col">
+    <p>This grouping is this page's own way of reading the table above. It is not text of either standard, and it raises no label.</p>
+    <p><b>Chaining</b> is carrying one thing across chains: one address, one amount, one name. <b>Containment</b> means a domain keeps its own chains, its own signature scheme and its own skills, so that a fault or a change in one domain does not travel into the next. Between domains a thing crosses only at a named place, and is counted the same on both sides.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Domain</th><th>The chains it keeps</th><th>Signature today, as declared</th><th>The skills it asks for</th></tr></thead>
+    <tbody>
+      <tr><td><b>DeFi</b><br>contracts on the EVM</td><td>Ethereum and the chains that run its machine: the iNFT, ENS and agent contracts, and <a href="https://github.com/cypherpunk4096/liqlocker">LIQlocker</a></td><td>secp256k1 · <span class="tier ta">Tier-A</span></td><td>Solidity; signatures taken as <code>bytes</code>; ERC-1271; a verifier that can be replaced behind a published timelock; the explorer match of deployed bytecode</td></tr>
+      <tr><td><b>scifi</b><br><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a></td><td>One address on every chain its <a href="https://scientific.pythai.net/#record">record</a> lists</td><td>none: it has no signature surface, so the fifth commitment is met vacuously</td><td>Exact whole-number arithmetic at 10<sup>−18</sup>, never a float; an address computed before deployment and the same on each chain</td></tr>
+      <tr><td><b>BitFi</b><br>Bitcoin</td><td>Bitcoin, through <a href="waas.html">BANKON BTC WaaS</a></td><td>secp256k1 · <span class="tier tc">Tier-C by necessity</span>; custody and quorum post-quantum, in a diagnostics build pending audit</td><td>Bitcoin Core; no reuse of an address; custody secrets sealed under a hybrid of ML-KEM-768; a quorum that signs with ML-DSA</td></tr>
+      <tr><td><b>AlgoFi</b><br>Algorand</td><td>Algorand, through the <a href="https://github.com/parsec-wallet/PARSEC">PARSEC wallet</a> and <a href="https://github.com/cypherpunk4096/dmnemonic">dmnemonic</a></td><td>ed25519 · <span class="tier tc">Tier-C on signatures today</span> · <span class="tier tq">Tier-Q target</span></td><td>Falcon-1024 accounts and master phrases; moving an account to a new key without moving its assets</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p><b>Where scifi stands.</b> SCIEN·TIFIC is the measure, not a fourth place to trade. DeFi, BitFi and AlgoFi each hold value under a different signature scheme; scifi holds the rule that an amount is a whole number of 10<sup>−18</sup> and is the same bytes wherever it is read. Its own statement is on its record: <a href="https://scientific.pythai.net/#accuracy">accuracy, 18 decimals, exactly</a>. It makes no quantum claim, because it signs nothing.</p>
+    <p><b>Why contain.</b> The three signature schemes above fall to the same algorithm but are replaced in three different ways and on three different dates. A wallet, a bridge or an agent that mixes them carries the weakest label of the set. Kept apart, each domain moves when its own chain can, and reports its own tier.</p>
+    <p>AlgoFi here means finance on Algorand. It is not the former lending protocol of that name, and it is not the page style called algofi.</p>
+  </div>
+</section>
+
 <section id="forward">
   <p class="sec">10 · Forward path</p>
   <h2>Migrate the signature layer, keep the core, never claim arrival early</h2>
@@ -1067,7 +1092,7 @@ address     = SHA-512/256("PQA" ‖ "f1" ‖ salt ‖ pk)   salt chosen so the a
   <div class="wrap">
     <p>Quantum aware verifiable proof.</p>
     <p><a href="https://github.com/cypherpunk2048">github.com/cypherpunk2048</a> · <a href="https://github.com/cypherpunk4096">github.com/cypherpunk4096</a> · <a href="https://github.com/parsec-wallet">github.com/parsec-wallet</a> · <a href="https://github.com/cypherpunk4096/BANKONBTCWaaS">BANKON BTC WaaS</a> · <a href="https://bankon.pythai.net">bankon.pythai.net</a> · <a href="https://github.com/Professor-Codephreak">Professor Codephreak</a></p>
-    <p><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a>: objective accuracy in measurement. Every amount is a whole number of 10<sup>−18</sup>, kept exact and never rounded, at one address on every chain it is on. <a href="https://scientific.pythai.net/">scientific.pythai.net</a></p>
+    <p><a href="https://scientific.pythai.net/">SCIEN·TIFIC</a>: objective accuracy in measurement. Every amount is a whole number of 10<sup>−18</sup>, kept exact and never rounded, at one address on every chain it is on. Its statement of policy: <a href="https://scientific.pythai.net/#accuracy">accuracy, 18 decimals, exactly</a> · <a href="https://scientific.pythai.net/#record">the record, objective facts</a> · <a href="index.html#domains">where scifi stands among the four domains</a></p>
     <p>CC0. Adopt it, extend it, hold the line. For language models and agents: <a href="llms.txt">llms.txt</a> · <a href="REPORT.md">REPORT.md</a> · <a href="sitemap.xml">sitemap</a> · <a href="#summary">Back to top</a></p>
   </div>
 </footer>
