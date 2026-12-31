@@ -1,0 +1,43 @@
+BANKON license: all rights preserved (quantum-report)
+=====================================================
+
+All rights preserved: what you own stays yours, on a server or on your own machine.
+This repository is licensed by component. The SPDX line in a file is authoritative;
+this file says which rule covers a file that has none.
+
+1. CLIENT-FACING ENCRYPTION SOFTWARE  ->  GPL-3.0-or-later AND Apache-2.0
+   (LICENSE.GPLv3, LICENSE.Apache-2.0; take it under either one)
+   Code that makes or holds a key, signs, seals or checks a signature on the
+   reader's side:
+     - tools/stamp.mjs   (signs and checks the timestamp, qsig.json)
+   Software that people trust with keys is kept free and open to inspection in
+   every copy made from it.
+
+2. SERVER SIDE  ->  MIT  (LICENSE.MIT)
+   What builds and serves the site and never holds a reader's key:
+     - tools/updates.php, tools/updates.py, tools/feeds.json, tools/updates.conf
+     - tools/site/ (the page builder and its data), tools/og.py,
+       tools/patch_v2.py, tools/patch_v3.py
+     - site.js, site.css, .htaccess, robots.txt, sitemap.xml
+
+3. THE REPORT ITSELF  ->  CC0-1.0, as its pages say
+   REPORT.md, the pages built from it (index.html, answers.html, waas.html,
+   watch.html, references.html), llms.txt, and the two demonstrations that
+   carry their own CC0 line: break_demo.py, crack.py, with tools/demo.js,
+   which is a port of break_demo.py.
+   https://creativecommons.org/publicdomain/zero/1.0/
+
+Not covered by any of these: updates.xml and watch.opml hold headlines and
+links that belong to their sources; the pictures (cypherpunk4096.jpg, og.png,
+favicon.svg) are marks of the project.
+
+USER SOVEREIGNTY
+----------------
+No license here, and not BANKON itself, asserts any control over your machine.
+You own your filesystem and may do to it whatever you, as its owner, think
+right: install, change, copy, delete, inspect, move or destroy any part of
+this software or its data. Your keys, your device, your data, your rules.
+
+Copyright (c) 2026 BANKON (cypherpunk2048, cypherpunk4096).
+
+All rights preserved (c) 2026 BANKON

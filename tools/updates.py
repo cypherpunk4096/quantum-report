@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """updates.py: build updates.xml (Atom) and watch.opml from the public feeds named in feeds.json.
 
 The twin of tools/updates.php, which is what runs on the site once a day. Same settings, same output.

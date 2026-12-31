@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
 // stamp.mjs: a signed statement of what this repository held, and when.
 //   node tools/stamp.mjs            sign the files git tracks, write qsig.json
 //   node tools/stamp.mjs --check    check qsig.json against the files here

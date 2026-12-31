@@ -1,4 +1,5 @@
 <?php
+// SPDX-License-Identifier: MIT
 /* updates.php: build updates.xml (Atom) and watch.opml from the public feeds named in feeds.json.
  *
  * The pages of cypherpunk.pythai.net load nothing from another host. So the feeds are read here, on the

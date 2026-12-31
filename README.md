@@ -13,4 +13,8 @@ The source of <https://cypherpunk.pythai.net>: the public quantum compliance rep
 
 The hands-on page at `/icebreaker/` is its own repository: <https://github.com/cypherpunk4096/icebreaker>. Here it is the ignored folder `break/`.
 
+## License
+
+The BANKON license, all rights preserved, by component ([LICENSE](LICENSE)): client-facing encryption software is GPL-3.0-or-later and Apache-2.0, the server side is MIT, and the report itself is CC0 as its pages say.
+
 Every status in the report is the tier a repository declares for itself. Nothing here loads from another site at run time.
