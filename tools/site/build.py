@@ -233,7 +233,7 @@ def bar(cur):
 def pagelist(cur):
     return '<p class="tocp">Pages</p>\n  <ul>\n' + ''.join('    <li><a href="%s"%s>%s</a></li>\n' % (h, ' aria-current="page"' if h == cur else '', t[0].upper() + t[1:]) for h, t in PAGES) + '  </ul>'
 FOOT_PAGES = '<p>Pages: ' + ' · '.join('<a href="%s">%s</a>' % (h, t) for h, t in PAGES) + ' · <a href="updates.xml">updates (Atom)</a> · <a href="watch.opml">feed list (OPML)</a></p>'
-STAMP = '<p class="tstamp">Timestamp: <span data-stamp>in <a href="qsig.json">qsig.json</a></span>. A signed list of every file of this site by SHA-256, with the date and time. The signature is a qsig: Ed25519 and a hash-based signature together, both required. The hash-based part is our own encoding, not FIPS 205, and has not been audited. The date is the signer\'s own word.</p>'
+STAMP = '<p class="tstamp">Timestamp: <span data-stamp>in <a href="qsig.json">qsig.json</a></span>. A signed list of every file of this site by SHA-256, with the date and time. The signature is a qsig: Ed25519 and a hash-based signature together, both required. The hash-based part is our own encoding, not FIPS 205, and has not been audited. The date is the signer\'s own word. To check it yourself: clone <a href="https://github.com/cypherpunk4096/quantum-report">quantum-report</a> and <a href="https://github.com/cypherpunk4096/quantumsig">quantumsig</a> side by side and run <code>node tools/stamp.mjs --check</code>.</p>'
 i, j = cut(src, '<footer>', '</footer>')
 foot_src = src[i:j + 9]
 def footer(top):

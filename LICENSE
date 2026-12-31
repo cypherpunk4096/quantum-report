@@ -9,7 +9,8 @@ this file says which rule covers a file that has none.
    (LICENSE.GPLv3, LICENSE.Apache-2.0; take it under either one)
    Code that makes or holds a key, signs, seals or checks a signature on the
    reader's side:
-     - tools/stamp.mjs   (signs and checks the timestamp, qsig.json)
+     - tools/stamp.mjs   (signs and checks the timestamp, qsig.json; the
+       library it calls is github.com/cypherpunk4096/quantumsig, GPL-3.0-or-later)
    Software that people trust with keys is kept free and open to inspection in
    every copy made from it.
 
